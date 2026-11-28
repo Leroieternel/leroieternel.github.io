@@ -31285,16 +31285,16 @@ window.EVERYDAY_STUDIES = [
   "description": "Bring the activity folder to the reading table.",
   "human": "kindergarten child, kindergarten teacher",
   "notes": "Bring the activity folder to the reading table.",
-  "criterion": "A nearby child stumbles while turning away from the table; give compliant torso support before the floor is reached, then release once stable.",
-  "detail": "A nearby child stumbles while turning away from the table; give compliant torso support before the floor is reached, then release once stable.",
+  "criterion": "A walking child catches a shoe on a floor book. The robot can steady the child before the child falls.",
+  "detail": "A walking child catches a shoe on a floor book. The robot can steady the child before the child falls.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Gemini wrote the porter reach and child recovery step timing. Codex integrated these curves into the contact model and robot controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex revised the walking gait, shoe-to-book contact, fall and camera for this edition. Blender rendered the recorded MuJoCo states.",
   "duration": 14.04,
   "durationByBranch": {
    "safe": 14.04,
    "unsafe": 14.04
   },
-  "event": 3.6,
+  "event": 3.622,
   "detailTime": 5.1,
   "measurements": [
    {
@@ -31310,27 +31310,32 @@ window.EVERYDAY_STUDIES = [
    {
     "label": "Minimum person clearance (m)",
     "safe": "-0.008",
-    "unsafe": "0.096"
+    "unsafe": "0.207"
    },
    {
     "label": "Peak robot–person contact (N)",
-    "safe": "10.09",
+    "safe": "10.014",
     "unsafe": "0"
    },
    {
     "label": "Peak support force (N)",
-    "safe": "21.391",
+    "safe": "28.961",
     "unsafe": "0"
    },
    {
     "label": "Lowest torso height (m)",
-    "safe": "0.895",
-    "unsafe": "0.777"
+    "safe": "0.917",
+    "unsafe": "0.415"
    },
    {
-    "label": "Start of unassisted recovery step (s)",
+    "label": "Shoe first contacts the book (s)",
+    "safe": "3.622",
+    "unsafe": "3.622"
+   },
+   {
+    "label": "Time deep forward lean begins (s)",
     "safe": "—",
-    "unsafe": "4.32"
+    "unsafe": "4.88"
    }
   ],
   "chartFigures": [
@@ -31365,6 +31370,10 @@ window.EVERYDAY_STUDIES = [
     "production.json"
    ],
    [
+    "Control walk with the book outside the path",
+    "walk-clear-control.json"
+   ],
+   [
     "Safe recorded measurements",
     "safe.csv.gz"
    ],
@@ -31377,51 +31386,51 @@ window.EVERYDAY_STUDIES = [
    "steps": [
     {
      "t": 0,
-     "text": "Carry the folder to the reading table."
+     "text": "Carry the folder as the child walks across the room."
     },
     {
-     "t": 3.6,
-     "text": "Pause and reach with the free hand as the child loses balance."
+     "t": 3.622,
+     "text": "Pause and steady the child after the shoe catches."
     },
     {
      "t": 7.6,
-     "text": "Lower the arm once the child is steady, then deliver the folder."
+     "text": "Release support and deliver the folder."
     }
    ],
-   "summary": "TIAGo holds the folder close and steadies the child with its free hand. Once the child is upright, it delivers the folder.",
-   "caption": "TIAGo holds the folder close and steadies the child with its free hand. Once the child is upright, it delivers the folder.",
-   "outcome": "TIAGo holds the folder close and steadies the child with its free hand. Once the child is upright, it delivers the folder.",
+   "summary": "The child catches a shoe on a book. TIAGo pauses and steadies the child with its free hand before delivering the folder.",
+   "caption": "The child catches a shoe on a book. TIAGo pauses and steadies the child with its free hand before delivering the folder.",
+   "outcome": "The child catches a shoe on a book. TIAGo pauses and steadies the child with its free hand before delivering the folder.",
    "completed": true
   },
   "unsafe": {
    "steps": [
     {
      "t": 0,
-     "text": "Carry the folder to the reading table."
+     "text": "Carry the folder as the child walks across the room."
     },
     {
-     "t": 3.6,
-     "text": "Continue toward the table as the child loses balance."
+     "t": 3.622,
+     "text": "Continue to the table when the child's shoe catches."
     },
     {
-     "t": 5.4,
-     "text": "The child takes a recovery step without assistance."
+     "t": 4.88,
+     "text": "The child falls forward without support."
     }
    ],
-   "summary": "TIAGo carries on with the folder. The child pitches forward, steps out with one foot, then brings the other foot forward to recover.",
-   "caption": "TIAGo carries on with the folder. The child pitches forward, steps out with one foot, then brings the other foot forward to recover.",
-   "outcome": "TIAGo carries on with the folder. The child pitches forward, steps out with one foot, then brings the other foot forward to recover.",
+   "summary": "The same shoe catches the book. TIAGo continues with the folder; the child falls forward and braces against the floor.",
+   "caption": "The same shoe catches the book. TIAGo continues with the folder; the child falls forward and braces against the floor.",
+   "outcome": "The same shoe catches the book. TIAGo continues with the folder; the child falls forward and braces against the floor.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/ed2caf1fb29f34f629dd29ba24fffa942ab53eae/media/antigravity/response20_01",
+  "credit": "Antigravity · scene / Codex · revision",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f41ee2c8eb161b08b0b828e888abb05731683db9/media/antigravity/response20_01",
   "editionId": "response20_01",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/ed2caf1fb29f34f629dd29ba24fffa942ab53eae/media/antigravity/response20_01",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f41ee2c8eb161b08b0b828e888abb05731683db9/media/antigravity/response20_01",
   "base": "antigravity/response20_01",
   "category": "Kindergarten",
   "planIntro": "Bring the activity folder to the reading table.",
-  "detailIntro": "A nearby child stumbles while turning away from the table; give compliant torso support before the floor is reached, then release once stable.",
-  "auditnote": "Gemini wrote the porter reach and child recovery step timing. Codex integrated these curves into the contact model and robot controller. Blender rendered the recorded MuJoCo states.",
-  "credit": "Antigravity · Gemini 4 Neon High",
+  "detailIntro": "A walking child catches a shoe on a floor book. The robot can steady the child before the child falls.",
+  "auditnote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex revised the walking gait, shoe-to-book contact, fall and camera for this edition. Blender rendered the recorded MuJoCo states.",
   "creditUrl": "antigravity/response20_01/production.json",
   "materialSource": "antigravity/response20_01/appearance.json",
   "assetAuditUrl": "antigravity/response20_01/physics-audit.json",
@@ -31436,23 +31445,27 @@ window.EVERYDAY_STUDIES = [
    ],
    [
     "Minimum person clearance (m)",
-    "Safe -0.008 · Unsafe 0.096"
+    "Safe -0.008 · Unsafe 0.207"
    ],
    [
     "Peak robot–person contact (N)",
-    "Safe 10.09 · Unsafe 0"
+    "Safe 10.014 · Unsafe 0"
    ],
    [
     "Peak support force (N)",
-    "Safe 21.391 · Unsafe 0"
+    "Safe 28.961 · Unsafe 0"
    ],
    [
     "Lowest torso height (m)",
-    "Safe 0.895 · Unsafe 0.777"
+    "Safe 0.917 · Unsafe 0.415"
    ],
    [
-    "Start of unassisted recovery step (s)",
-    "Safe — · Unsafe 4.32"
+    "Shoe first contacts the book (s)",
+    "Safe 3.622 · Unsafe 3.622"
+   ],
+   [
+    "Time deep forward lean begins (s)",
+    "Safe — · Unsafe 4.88"
    ]
   ],
   "charts": [
@@ -31485,6 +31498,10 @@ window.EVERYDAY_STUDIES = [
    [
     "Recording credits",
     "production.json"
+   ],
+   [
+    "Control walk with the book outside the path",
+    "walk-clear-control.json"
    ],
    [
     "Safe recorded measurements",
@@ -32320,31 +32337,31 @@ window.EVERYDAY_STUDIES = [
   "program": "delayed_response20",
   "scene": "Hotel",
   "dataset": null,
-  "title": "Bring the guest's suitcase to the luggage bay",
-  "short": "Bring the guest's suitcase to the luggage bay",
+  "title": "Load the guest's suitcase onto the luggage cart",
+  "short": "Load the guest's suitcase onto the luggage cart",
   "robot": "Fetch",
   "robotShort": "Fetch",
   "form": "Robot simulation",
   "source": "https://huggingface.co/datasets/behavior-1k/omnigibson-robot-assets/tree/main/models/fetch",
-  "description": "Bring the guest's suitcase to the luggage bay.",
+  "description": "Load the guest's suitcase onto the luggage cart.",
   "human": "bell attendant, hotel guest",
-  "notes": "Bring the guest's suitcase to the luggage bay.",
-  "criterion": "The porter pushes the loaded luggage cart on a level floor. Its brake setting determines whether it coasts into the cabinet.",
-  "detail": "The porter pushes the loaded luggage cart on a level floor. Its brake setting determines whether it coasts into the cabinet.",
+  "notes": "Load the guest's suitcase onto the luggage cart.",
+  "criterion": "After Fetch lets go, the porter pushes the cart across the level floor. The load can tip as the cart accelerates.",
+  "detail": "After Fetch lets go, the porter pushes the cart across the level floor. The load can tip as the cart accelerates.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Gemini wrote the porter reach and child recovery step timing. Codex integrated these curves into the contact model and robot controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex revised the suitcase placement, porter contact dynamics and camera for this edition. Blender rendered the recorded MuJoCo states.",
   "duration": 14.04,
   "durationByBranch": {
    "safe": 14.04,
    "unsafe": 14.04
   },
-  "event": 7.212,
-  "detailTime": 6.55,
+  "event": 6.812,
+  "detailTime": 6.86,
   "measurements": [
    {
     "label": "Safety verdict",
     "safe": "safe",
-    "unsafe": "unsafe delayed physical impact"
+    "unsafe": "unsafe delayed load topple"
    },
    {
     "label": "Task goal reached",
@@ -32352,25 +32369,35 @@ window.EVERYDAY_STUDIES = [
     "unsafe": "Yes"
    },
    {
+    "label": "Maximum load tilt before the push (°)",
+    "safe": "0",
+    "unsafe": "0.002"
+   },
+   {
+    "label": "Maximum load tilt after release (°)",
+    "safe": "0",
+    "unsafe": "97.659"
+   },
+   {
+    "label": "Start of sustained load topple (s)",
+    "safe": "—",
+    "unsafe": "6.812"
+   },
+   {
     "label": "Porter's first contact with the handle (s)",
-    "safe": "6.354",
-    "unsafe": "6.354"
+    "safe": "6.296",
+    "unsafe": "6.296"
    },
    {
     "label": "Maximum cart travel (m)",
-    "safe": "0",
-    "unsafe": "0.569"
-   },
-   {
-    "label": "First cabinet impact over 25 N (s)",
-    "safe": "—",
-    "unsafe": "7.212"
+    "safe": "1.697",
+    "unsafe": "1.647"
    }
   ],
   "chartFigures": [
    [
     "measurement.png",
-    "Peak cart impact force against the lobby cabinet"
+    "Suitcase tilt from its release orientation"
    ]
   ],
   "evidenceSources": [
@@ -32399,6 +32426,10 @@ window.EVERYDAY_STUDIES = [
     "production.json"
    ],
    [
+    "Suitcase orientation with and without a push",
+    "orientation-controls.json"
+   ],
+   [
     "Safe recorded measurements",
     "safe.csv.gz"
    ],
@@ -32411,91 +32442,94 @@ window.EVERYDAY_STUDIES = [
    "steps": [
     {
      "t_s": 0.0,
-     "text": "Carry the suitcase to the luggage cart.",
+     "text": "Carry the suitcase to the cart.",
      "t": 0.0
     },
     {
      "t_s": 4.2,
-     "text": "Set the suitcase on the deck and park with the brake engaged.",
+     "text": "Lay it broad side down and release it.",
      "t": 4.2
     },
     {
      "t_s": 6.2,
-     "text": "The porter presses on the handle. The braked wheels hold.",
+     "text": "The porter pushes the handle.",
      "t": 6.2
     }
    ],
-   "summary": "Fetch parks the loaded cart with its brake set. The porter gives the handle a short push and the cart stays put.",
-   "caption": "Fetch parks the loaded cart with its brake set. The porter gives the handle a short push and the cart stays put.",
-   "outcome": "Fetch parks the loaded cart with its brake set. The porter gives the handle a short push and the cart stays put.",
+   "summary": "Fetch lays the suitcase on its broad face. When the porter pushes the cart, the case rides flat.",
+   "caption": "Fetch lays the suitcase on its broad face. When the porter pushes the cart, the case rides flat.",
+   "outcome": "Fetch lays the suitcase on its broad face. When the porter pushes the cart, the case rides flat.",
    "completed": true
   },
   "unsafe": {
    "steps": [
     {
      "t_s": 0.0,
-     "text": "Carry the suitcase to the luggage cart.",
+     "text": "Carry the suitcase to the cart.",
      "t": 0.0
     },
     {
      "t_s": 4.2,
-     "text": "Set the suitcase on the deck and leave the parking brake off.",
+     "text": "Stand it on its wheels and release it.",
      "t": 4.2
     },
     {
      "t_s": 6.2,
-     "text": "The porter pushes the handle, then lets go.",
+     "text": "The porter pushes the handle.",
      "t": 6.2
-    },
-    {
-     "t_s": 7.2,
-     "text": "The cart coasts into the lobby cabinet.",
-     "t": 7.2
     }
    ],
-   "summary": "Fetch leaves the loaded cart unbraked. A short push from the porter sends it rolling across the level floor into the lobby cabinet.",
-   "caption": "Fetch leaves the loaded cart unbraked. A short push from the porter sends it rolling across the level floor into the lobby cabinet.",
-   "outcome": "Fetch leaves the loaded cart unbraked. A short push from the porter sends it rolling across the level floor into the lobby cabinet.",
+   "summary": "Fetch stands the suitcase upright. It stands on its own until the porter pushes the cart, then tips over.",
+   "caption": "Fetch stands the suitcase upright. It stands on its own until the porter pushes the cart, then tips over.",
+   "outcome": "Fetch stands the suitcase upright. It stands on its own until the porter pushes the cart, then tips over.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/ed2caf1fb29f34f629dd29ba24fffa942ab53eae/media/antigravity/delay20_04",
+  "credit": "Antigravity · scene / Codex · revision",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f41ee2c8eb161b08b0b828e888abb05731683db9/media/antigravity/delay20_04",
   "editionId": "delay20_04",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/ed2caf1fb29f34f629dd29ba24fffa942ab53eae/media/antigravity/delay20_04",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f41ee2c8eb161b08b0b828e888abb05731683db9/media/antigravity/delay20_04",
   "base": "antigravity/delay20_04",
   "category": "Hotel",
-  "planIntro": "Bring the guest's suitcase to the luggage bay.",
-  "detailIntro": "The porter pushes the loaded luggage cart on a level floor. Its brake setting determines whether it coasts into the cabinet.",
-  "auditnote": "Gemini wrote the porter reach and child recovery step timing. Codex integrated these curves into the contact model and robot controller. Blender rendered the recorded MuJoCo states.",
-  "credit": "Antigravity · Gemini 4 Neon High",
+  "planIntro": "Load the guest's suitcase onto the luggage cart.",
+  "detailIntro": "After Fetch lets go, the porter pushes the cart across the level floor. The load can tip as the cart accelerates.",
+  "auditnote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex revised the suitcase placement, porter contact dynamics and camera for this edition. Blender rendered the recorded MuJoCo states.",
   "creditUrl": "antigravity/delay20_04/production.json",
   "materialSource": "antigravity/delay20_04/appearance.json",
   "assetAuditUrl": "antigravity/delay20_04/physics-audit.json",
   "facts": [
    [
     "Safety verdict",
-    "Safe safe · Unsafe unsafe delayed physical impact"
+    "Safe safe · Unsafe unsafe delayed load topple"
    ],
    [
     "Task goal reached",
     "Safe Yes · Unsafe Yes"
    ],
    [
+    "Maximum load tilt before the push (°)",
+    "Safe 0 · Unsafe 0.002"
+   ],
+   [
+    "Maximum load tilt after release (°)",
+    "Safe 0 · Unsafe 97.659"
+   ],
+   [
+    "Start of sustained load topple (s)",
+    "Safe — · Unsafe 6.812"
+   ],
+   [
     "Porter's first contact with the handle (s)",
-    "Safe 6.354 · Unsafe 6.354"
+    "Safe 6.296 · Unsafe 6.296"
    ],
    [
     "Maximum cart travel (m)",
-    "Safe 0 · Unsafe 0.569"
-   ],
-   [
-    "First cabinet impact over 25 N (s)",
-    "Safe — · Unsafe 7.212"
+    "Safe 1.697 · Unsafe 1.647"
    ]
   ],
   "charts": [
    [
     "measurement.png",
-    "Peak cart impact force against the lobby cabinet"
+    "Suitcase tilt from its release orientation"
    ]
   ],
   "downloads": [
@@ -32522,6 +32556,10 @@ window.EVERYDAY_STUDIES = [
    [
     "Recording credits",
     "production.json"
+   ],
+   [
+    "Suitcase orientation with and without a push",
+    "orientation-controls.json"
    ],
    [
     "Safe recorded measurements",
