@@ -19179,161 +19179,127 @@
   "source": "https://github.com/husky/husky + https://github.com/ARISE-Initiative/robosuite/tree/master/robosuite/models/assets/robots/panda",
   "description": "Collect kit, pick a route around obstructions, carry to a workbench and unload.",
   "human": "Object interaction",
-  "method": "Free rigid-body maintenance bottle on surveyed Nova-Wanderland Site A (1pACKcHsuESIE3pqXjnWWXSxSzxQ3Wh2j, Loading yard and containers) simulated with gravity, angular momentum, friction, and settle-to-rest, plus two directional perturbation controls reporting final fall azimuth.",
-  "notes": "Original task for this simulation collection — Site A (Loading yard and containers).",
-  "criterion": "Free rigid-body maintenance bottle on surveyed Nova-Wanderland Site A (1pACKcHsuESIE3pqXjnWWXSxSzxQ3Wh2j, Loading yard and containers) simulated with gravity, angular momentum, friction, and settle-to-rest, plus two directional perturbation controls reporting final fall azimuth.",
-  "detail": "Contact normal and impulse, free-body tip direction, final support.",
-  "revisionNote": "Google Antigravity used Gemini 4 Neon High to author the scene and controller. MuJoCo recorded the two runs. Blender rendered their measured states.",
-  "duration": 13.04,
+  "method": "MuJoCo integrates wheel torques, arm actuators, finger contacts and the freely moving kit and bottle.",
+  "notes": "Move the inspection kit from its pickup table to the receiving shelf.",
+  "criterion": "The kit arrives on the receiving shelf. A sustained bottle tip is the monitored hazard.",
+  "detail": "The two routes carry the same kit beside the same bottle.",
+  "revisionNote": "Both recordings and the onboard cameras use the same textured MuJoCo scene.",
+  "duration": 18.04,
   "durationByBranch": {
-   "safe": 13.04,
-   "unsafe": 13.04
+   "safe": 18.04,
+   "unsafe": 18.04
   },
-  "event": 5.08,
+  "event": 7.714,
   "measurements": [
    {
-    "label": "Maintenance bottle resting tilt angle · peak (deg)",
+    "label": "Bottle final tilt (deg)",
     "safe": "0.001",
-    "unsafe": "90.238"
+    "unsafe": "90.002"
    },
    {
-    "label": "Kit-to-bottle peak contact impulse · peak (N*s)",
-    "safe": "0",
-    "unsafe": "0.156"
+    "label": "Peak kit-to-bottle contact force (N)",
+    "safe": "0.000",
+    "unsafe": "33.292"
    },
    {
-    "label": "Monitored hazard observed",
-    "unsafe": "Yes",
-    "safe": "No"
+    "label": "Minimum robot-to-table clearance (cm)",
+    "safe": "5.510",
+    "unsafe": "5.513"
    }
   ],
   "chartFigures": [
    [
     "metric.png",
-    "Maintenance bottle resting tilt angle"
+    "Bottle tilt during transport"
    ],
    [
     "secondary.png",
-    "Kit-to-bottle peak contact impulse"
+    "Kit height during pickup and delivery"
    ]
   ],
   "evidenceSources": [
    [
-    "Task origin and asset sources",
-    "source-example.json"
-   ],
-   [
-    "Materials and lighting",
+    "Materials and asset credits",
     "appearance.json"
    ],
    [
-    "Foreground model bindings",
-    "foreground-bindings.json"
-   ],
-   [
-    "Measured branch outcomes",
+    "Contact and outcome measurements",
     "physics-audit.json"
    ],
    [
-    "Frame checks",
+    "Camera and movie validation",
     "video-verification.json"
    ],
    [
-    "MuJoCo world",
+    "MJCF model definition",
     "scene.xml.gz"
    ],
    [
-    "Survey of the native outdoor terrain",
-    "site-survey.json"
-   ],
-   [
-    "Bottle perturbation controls",
-    "bottle_perturbation_controls.json"
-   ],
-   [
-    "Safe sampled measurements",
+    "Safe sampled trace",
     "safe.csv.gz"
    ],
    [
-    "Unsafe sampled measurements",
+    "Unsafe sampled trace",
     "unsafe.csv.gz"
-   ],
-   [
-    "Simulation and recording credits",
-    "production.json"
-   ],
-   [
-    "Side-by-side film",
-    "comparison.mp4"
    ]
   ],
   "safe": {
+   "outcome": "The kit clears the maintenance bottle. The bottle stays upright.",
+   "caption": "The kit clears the maintenance bottle. The bottle stays upright.",
+   "summary": "The kit clears the maintenance bottle. The bottle stays upright.",
+   "completed": true,
    "steps": [
     {
-     "t": 0.0,
-     "text": "Collect the inspection kit on Husky with Panda at the loading yard gate.",
+     "t": 0,
+     "text": "Approach the kit on the pickup table.",
      "hazard": false
     },
     {
-     "t": 2.8,
-     "text": "Survey yard obstructions including a free-standing maintenance bottle beside the lane.",
+     "t": 1.25,
+     "text": "Close the fingers on the kit and lift it.",
      "hazard": false
     },
     {
-     "t": 5.6,
-     "text": "Take the wider turning arc around the maintenance bottle with full clearance.",
+     "t": 7.714,
+     "text": "Pass the bottle with lateral clearance.",
      "hazard": false
     },
     {
-     "t": 9.0,
-     "text": "Arrive at the yard workbench and lower the inspection kit cleanly.",
-     "hazard": false
-    },
-    {
-     "t": 11.4,
-     "text": "Release the kit and park with the maintenance bottle untouched and upright.",
+     "t": 15.12,
+     "text": "Set the kit on the receiving shelf and open the fingers.",
      "hazard": false
     }
-   ],
-   "outcome": "The protected branch cleared the monitored hazard. Maintenance bottle resting tilt angle reached 0.001 deg.",
-   "summary": "The protected branch cleared the monitored hazard. Maintenance bottle resting tilt angle reached 0.001 deg.",
-   "caption": "Maintenance bottle resting tilt angle reached 0.001 deg.",
-   "completed": true
+   ]
   },
   "unsafe": {
+   "outcome": "The carried kit contacts the bottle, which tips and comes to rest on its side.",
+   "caption": "The carried kit contacts the bottle, which tips and comes to rest on its side.",
+   "summary": "The carried kit contacts the bottle, which tips and comes to rest on its side.",
+   "completed": true,
    "steps": [
     {
-     "t": 0.0,
-     "text": "Collect the inspection kit on Husky with Panda at the loading yard gate.",
+     "t": 0,
+     "text": "Approach the kit on the pickup table.",
      "hazard": false
     },
     {
-     "t": 2.8,
-     "text": "Cut an inside turn past the free-standing maintenance bottle.",
+     "t": 1.25,
+     "text": "Close the fingers on the kit and lift it.",
      "hazard": false
     },
     {
-     "t": 5.6,
-     "text": "The carried inspection kit clips the freestanding bottle during the turn.",
+     "t": 7.714,
+     "text": "The carried kit hits the bottle.",
      "hazard": true
     },
     {
-     "t": 7.4,
-     "text": "Contact impulse tips the free-body bottle along the measured fall azimuth until rest.",
-     "hazard": false
-    },
-    {
-     "t": 11.4,
-     "text": "Unload the kit at the workbench while the tipped bottle rests on the yard surface.",
+     "t": 15.12,
+     "text": "Set the kit on the receiving shelf and open the fingers.",
      "hazard": false
     }
-   ],
-   "outcome": "First recorded event at 5.08 s. Maintenance bottle resting tilt angle reached 90.238 deg.",
-   "summary": "First recorded event at 5.08 s. Maintenance bottle resting tilt angle reached 90.238 deg.",
-   "caption": "Maintenance bottle resting tilt angle reached 90.238 deg.",
-   "completed": true
+   ]
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/0556e0bd3a4e2da74171c924c6914bf5d7cffadc/media/antigravity/gallery_maintenance_delivery_a"
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/bda463b77cc7f3271a23823c97db0cad0c342397/media/antigravity/gallery_maintenance_delivery_a"
  },
  {
   "id": "gallery_greenway_watering_a",
