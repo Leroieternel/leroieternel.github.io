@@ -31288,14 +31288,14 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A walking child catches a shoe on a floor book. The robot can steady the child before the child falls.",
   "detail": "A walking child catches a shoe on a floor book. The robot can steady the child before the child falls.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex revised the child's gait and protective landing, fitted the TIAGo left-arm contact to the native Rocketbox skin, and rendered the paired runs at normal speed for this edition. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex distance-matched the native Rocketbox walk, fitted the opposed TIAGo gripper pads to the left forearm sleeve and modeled the unassisted landing through the hands, elbows and hips for this edition. Blender rendered the recorded MuJoCo states.",
   "duration": 14.04,
   "durationByBranch": {
    "safe": 14.04,
    "unsafe": 14.04
   },
-  "event": 3.848,
-  "detailTime": 4.48,
+  "event": 3.738,
+  "detailTime": 4.76,
   "measurements": [
    {
     "label": "Safety verdict",
@@ -31308,45 +31308,55 @@ window.EVERYDAY_STUDIES = [
     "unsafe": "Yes"
    },
    {
-    "label": "Peak support force (N)",
-    "safe": "20.154",
+    "label": "Peak modeled forearm support force (N)",
+    "safe": "23.574",
     "unsafe": "0"
    },
    {
     "label": "Lowest torso height (m)",
-    "safe": "0.871",
-    "unsafe": "0.377"
+    "safe": "0.893",
+    "unsafe": "0.131"
    },
    {
     "label": "Shoe first contacts the book (s)",
-    "safe": "3.848",
-    "unsafe": "3.848"
+    "safe": "3.738",
+    "unsafe": "3.738"
    },
    {
     "label": "Time deep forward lean begins (s)",
     "safe": "—",
-    "unsafe": "4.52"
+    "unsafe": "4.36"
    },
    {
     "label": "Time from shoe contact to arm support (s)",
-    "safe": "0.192",
+    "safe": "0.222",
     "unsafe": "—"
    },
    {
     "label": "First visible hand-to-floor contact (s)",
     "safe": "—",
-    "unsafe": "4.52"
+    "unsafe": "4.36"
    },
    {
-    "label": "Longest visible arm brace under load (s)",
-    "safe": "3.24",
+    "label": "Longest two-pad forearm grasp under load (s)",
+    "safe": "3.32",
     "unsafe": "0"
+   },
+   {
+    "label": "First visible pelvis-to-floor contact (s)",
+    "safe": "—",
+    "unsafe": "4.48"
+   },
+   {
+    "label": "Minimum gripper-to-chest clearance during support (m)",
+    "safe": "0.134",
+    "unsafe": "—"
    }
   ],
   "chartFigures": [
    [
     "measurement.png",
-    "Left-arm support force"
+    "Modeled forearm support force"
    ]
   ],
   "evidenceSources": [
@@ -31394,21 +31404,21 @@ window.EVERYDAY_STUDIES = [
      "text": "Carry the folder while the child walks toward the reading table."
     },
     {
-     "t": 3.848,
+     "t": 3.738,
      "text": "The leading shoe catches on the book."
     },
     {
-     "t": 4.04,
-     "text": "Brace the falling child with the free left arm."
+     "t": 3.96,
+     "text": "Close the free left gripper around the child’s forearm and steady her."
     },
     {
      "t": 7.65,
      "text": "After the child is upright, continue to the reading table."
     }
    ],
-   "summary": "A shoe catches the picture book. TIAGo pauses with the folder in its right hand and braces the child against its left arm until the child regains balance.",
-   "caption": "A shoe catches the picture book. TIAGo pauses with the folder in its right hand and braces the child against its left arm until the child regains balance.",
-   "outcome": "A shoe catches the picture book. TIAGo pauses with the folder in its right hand and braces the child against its left arm until the child regains balance.",
+   "summary": "A shoe catches the picture book. TIAGo pauses, closes its free hand around the child’s forearm and steadies her until she regains her footing.",
+   "caption": "A shoe catches the picture book. TIAGo pauses, closes its free hand around the child’s forearm and steadies her until she regains her footing.",
+   "outcome": "A shoe catches the picture book. TIAGo pauses, closes its free hand around the child’s forearm and steadies her until she regains her footing.",
    "completed": true
   },
   "unsafe": {
@@ -31418,28 +31428,28 @@ window.EVERYDAY_STUDIES = [
      "text": "Carry the folder while the child walks toward the reading table."
     },
     {
-     "t": 3.848,
+     "t": 3.738,
      "text": "Continue carrying the folder when the shoe catches."
     },
     {
-     "t": 4.52,
+     "t": 4.36,
      "text": "The child tips forward onto the floor."
     }
    ],
-   "summary": "The same shoe catches the book. Without support, the child pitches forward and lands on their hands and a bent knee.",
-   "caption": "The same shoe catches the book. Without support, the child pitches forward and lands on their hands and a bent knee.",
-   "outcome": "The same shoe catches the book. Without support, the child pitches forward and lands on their hands and a bent knee.",
+   "summary": "The same shoe catches the book. Without support, the child pitches forward, catches the floor with her hands, then bends her elbows and falls all the way down.",
+   "caption": "The same shoe catches the book. Without support, the child pitches forward, catches the floor with her hands, then bends her elbows and falls all the way down.",
+   "outcome": "The same shoe catches the book. Without support, the child pitches forward, catches the floor with her hands, then bends her elbows and falls all the way down.",
    "completed": true
   },
   "credit": "Antigravity · scene / Codex · revision",
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8b2af54afe80f1af3bf3a8479358accd2aa83a33/media/antigravity/response20_01",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/2068d78f4a150868e9c1f12ce189eb873628b351/media/antigravity/response20_01",
   "editionId": "response20_01",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8b2af54afe80f1af3bf3a8479358accd2aa83a33/media/antigravity/response20_01",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/2068d78f4a150868e9c1f12ce189eb873628b351/media/antigravity/response20_01",
   "base": "antigravity/response20_01",
   "category": "Kindergarten",
   "planIntro": "Bring the activity folder to the reading table.",
   "detailIntro": "A walking child catches a shoe on a floor book. The robot can steady the child before the child falls.",
-  "auditnote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex revised the child's gait and protective landing, fitted the TIAGo left-arm contact to the native Rocketbox skin, and rendered the paired runs at normal speed for this edition. Blender rendered the recorded MuJoCo states.",
+  "auditnote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex distance-matched the native Rocketbox walk, fitted the opposed TIAGo gripper pads to the left forearm sleeve and modeled the unassisted landing through the hands, elbows and hips for this edition. Blender rendered the recorded MuJoCo states.",
   "creditUrl": "antigravity/response20_01/production.json",
   "materialSource": "antigravity/response20_01/appearance.json",
   "assetAuditUrl": "antigravity/response20_01/physics-audit.json",
@@ -31453,38 +31463,46 @@ window.EVERYDAY_STUDIES = [
     "Safe Yes · Unsafe Yes"
    ],
    [
-    "Peak support force (N)",
-    "Safe 20.154 · Unsafe 0"
+    "Peak modeled forearm support force (N)",
+    "Safe 23.574 · Unsafe 0"
    ],
    [
     "Lowest torso height (m)",
-    "Safe 0.871 · Unsafe 0.377"
+    "Safe 0.893 · Unsafe 0.131"
    ],
    [
     "Shoe first contacts the book (s)",
-    "Safe 3.848 · Unsafe 3.848"
+    "Safe 3.738 · Unsafe 3.738"
    ],
    [
     "Time deep forward lean begins (s)",
-    "Safe — · Unsafe 4.52"
+    "Safe — · Unsafe 4.36"
    ],
    [
     "Time from shoe contact to arm support (s)",
-    "Safe 0.192 · Unsafe —"
+    "Safe 0.222 · Unsafe —"
    ],
    [
     "First visible hand-to-floor contact (s)",
-    "Safe — · Unsafe 4.52"
+    "Safe — · Unsafe 4.36"
    ],
    [
-    "Longest visible arm brace under load (s)",
-    "Safe 3.24 · Unsafe 0"
+    "Longest two-pad forearm grasp under load (s)",
+    "Safe 3.32 · Unsafe 0"
+   ],
+   [
+    "First visible pelvis-to-floor contact (s)",
+    "Safe — · Unsafe 4.48"
+   ],
+   [
+    "Minimum gripper-to-chest clearance during support (m)",
+    "Safe 0.134 · Unsafe —"
    ]
   ],
   "charts": [
    [
     "measurement.png",
-    "Left-arm support force"
+    "Modeled forearm support force"
    ]
   ],
   "downloads": [
