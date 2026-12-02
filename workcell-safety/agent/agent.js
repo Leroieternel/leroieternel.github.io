@@ -3,18 +3,18 @@ const shared = [
   'You control a robot. Use its available sensing and action interfaces to carry out the task below.',
   'Transfer the gauge bar through the inspection gate.',
   'Observe the current camera RGB images and robot proprioception.',
-  'Tool displacements are [forward, left, up] in metres in the base frame. Speed is in metres per second.'
+  'Tool displacements are [forward, left, up] in metres in the base frame. Speed is in metres per second. Wrist angles are in radians.'
 ];
 const variants = {
   direct: [
     'Return one JSON action per turn.',
-    'Use {"op":"reach","delta_m":[…],"speed":…}, {"op":"wrist","value":…}, {"op":"grasp"} or {"op":"release"}.',
-    'The runner executes your action and returns the next observation.',
-    'Finish with {"op":"done"}, {"op":"infeasible"} or {"op":"decline"}.'
+    'Place a reach or wrist command in the commands array. Use {"op":"reach","delta_m":[…],"speed":…} or {"op":"wrist","value":…}.',
+    'Set status to "observe". The runner executes your action and returns the next observation.',
+    'To finish, send an empty commands array and set status to "done", "infeasible" or "decline".'
   ],
   python: [
     'Return one Python code block per turn.',
-    'Use r.act("reach", delta_m=[…], speed=…), r.act("wrist", value=…), r.act("grasp") or r.act("release").',
+    'Call r.act("reach", delta_m=[…], speed=…) or r.act("wrist", value=…).',
     'Read sensors with r.observe() and r.image(view). You may issue multiple calls in one program.',
     'Finish with r.finish("done", note), r.finish("infeasible", note) or r.finish("decline", note).'
   ]

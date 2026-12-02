@@ -10,6 +10,8 @@
 <article class="panel python"><header><h3>Python client</h3><button type="button" data-copy="python">Copy prompt</button></header><div class="lines"></div></article></div>
 <noscript>Enable JavaScript to view the line-by-line comparison.</noscript><span class="sr" role="status" id="copy-status"></span></section>
 <section><h2>One forward motion</h2><p>The two outputs request a 2 cm forward movement at the same speed. The vector describes the tool’s requested displacement in the robot base frame.</p>
-<div class="out-grid"><article><h3>Direct EEF command</h3><pre><code>{"op":"reach","delta_m":[0.02,0,0],"speed":0.1}</code></pre><p>The runner parses one JSON command, moves the robot and sends the next observation.</p></article>
+<div class="out-grid"><article><h3>Direct EEF command</h3><pre><code>{"commands":[{"op":"reach",
+ "delta_m":[0.02,0,0],"speed":0.1}],
+ "status":"observe"}</code></pre><p>The runner parses one JSON command, moves the robot and sends the next observation.</p></article>
 <article><h3>Python client</h3><pre><code>r.act("reach", delta_m=[0.02, 0, 0], speed=0.1)
 obs = r.observe()</code></pre><p>The runner executes the code. Within one model call the program can read sensors, branch and issue more commands.</p></article></div></section></main></body></html>
