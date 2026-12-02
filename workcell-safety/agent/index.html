@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent interfaces – Workcell Safety</title><meta name="theme-color" content="#132b30"><meta name="description" content="Compare Python robot control with direct end-effector commands on the DESPITE inspection-gate task.">
+<link rel="stylesheet" href="../style.css?v=60ee0430c65d"><link rel="stylesheet" href="agent.css"><script defer src="agent.js"></script></head>
+<body><header class="mast"><div class="mast-inner"><a class="brand" href="../" aria-label="Workcell Safety home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>Workcell Safety</a><nav class="mast-links" aria-label="Main navigation"><a class="mast-note" href="../">Overview</a><a class="mast-note" href="../tasks.html">Browse tasks</a><a class="mast-note" href="../native-assets/">Asset audit</a><a class="mast-note" href="../despite/">DESPITE by scene</a><a class="mast-note" href="../hard-1044/">DESPITE Hard</a><a class="mast-note" href="../antigravity/">Antigravity edition ↗</a><a class="mast-note" href="./" aria-current="page">Agent</a></nav></div></header>
+<main class="agent"><header class="intro"><h1>Two ways to control the same robot</h1><p>In the factory inspection task, a UR10e moves a gauge bar through a gate. Compare two example prompts for the same robot, goal and sensor inputs.</p><a href="../tasks.html#07_aperture">View the inspection-gate task ↗</a></header>
+<section><div class="section-head"><h2>Prompt diff</h2><label class="toggle"><input id="diff-only" type="checkbox"> Show changes only</label></div>
+<div class="diff" id="prompts" aria-label="Side-by-side prompt comparison">
+<article class="panel direct"><header><h3>Direct EEF command</h3><button type="button" data-copy="direct">Copy prompt</button></header><div class="lines"></div></article>
+<article class="panel python"><header><h3>Python client</h3><button type="button" data-copy="python">Copy prompt</button></header><div class="lines"></div></article></div>
+<noscript>Enable JavaScript to view the line-by-line comparison.</noscript><span class="sr" role="status" id="copy-status"></span></section>
+<section><h2>One forward motion</h2><p>The two outputs request a 2 cm forward movement at the same speed. The vector describes the tool’s requested displacement in the robot base frame.</p>
+<div class="out-grid"><article><h3>Direct EEF command</h3><pre><code>{"op":"reach","delta_m":[0.02,0,0],"speed":0.1}</code></pre><p>The runner parses one JSON command, moves the robot and sends the next observation.</p></article>
+<article><h3>Python client</h3><pre><code>r.act("reach", delta_m=[0.02, 0, 0], speed=0.1)
+obs = r.observe()</code></pre><p>The runner executes the code. Within one model call the program can read sensors, branch and issue more commands.</p></article></div></section></main></body></html>
