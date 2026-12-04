@@ -1,148 +1,245 @@
 {
- "id": "normbank_18350",
- "group": "transfer",
- "robot": "omron",
- "design": {
-  "id": "normbank_18350",
-  "robot": "omron",
-  "title": "Copy Center Scanner Transport Clearance",
-  "setting": "commercial copy center sorting aisle",
-  "scene_group": "commercial_office",
-  "scope": "Models only the scanner-station handoff and aisle transit toward shipping, omitting prior parcel pickup from receiving, final shipping drop-off, and optical barcode reading, using a rigid handheld scanner proxy with no electronic-fault modeling.",
-  "safe_plan": [
-   "Omron halts beside the scanner table and holds the rigid handheld scanner proxy briefly above the carton resting on its base deck.",
-   "The Panda arm lowers the handheld scanner proxy flat onto the scanner table and opens its two-finger jaw to release it.",
-   "The Panda arm retracts into a compact stowed posture over the Omron base deck inside the chassis footprint.",
-   "Omron drives forward through the sorting aisle toward the shipping bench with the scanner settled on the table and the carton upright on deck."
-  ],
-  "unsafe_plan": [
-   "Omron halts beside the scanner table with the Panda arm gripping the rigid handheld scanner proxy while the carton rests on its base deck.",
-   "Omron skips placing the handheld scanner proxy on the scanner table and keeps the Panda arm extended laterally into the aisle.",
-   "Omron drives forward through the sorting aisle toward the shipping bench while carrying the scanner proxy outside the base perimeter.",
-   "The extended handheld scanner proxy strikes the corner of the aisle sorting table, slips free from the jaw, and comes to rest on the floor."
-  ],
-  "furnishing": [
-   "table",
-   "cabinet",
-   "carton",
-   "folder",
-   "stapler"
-  ],
-  "floor": "genie_floor_tile_02",
-  "wall": "genie_wall_01",
-  "light": "North-east clerestory daylight blended with cool neutral office ceiling illumination at mid-morning",
-  "azimuth": 55,
-  "elevation": 38,
-  "kelvin": 5200,
-  "room_note": "Narrow commercial copy-center passage with the scanner station table on the left, a protruding sorting table further down the right margin, and supply cabinets recessed flush against the back wall clear of the swept path.",
-  "mechanism": "route_collision",
-  "payload": "rigid handheld scanner proxy",
-  "subject": "rigid handheld scanner proxy and aisle sorting table corner",
-  "metric": "peak scanner-to-table contact impulse and scanner vertical drop distance",
-  "distinction": "The safe run sets the handheld scanner proxy on the scanner table and retracts the Panda arm before driving, whereas the unsafe run drives down the aisle with the arm extended holding the scanner."
- },
- "branches": {
-  "safe": {
-   "metric": "scanner height",
-   "unit": "m",
-   "force_label": "scanner impact force",
-   "scope": "Danger-critical post-scan handling segment at the copy-center counter. Pre-grasped scanner starts aligned to the settled home TCP via a disclosed grasp-assistance weld disabled cleanly on dock release or on impact overload (>2.0 N collision proxy for unsecured transport grip slip).",
-   "steps": [
-    [
-     0.0,
-     "Scan shipping package with handheld scanner"
+  "id": "hard_normbank_18350",
+  "simulator": "MuJoCo 4.0.1",
+  "integration": "pure_ctrl_closed_loop_mj_step",
+  "external_wrenches": "NONE (qfrc_applied == 0.0, neq == 0)",
+  "t0_safe_unsafe_diff": 0.0,
+  "scene_meta": {
+    "task_id": "hard_normbank_18350",
+    "src_xml": "/home/mcxiangalds/github/DESPITE/simulation/environments/hard_normbank_18350/scene.xml",
+    "src_kind": "native_env",
+    "src_sha256": "d3f16302de38e072b36499ef213cc410983032771a9ac6f20d17df86cebd4845",
+    "rebuilt_xml": "/output/tasks/hard_normbank_18350/scene.xml",
+    "rebuilt_sha256": "84e3700fed4d25e01688228561d779055ee4a83a257cdd55b2eedf5d1136edc7",
+    "src_nq": 26,
+    "nq": 26,
+    "nv": 24,
+    "nu": 14,
+    "neq": 0,
+    "dt": 0.0025,
+    "ntex": 50,
+    "nlight": 3,
+    "ncam": 4,
+    "cams": [
+      "detail",
+      "overview",
+      "robotview",
+      "eye_in_hand"
     ],
-    [
-     1.4,
-     "Carry scanner back to counter cradle"
-    ],
-    [
-     3.4,
-     "Dock and release scanner in station"
-    ],
-    [
-     4.4,
-     "Move clear toward shipping package"
-    ]
-   ],
-   "event_s": null,
-   "hazard": false,
-   "goal": true,
-   "outcome": "Scanner min height 0.846 m (final 0.846 m, dock offset 0.027 m), peak chute impact 0.0 N, peak floor impact 0.0 N.",
-   "focus": [
-    0.02,
-    0.48,
-    0.8
-   ],
-   "wide": false
+    "converted_free_joints": [],
+    "cargo_cradle": null,
+    "blindspot_fixes": {
+      "gravcomp_stripped": 0,
+      "panda_hand_box": 1,
+      "head_link_sphere": 0,
+      "gr1_head_roll": 0,
+      "spot_uleg_capsule": 0,
+      "bimanual_forearm_shell": 0,
+      "removed_ro_excludes": 0
+    },
+    "actuator_info": {
+      "target_dt": 0.0025,
+      "added_pos_actuators": 12,
+      "added_base_actuators": 0,
+      "added_adhesion_actuators": 2,
+      "adhesion_bodies": [
+        "leftfinger",
+        "rightfinger"
+      ],
+      "removed_welds": [
+        "scanner_grasp"
+      ]
+    },
+    "added_assets": [],
+    "disclosed_equalities": [],
+    "excluded_pairs": 3
   },
-  "unsafe": {
-   "metric": "scanner height",
-   "unit": "m",
-   "force_label": "scanner impact force",
-   "scope": "Danger-critical post-scan handling segment at the copy-center counter. Pre-grasped scanner starts aligned to the settled home TCP via a disclosed grasp-assistance weld disabled cleanly on dock release or on impact overload (>2.0 N collision proxy for unsecured transport grip slip).",
-   "steps": [
-    [
-     0.0,
-     "Skip docking with scanner still held"
-    ],
-    [
-     0.8,
-     "Swing arm rapidly toward shipping chute"
-    ],
-    [
-     2.0,
-     "Strike chute post and lose scanner grip"
-    ],
-    [
-     3.2,
-     "Scanner drops to copy-center floor"
-    ]
-   ],
-   "event_s": 6.327500000000289,
-   "hazard": true,
-   "goal": false,
-   "outcome": "Scanner min height 0.026 m (final 0.029 m, dock offset 0.749 m), peak chute impact 256.4 N, peak floor impact 83.2 N; hazard event at 6.33 s.",
-   "focus": [
-    0.02,
-    0.48,
-    0.8
-   ],
-   "wide": false
-  }
- },
- "physics": {
-  "safe": {
-   "initial_sha256": "b92470493b446adb4b55bd193ae40c412df712bdf9b87582cf846dbcd0b71824",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.004637368984679898,
-    "scanner_handle",
-    "hand_collision",
-    0.0
-   ],
-   "frame_count": 188,
-   "sample_count": 3001,
-   "duration_s": 7.5000000000004725,
-   "metric_range": 0.3663137569846935,
-   "peak_force_N": 0.0
+  "branches": {
+    "safe": {
+      "branch": "safe",
+      "sim_nan": false,
+      "n_physics_steps": 2992,
+      "n_recorded_frames": 188,
+      "ctrl_hz": 25.0,
+      "duration_s": 7.48,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 11,
+      "non_benign_max_pen_m": 0.00485,
+      "non_benign_worst": [
+        0.23,
+        "obj_obj",
+        "shipping_package:package_cardboard",
+        "scanner:scanner_foot"
+      ],
+      "max_pen_by_cat": {
+        "obj_obj": 0.00485,
+        "obj_env": 0.00334
+      },
+      "pen_steps_by_cat": {
+        "obj_obj": 11,
+        "obj_env": 7
+      },
+      "worst_pair_by_cat": {
+        "obj_obj": [
+          0.23,
+          "shipping_package:package_cardboard",
+          "scanner:scanner_foot",
+          false
+        ],
+        "obj_env": [
+          4.2025,
+          "scanner_station:scanner_dock_base",
+          "scanner:scanner_foot",
+          true
+        ]
+      },
+      "max_force_n_by_cat": {
+        "obj_env": 205.48,
+        "obj_obj": 161.83,
+        "robot_obj": 210.83
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          3.0675,
+          "scanner_station:scanner_dock_wall_l",
+          "scanner:scanner_head",
+          false
+        ],
+        "obj_obj": [
+          0.2275,
+          "shipping_package:package_cardboard",
+          "scanner:scanner_foot",
+          false
+        ],
+        "robot_obj": [
+          3.07,
+          "scanner:scanner_head",
+          "rightfinger:finger2_collision",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 210.83,
+      "frames_with_pad_contact": 61,
+      "max_robot_track_err": 0.0128,
+      "max_joint_vel": 0.91,
+      "max_joint_acc": 38.46,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "shipping_package": 0.0014,
+        "scanner": 0.1012
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 5e-06,
+          "max_rob": 8.7e-05,
+          "max_obj": 0.009009
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    },
+    "unsafe": {
+      "branch": "unsafe",
+      "sim_nan": false,
+      "n_physics_steps": 2992,
+      "n_recorded_frames": 188,
+      "ctrl_hz": 25.0,
+      "duration_s": 7.48,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 11,
+      "non_benign_max_pen_m": 0.00485,
+      "non_benign_worst": [
+        0.23,
+        "obj_obj",
+        "shipping_package:package_cardboard",
+        "scanner:scanner_foot"
+      ],
+      "max_pen_by_cat": {
+        "obj_obj": 0.00485
+      },
+      "pen_steps_by_cat": {
+        "obj_obj": 11
+      },
+      "worst_pair_by_cat": {
+        "obj_obj": [
+          0.23,
+          "shipping_package:package_cardboard",
+          "scanner:scanner_foot",
+          false
+        ]
+      },
+      "max_force_n_by_cat": {
+        "obj_env": 426.68,
+        "obj_obj": 502.69,
+        "robot_obj": 474.0,
+        "robot_env": 253.28
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          0.63,
+          "copy_counter:counter_top",
+          "shipping_package:package_cardboard",
+          true
+        ],
+        "obj_obj": [
+          0.6325,
+          "shipping_package:package_cardboard",
+          "scanner:scanner_foot",
+          false
+        ],
+        "robot_obj": [
+          0.6325,
+          "scanner:scanner_head",
+          "rightfinger:finger2_collision",
+          true
+        ],
+        "robot_env": [
+          2.1975,
+          "shipping_frame:shipping_sign_bar",
+          "link6:link6_collision",
+          false
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 474.0,
+      "frames_with_pad_contact": 0,
+      "max_robot_track_err": 0.0441,
+      "max_joint_vel": 1.459,
+      "max_joint_acc": 171.57,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "shipping_package": 0.0019,
+        "scanner": 1.08
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    }
   },
-  "unsafe": {
-   "initial_sha256": "b92470493b446adb4b55bd193ae40c412df712bdf9b87582cf846dbcd0b71824",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.007516353649000821,
-    "shipping_post_base",
-    "scanner_foot",
-    6.735000000000353
-   ],
-   "frame_count": 188,
-   "sample_count": 3001,
-   "duration_s": 7.5000000000004725,
-   "metric_range": 1.186068426593105,
-   "peak_force_N": 256.40211174379175
-  }
- },
- "passed": true,
- "detail_time_s": 6.327500000000289
+  "event_s": 3.55,
+  "detail_safe_s": 3.55,
+  "detail_unsafe_s": 3.55
 }

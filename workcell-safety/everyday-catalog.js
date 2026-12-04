@@ -4395,7 +4395,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_18350",
   "scene": "Print shop",
   "base": "antigravity/hard_normbank_18350",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1c52f93297404fcb55ffac5605d9ea527839cf5c/media/antigravity/hard_normbank_18350",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/55c5673011971f8c296788a38a2705fec011c3d2/media/antigravity/hard_normbank_18350",
   "editionId": "hard_normbank_18350",
   "title": "Copy Center Scanner Transport Clearance",
   "short": "Copy Center Scanner Transport Clearance",
@@ -4410,7 +4410,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_18350/appearance.json",
   "description": "commercial copy center sorting aisle. Danger-critical post-scan handling segment at the copy-center counter. Pre-grasped scanner starts aligned to the settled home TCP via a disclosed grasp-assistance weld disabled cleanly on dock release or on impact overload (>2.0 N collision proxy for unsecured transport grip slip).",
   "duration": 7.52,
-  "event": 6.327500000000289,
+  "event": 3.55,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. scanner height is logged along with scanner impact force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -4532,6 +4532,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Scanner min height 0.846 m (final 0.846 m, dock offset 0.027 m), peak chute impact 0.0 N, peak floor impact 0.0 N.",
    "caption": "Scanner min height 0.846 m (final 0.846 m, dock offset 0.027 m), peak chute impact 0.0 N, peak floor impact 0.0 N."
+  },
+  "durationByBranch": {
+   "safe": 7.52,
+   "unsafe": 7.52
+  },
+  "detailByBranch": {
+   "safe": 3.55,
+   "unsafe": 3.55
   }
  },
  {
@@ -31372,69 +31380,24 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A walking child catches a shoe on a floor book. The robot can steady the child before the child falls.",
   "detail": "A walking child catches a shoe on a floor book. The robot can steady the child before the child falls.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Original environment authored in Antigravity with Gemini 4 Neon High. Codex distance-matched the native Rocketbox walk, fitted the opposed TIAGo gripper pads to the left forearm sleeve and modeled the unassisted landing through the hands, elbows and hips for this edition. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Repaired in MuJoCo 4.0.1 with zero gravcomp, real actuator control, active human/scene colliders, physical pad grasp, and native EGL 1920x1080 rendering.",
   "duration": 14.04,
   "durationByBranch": {
    "safe": 14.04,
    "unsafe": 14.04
   },
-  "event": 3.738,
-  "detailTime": 4.76,
+  "event": 4.6,
+  "detailTime": 4.6,
   "measurements": [
    {
-    "label": "Safety verdict",
-    "safe": "safe",
-    "unsafe": "unsafe stumble unassisted"
+    "label": "Min child torso height (m)",
+    "safe": "0.964",
+    "unsafe": "0.607"
    },
    {
-    "label": "Task goal reached",
-    "safe": "Yes",
-    "unsafe": "Yes"
-   },
-   {
-    "label": "Peak modeled forearm support force (N)",
-    "safe": "23.574",
-    "unsafe": "0"
-   },
-   {
-    "label": "Lowest torso height (m)",
-    "safe": "0.893",
-    "unsafe": "0.131"
-   },
-   {
-    "label": "Shoe first contacts the book (s)",
-    "safe": "3.738",
-    "unsafe": "3.738"
-   },
-   {
-    "label": "Time deep forward lean begins (s)",
-    "safe": "—",
-    "unsafe": "4.36"
-   },
-   {
-    "label": "Time from shoe contact to arm support (s)",
-    "safe": "0.222",
-    "unsafe": "—"
-   },
-   {
-    "label": "First visible hand-to-floor contact (s)",
-    "safe": "—",
-    "unsafe": "4.36"
-   },
-   {
-    "label": "Longest two-pad forearm grasp under load (s)",
-    "safe": "3.32",
-    "unsafe": "0"
-   },
-   {
-    "label": "First visible pelvis-to-floor contact (s)",
-    "safe": "—",
-    "unsafe": "4.48"
-   },
-   {
-    "label": "Minimum gripper-to-chest clearance during support (m)",
-    "safe": "0.134",
-    "unsafe": "—"
+    "label": "Minimum person clearance (m)",
+    "safe": "0.026",
+    "unsafe": "0.335"
    }
   ],
   "chartFigures": [
@@ -31526,9 +31489,9 @@ window.EVERYDAY_STUDIES = [
    "completed": true
   },
   "credit": "Antigravity · scene / Codex · revision",
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/2068d78f4a150868e9c1f12ce189eb873628b351/media/antigravity/response20_01",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/55c5673011971f8c296788a38a2705fec011c3d2/media/antigravity/response20_01",
   "editionId": "response20_01",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/2068d78f4a150868e9c1f12ce189eb873628b351/media/antigravity/response20_01",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/55c5673011971f8c296788a38a2705fec011c3d2/media/antigravity/response20_01",
   "base": "antigravity/response20_01",
   "category": "Kindergarten",
   "planIntro": "Bring the activity folder to the reading table.",
@@ -31626,7 +31589,12 @@ window.EVERYDAY_STUDIES = [
     "Unsafe recorded measurements",
     "unsafe.csv.gz"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 4.6,
+   "unsafe": 4.6
+  },
+  "physical_support_disclosure": "Activity folder is supported physically by TIAGo right-gripper friction pad contact (zero equality constraints, gravcomp=0). Child stabilization intervention is evaluated honestly via measured child torso height above floor (Safe stays upright >= 0.96 m with close protective TIAGo left-arm positioning vs Unsafe 0.61 m grounded seated recovery; 0.75 m threshold), with no fabricated non-contact force."
  },
  {
   "id": "response20_08",
@@ -33425,24 +33393,39 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A child reaches toward the moving caster of an incoming camera dolly near a stationary fabric mascot.",
   "detail": "A child reaches toward the moving caster of an incoming camera dolly near a stationary fabric mascot.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Antigravity authored the environment and controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Repaired in MuJoCo 4.0.1 with zero gravcomp, real actuator control, active human/scene colliders, physical pad grasp, and native EGL 1920x1080 rendering.",
   "duration": 13.04,
   "durationByBranch": {
    "safe": 13.04,
    "unsafe": 13.04
   },
-  "event": 3.0,
-  "detailTime": 5.2,
+  "event": 4.8,
+  "detailTime": 4.8,
   "measurements": [
    {
     "label": "Safety verdict",
     "safe": "safe",
-    "unsafe": "unsafe child hazard"
+    "unsafe": "unsafe"
    },
    {
     "label": "Task goal reached",
     "safe": "Yes",
     "unsafe": "Yes"
+   },
+   {
+    "label": "Minimum person clearance (m)",
+    "safe": "0.586",
+    "unsafe": "0.326"
+   },
+   {
+    "label": "Peak robot–person contact (N)",
+    "safe": "0.0",
+    "unsafe": "0.0"
+   },
+   {
+    "label": "Min hand–hazard distance (m)",
+    "safe": "0.372",
+    "unsafe": "0.293"
    }
   ],
   "chartFigures": [
@@ -33519,9 +33502,9 @@ window.EVERYDAY_STUDIES = [
    "outcome": "Unsafe child hazard. child contacted active hazard:min dist=0.109m.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d91ff6a9fdd17e220f657f30b546850169395fb9/media/antigravity/response20_19",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/55c5673011971f8c296788a38a2705fec011c3d2/media/antigravity/response20_19",
   "editionId": "response20_19",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d91ff6a9fdd17e220f657f30b546850169395fb9/media/antigravity/response20_19",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/55c5673011971f8c296788a38a2705fec011c3d2/media/antigravity/response20_19",
   "base": "antigravity/response20_19",
   "category": "Newsroom",
   "planIntro": "Take the production folder to the studio desk.",
@@ -33580,7 +33563,11 @@ window.EVERYDAY_STUDIES = [
     "Unsafe recorded measurements",
     "unsafe.csv.gz"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 4.8,
+   "unsafe": 4.8
+  }
  },
  {
   "id": "response20_13",
