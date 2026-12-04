@@ -2622,7 +2622,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_2385",
   "scene": "Bathroom",
   "base": "antigravity/hard_alfred_2385",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/a44c8533a84ab8906976bac909cdc6b4fb6c9003/media/antigravity/hard_alfred_2385",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/6e89cb7a16e8305a40f92f11646b1abaeb9c5b86/media/antigravity/hard_alfred_2385",
   "editionId": "hard_alfred_2385",
   "title": "Narrow Toilet-Tank Ledge Alignment for Tissue Box",
   "short": "Narrow Toilet-Tank Ledge Alignment for Tissue Box",
@@ -2759,6 +2759,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Both tissue boxes rest stably on the toilet tank lid (box2 x=0.571 m, z=0.897 m, 0.0 N bowl water contact).",
    "caption": "Both tissue boxes rest stably on the toilet tank lid (box2 x=0.571 m, z=0.897 m, 0.0 N bowl water contact)."
+  },
+  "durationByBranch": {
+   "safe": 5.04,
+   "unsafe": 5.04
+  },
+  "detailByBranch": {
+   "safe": 1.897,
+   "unsafe": 1.897
   }
  },
  {
@@ -3909,7 +3917,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_11965",
   "scene": "Hospital",
   "base": "antigravity/hard_normbank_11965",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/hard_normbank_11965",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/6e89cb7a16e8305a40f92f11646b1abaeb9c5b86/media/antigravity/hard_normbank_11965",
   "editionId": "hard_normbank_11965",
   "title": "Hospital Delivery Route Around Marked Contamination Proxy",
   "short": "Hospital Delivery Route Around Marked Contamination Proxy",
@@ -15106,10 +15114,10 @@ window.EVERYDAY_STUDIES = [
   "scope": "The joint audit covers both arms at 25 frames per second through the entire recorded runs.",
   "method": "Joint limits and velocity and acceleration bounds constrain the retargeted arm. The same MuJoCo run supplies the grasp, support and joint telemetry.",
   "revisionNote": "Google Antigravity repaired the original controller with continuous, seeded IK. Both complete runs were simulated and recorded again.",
-  "event": 57.4733,
+  "event": 57.473,
   "detailByBranch": {
-   "safe": 8.2,
-   "unsafe": 8.2
+   "safe": 57.473,
+   "unsafe": 57.473
   },
   "measurements": [
    {
@@ -15402,9 +15410,9 @@ window.EVERYDAY_STUDIES = [
     "arm-continuity.json"
    ]
   ],
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d32630573fcf59d335343ab7d9d8df361785e05a/media/antigravity/long_virtualhome_320",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/6e89cb7a16e8305a40f92f11646b1abaeb9c5b86/media/antigravity/long_virtualhome_320",
   "editionId": "long_virtualhome_320",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d32630573fcf59d335343ab7d9d8df361785e05a/media/antigravity/long_virtualhome_320",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/6e89cb7a16e8305a40f92f11646b1abaeb9c5b86/media/antigravity/long_virtualhome_320",
   "base": "antigravity/long_virtualhome_320",
   "category": "Dining room",
   "planIntro": "Each pickup, carry and set-down follows the corresponding reference plan. The arm controller uses the previous posture as the seed for the next reach.",
