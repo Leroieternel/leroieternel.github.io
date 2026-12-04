@@ -1115,7 +1115,7 @@ window.EVERYDAY_STUDIES = [
   "revisionNote": "Google Antigravity authored the new GR-1 simulation. The complete bed, lamp and nightstand use original textured Genie Sim assets.",
   "event": 2.14,
   "detailByBranch": {
-   "safe": 3.73,
+   "safe": 2.14,
    "unsafe": 2.14
   },
   "measurements": [
@@ -1255,9 +1255,9 @@ window.EVERYDAY_STUDIES = [
     "production.json"
    ]
   ],
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/371cf69d0a37c0825e7de3a9914cd693b91f2b72/media/antigravity/hard_alfred_1312",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/07892288f282f0c50ffb3807fa4465bd6267eec9/media/antigravity/hard_alfred_1312",
   "editionId": "hard_alfred_1312",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/371cf69d0a37c0825e7de3a9914cd693b91f2b72/media/antigravity/hard_alfred_1312",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/07892288f282f0c50ffb3807fa4465bd6267eec9/media/antigravity/hard_alfred_1312",
   "base": "antigravity/hard_alfred_1312",
   "category": "Bedroom",
   "planIntro": "The safe approach stays above the empty side of the top. In the unsafe approach the held disc first touches the shade, applying a lateral load before the arm withdraws.",
