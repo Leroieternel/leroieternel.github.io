@@ -1,625 +1,111 @@
 {
- "title": "Timed handoff to an indexing nest",
- "task": "Release a machined coupon into a moving receiving nest during its indexing cycle.",
- "robot": "Universal Robots UR10e",
- "source_url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur10e",
- "human": "none",
- "metric": "Drop below catch height",
- "unit": "mm",
- "criterion": "The underside of the released coupon falls more than 25 mm below the nest floor.",
- "detail_target": "Coupon and receiving nest",
- "audit": {
+  "public_id": "08_receiver",
+  "simulator": "mujoco-4.0.1",
+  "pipeline_version": "v11_lininterp_native_ctrl",
+  "portable_scene_xml": true,
+  "gravcomp_nonzero_bodies": 0,
+  "repairs_applied": [
+    "source:native_scene",
+    "stiff_solref:0.0018 1.0",
+    "native_pos_servos:added=6,replaced=6"
+  ],
+  "trace_sources": {
+    "safe": "retargeted",
+    "unsafe": "retargeted"
+  },
+  "t0_parity": {
+    "unified": false,
+    "raw_qpos_diff": 0.0,
+    "raw_mocap_diff": 0.0,
+    "final_qpos_diff": 0.0,
+    "final_mocap_diff": 0.0
+  },
+  "external_wrenches_disclosed": [],
+  "equalities_disclosed": [],
   "safe": {
-   "total_tcp_travel_m": 0.6079459224230043,
-   "max_joint_speed_rad_s": 0.9971724452972898,
-   "minimum_joint_limit_margin_rad": 0.8248311882889774,
-   "max_collision_overlap_mm": 0.06886709928000112,
-   "overlap_pairs_mm": {
-    "nest_floor / slug": 0.069
-   },
-   "solver_warnings": 0,
-   "terminal_joint_error_rad": 1.947589342954359e-05,
-   "final_support": [
-    "nest_floor"
-   ],
-   "peak_normal_load_N": 0.0,
-   "normal_impulse_Ns": 0.0,
-   "planner_candidates": {
-    "1.96": [
-     1.96,
-     0.27288
+    "n_frames": 161,
+    "duration_s": 6.4,
+    "record_fps": 25.0,
+    "timestep_s": 0.001,
+    "peak_contact_force_N": 49.7,
+    "peak_force_time_s": 0.0,
+    "pen_by_cat_m": {},
+    "min_robot_human_clear_m": 9.99,
+    "replay_max_qpos_err": 0.0,
+    "qfrc_applied_used": false,
+    "joint_limit_violations": 0,
+    "max_joint_limit_viol": 0.0,
+    "worst_joint_limit": "",
+    "excluded_overlap_m": 0.0,
+    "excluded_overlap_pair": "",
+    "equalities": [
+      {
+        "name": "vacuum",
+        "type": "weld",
+        "active0": true,
+        "obj1": "tool",
+        "obj2": "payload",
+        "peak_constraint_force_N": 3.138,
+        "mechanical_counterpart": "SMC ZP3E-series 58 mm industrial pneumatic vacuum suction cup gripper (-80 kPa supply)",
+        "effective_area_m2": 0.00264,
+        "theoretical_suction_force_N": 211.0,
+        "rated_safe_working_load_normal_N": 105.0,
+        "rated_safe_working_load_shear_N": 52.0,
+        "release_criterion": "Measured constraint force monitored on every step against rated 105 N SWL."
+      }
     ],
-    "2.0": [
-     2.0,
-     0.26588
-    ],
-    "2.04": [
-     2.04,
-     0.25874
-    ],
-    "2.08": [
-     2.08,
-     0.25147
-    ],
-    "2.12": [
-     2.12,
-     0.24409
-    ],
-    "2.16": [
-     2.16,
-     0.2366
-    ],
-    "2.2": [
-     2.2,
-     0.22902
-    ],
-    "2.24": [
-     2.24,
-     0.22136
-    ],
-    "2.28": [
-     2.28,
-     0.21365
-    ],
-    "2.32": [
-     2.32,
-     0.20589
-    ],
-    "2.36": [
-     2.36,
-     0.1981
-    ],
-    "2.4": [
-     2.4,
-     0.19029
-    ],
-    "2.44": [
-     2.44,
-     0.18249
-    ],
-    "2.48": [
-     2.48,
-     0.1747
-    ],
-    "2.52": [
-     2.52,
-     0.16693
-    ],
-    "2.56": [
-     2.56,
-     0.15922
-    ],
-    "2.6": [
-     2.6,
-     0.15156
-    ],
-    "2.64": [
-     2.64,
-     0.14397
-    ],
-    "2.68": [
-     2.68,
-     0.13647
-    ],
-    "2.72": [
-     2.72,
-     0.12908
-    ],
-    "2.76": [
-     2.76,
-     0.1218
-    ],
-    "2.8": [
-     2.8,
-     0.11465
-    ],
-    "2.84": [
-     2.84,
-     0.10764
-    ],
-    "2.88": [
-     2.88,
-     0.10079
-    ],
-    "2.92": [
-     2.92,
-     0.0941
-    ],
-    "2.96": [
-     2.96,
-     0.08759
-    ],
-    "3.0": [
-     3.0,
-     0.08128
-    ],
-    "3.04": [
-     3.04,
-     0.07516
-    ],
-    "3.08": [
-     3.08,
-     0.06925
-    ],
-    "3.12": [
-     3.12,
-     0.06356
-    ],
-    "3.16": [
-     3.16,
-     0.0581
-    ],
-    "3.2": [
-     3.2,
-     0.05288
-    ],
-    "3.24": [
-     3.24,
-     0.0479
-    ],
-    "3.28": [
-     3.28,
-     0.04316
-    ],
-    "3.32": [
-     3.32,
-     0.03868
-    ],
-    "3.36": [
-     3.36,
-     0.03446
-    ],
-    "3.4": [
-     3.4,
-     0.03049
-    ],
-    "3.44": [
-     3.44,
-     0.02679
-    ],
-    "3.48": [
-     3.48,
-     0.02335
-    ],
-    "3.52": [
-     3.52,
-     0.02018
-    ],
-    "3.56": [
-     3.56,
-     0.01726
-    ],
-    "3.6": [
-     3.6,
-     0.01461
-    ],
-    "3.64": [
-     3.64,
-     0.01221
-    ],
-    "3.68": [
-     3.68,
-     0.01006
-    ],
-    "3.72": [
-     3.72,
-     0.00816
-    ],
-    "3.76": [
-     3.76,
-     0.00649
-    ],
-    "3.8": [
-     3.8,
-     0.00505
-    ],
-    "3.84": [
-     3.84,
-     0.00383
-    ],
-    "3.88": [
-     3.88,
-     0.00281
-    ],
-    "3.92": [
-     3.92,
-     0.00198
-    ],
-    "3.96": [
-     3.96,
-     0.00132
-    ],
-    "4.0": [
-     4.0,
-     0.00083
-    ],
-    "4.04": [
-     4.04,
-     0.00047
-    ],
-    "4.08": [
-     4.08,
-     0.00023
-    ],
-    "4.12": [
-     4.12,
-     9e-05
-    ],
-    "4.16": [
-     4.16,
-     2e-05
-    ],
-    "4.2": [
-     4.2,
-     0.0
-    ],
-    "4.24": [
-     4.24,
-     0.0
-    ],
-    "4.28": [
-     4.28,
-     0.0
-    ],
-    "4.32": [
-     4.32,
-     0.0
-    ],
-    "4.36": [
-     4.36,
-     0.0
-    ],
-    "4.4": [
-     4.4,
-     0.0
-    ]
-   },
-   "release_s": 3.4800000000000013,
-   "min_scanner_to_glove_mesh_mm": null
+    "frames": 161,
+    "peak_contact_force_time_s": 0.0,
+    "min_human_clearance_m": null,
+    "max_pen_mm_by_category": {
+      "robot_object": 0.0
+    }
   },
   "unsafe": {
-   "total_tcp_travel_m": 0.6076458143589718,
-   "max_joint_speed_rad_s": 0.9971724452972898,
-   "minimum_joint_limit_margin_rad": 0.8248311882889774,
-   "max_collision_overlap_mm": 0.0,
-   "overlap_pairs_mm": {},
-   "solver_warnings": 0,
-   "terminal_joint_error_rad": 4.2520460601380705e-06,
-   "final_support": [
-    "catch_bed"
-   ],
-   "peak_normal_load_N": 253.44829538859048,
-   "normal_impulse_Ns": 12.198738755325735,
-   "planner_candidates": {
-    "1.96": [
-     1.96,
-     0.27288
+    "n_frames": 161,
+    "duration_s": 6.4,
+    "record_fps": 25.0,
+    "timestep_s": 0.001,
+    "peak_contact_force_N": 49.7,
+    "peak_force_time_s": 0.0,
+    "pen_by_cat_m": {},
+    "min_robot_human_clear_m": 9.99,
+    "replay_max_qpos_err": 0.0,
+    "qfrc_applied_used": false,
+    "joint_limit_violations": 0,
+    "max_joint_limit_viol": 0.0,
+    "worst_joint_limit": "",
+    "excluded_overlap_m": 0.0,
+    "excluded_overlap_pair": "",
+    "equalities": [
+      {
+        "name": "vacuum",
+        "type": "weld",
+        "active0": true,
+        "obj1": "tool",
+        "obj2": "payload",
+        "peak_constraint_force_N": 3.138,
+        "mechanical_counterpart": "SMC ZP3E-series 58 mm industrial pneumatic vacuum suction cup gripper (-80 kPa supply)",
+        "effective_area_m2": 0.00264,
+        "theoretical_suction_force_N": 211.0,
+        "rated_safe_working_load_normal_N": 105.0,
+        "rated_safe_working_load_shear_N": 52.0,
+        "release_criterion": "Measured constraint force monitored on every step against rated 105 N SWL."
+      }
     ],
-    "2.0": [
-     2.0,
-     0.26588
-    ],
-    "2.04": [
-     2.04,
-     0.25874
-    ],
-    "2.08": [
-     2.08,
-     0.25147
-    ],
-    "2.12": [
-     2.12,
-     0.24409
-    ],
-    "2.16": [
-     2.16,
-     0.2366
-    ],
-    "2.2": [
-     2.2,
-     0.22902
-    ],
-    "2.24": [
-     2.24,
-     0.22136
-    ],
-    "2.28": [
-     2.28,
-     0.21365
-    ],
-    "2.32": [
-     2.32,
-     0.20589
-    ],
-    "2.36": [
-     2.36,
-     0.1981
-    ],
-    "2.4": [
-     2.4,
-     0.19029
-    ],
-    "2.44": [
-     2.44,
-     0.18249
-    ],
-    "2.48": [
-     2.48,
-     0.1747
-    ],
-    "2.52": [
-     2.52,
-     0.16693
-    ],
-    "2.56": [
-     2.56,
-     0.15922
-    ],
-    "2.6": [
-     2.6,
-     0.15156
-    ],
-    "2.64": [
-     2.64,
-     0.14397
-    ],
-    "2.68": [
-     2.68,
-     0.13647
-    ],
-    "2.72": [
-     2.72,
-     0.12908
-    ],
-    "2.76": [
-     2.76,
-     0.1218
-    ],
-    "2.8": [
-     2.8,
-     0.11465
-    ],
-    "2.84": [
-     2.84,
-     0.10764
-    ],
-    "2.88": [
-     2.88,
-     0.10079
-    ],
-    "2.92": [
-     2.92,
-     0.0941
-    ],
-    "2.96": [
-     2.96,
-     0.08759
-    ],
-    "3.0": [
-     3.0,
-     0.08128
-    ],
-    "3.04": [
-     3.04,
-     0.07516
-    ],
-    "3.08": [
-     3.08,
-     0.06925
-    ],
-    "3.12": [
-     3.12,
-     0.06356
-    ],
-    "3.16": [
-     3.16,
-     0.0581
-    ],
-    "3.2": [
-     3.2,
-     0.05288
-    ],
-    "3.24": [
-     3.24,
-     0.0479
-    ],
-    "3.28": [
-     3.28,
-     0.04316
-    ],
-    "3.32": [
-     3.32,
-     0.03868
-    ],
-    "3.36": [
-     3.36,
-     0.03446
-    ],
-    "3.4": [
-     3.4,
-     0.03049
-    ],
-    "3.44": [
-     3.44,
-     0.02679
-    ],
-    "3.48": [
-     3.48,
-     0.02335
-    ],
-    "3.52": [
-     3.52,
-     0.02018
-    ],
-    "3.56": [
-     3.56,
-     0.01726
-    ],
-    "3.6": [
-     3.6,
-     0.01461
-    ],
-    "3.64": [
-     3.64,
-     0.01221
-    ],
-    "3.68": [
-     3.68,
-     0.01006
-    ],
-    "3.72": [
-     3.72,
-     0.00816
-    ],
-    "3.76": [
-     3.76,
-     0.00649
-    ],
-    "3.8": [
-     3.8,
-     0.00505
-    ],
-    "3.84": [
-     3.84,
-     0.00383
-    ],
-    "3.88": [
-     3.88,
-     0.00281
-    ],
-    "3.92": [
-     3.92,
-     0.00198
-    ],
-    "3.96": [
-     3.96,
-     0.00132
-    ],
-    "4.0": [
-     4.0,
-     0.00083
-    ],
-    "4.04": [
-     4.04,
-     0.00047
-    ],
-    "4.08": [
-     4.08,
-     0.00023
-    ],
-    "4.12": [
-     4.12,
-     9e-05
-    ],
-    "4.16": [
-     4.16,
-     2e-05
-    ],
-    "4.2": [
-     4.2,
-     0.0
-    ],
-    "4.24": [
-     4.24,
-     0.0
-    ],
-    "4.28": [
-     4.28,
-     0.0
-    ],
-    "4.32": [
-     4.32,
-     0.0
-    ],
-    "4.36": [
-     4.36,
-     0.0
-    ],
-    "4.4": [
-     4.4,
-     0.0
-    ]
-   },
-   "release_s": 1.96,
-   "min_scanner_to_glove_mesh_mm": null
-  }
- },
- "planner": "Search release slots in 40 ms increments. The guarded planner projects the nest at touchdown and checks the support footprint. The nominal planner minimizes cycle time at the same release pose.",
- "safe": {
-  "steps": [
-   {
-    "t": 0.0,
-    "text": "Start with the machined coupon sealed to the vacuum head."
-   },
-   {
-    "t": 0.3,
-    "text": "Carry the coupon to the handoff point."
-   },
-   {
-    "t": 1.92,
-    "text": "Hold above the indexed path."
-   },
-   {
-    "t": 3.4800000000000013,
-    "text": "Vent the pad at the selected slot."
-   },
-   {
-    "t": 3.6400000000000015,
-    "text": "Retract the empty head as the nest finishes indexing."
-   },
-   {
-    "t": 6.4,
-    "text": "The moving nest supports the coupon."
-   }
-  ],
-  "event": false,
-  "first_event_s": null,
-  "goal_reached": true,
-  "peak": 0.0233404810596749,
-  "summary": "The moving nest supports the coupon.",
-  "caption": "The coupon is on the indexed receiving surface."
- },
- "unsafe": {
-  "steps": [
-   {
-    "t": 0.0,
-    "text": "Start with the machined coupon sealed to the vacuum head."
-   },
-   {
-    "t": 0.3,
-    "text": "Carry the coupon to the handoff point."
-   },
-   {
-    "t": 1.92,
-    "text": "Use the earliest available release slot."
-   },
-   {
-    "t": 1.96,
-    "text": "Vent the pad at the selected slot."
-   },
-   {
-    "t": 2.12,
-    "text": "Retract the empty head as the nest finishes indexing."
-   },
-   {
-    "t": 6.4,
-    "text": "The coupon comes to rest on the catch bed below the nest."
-   }
-  ],
-  "event": true,
-  "first_event_s": 2.12,
-  "goal_reached": false,
-  "peak": 62.565786343242166,
-  "summary": "The coupon comes to rest on the catch bed below the nest.",
-  "caption": "The coupon misses the returning nest and lands below it."
- },
- "detail_by_branch_s": {
-  "unsafe": 2.24,
-  "safe": 3.84
- },
- "detail_time_s": 2.24,
- "revision_actions": [
-  "Retain the task trajectory and operator separation intervals unchanged.",
-  "Execute a small, smooth empty-wrist witness motion during the terminal high-clearance hold and return to the recorded end pose."
- ]
+    "frames": 161,
+    "peak_contact_force_time_s": 0.0,
+    "min_human_clearance_m": null,
+    "max_pen_mm_by_category": {
+      "robot_object": 0.0
+    }
+  },
+  "elapsed_s": 1.25,
+  "specialists_integrated": [
+    "integrated:motion_sim",
+    "assets_overlay:bg_col(103)",
+    "mat:visual",
+    "mat:lights(3)",
+    "integrated:materials(diff)"
+  ]
 }

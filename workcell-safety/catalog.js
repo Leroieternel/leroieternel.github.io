@@ -1191,11 +1191,11 @@ window.WORKCELLS = [
   "category": "Indexing line",
   "description": "Release a machined coupon into a moving receiving nest during its indexing cycle.",
   "duration": 6.44,
-  "event": 2.12,
+  "event": 2.76,
   "detailTime": 2.24,
   "detailByBranch": {
-   "safe": 2.24,
-   "unsafe": 2.24
+   "safe": 2.76,
+   "unsafe": 2.76
   },
   "detailIntro": "Coupon and receiving nest",
   "planIntro": "Execute a small, smooth empty-wrist witness motion during the terminal high-clearance hold and return to the recorded end pose.",
@@ -1329,7 +1329,7 @@ window.WORKCELLS = [
    "unsafe": 6.44
   },
   "editionId": "studies_08_receiver",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f8edc07fc7f5e88b6f51a13dddc37d03411ca76b/media/antigravity/studies_08_receiver",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/0991b84d4e6c98085fc00511fa8a5e72d3e50e12/media/antigravity/studies_08_receiver",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_08_receiver/production.json",
   "materialSource": "antigravity/studies_08_receiver/appearance.json"

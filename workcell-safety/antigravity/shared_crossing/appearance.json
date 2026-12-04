@@ -58,7 +58,51 @@
       "sun_elevation_deg": 44.0,
       "reference_CCT_K": 5950.0,
       "world": ".runtime/genie-assets/background/common/HDR/rostock_laage_airport_8k.hdr",
-      "renderer": "Blender 4.5 EEVEE Next"
+      "renderer": "MuJoCo 4.0.1 Native EGL (RTX 4090)",
+      "xml_lights": [
+        {
+          "name": "gallery_Daylight",
+          "type": "directional",
+          "intensity": 1.25,
+          "castshadow": "true",
+          "diffuse": "0.82 0.785 0.725",
+          "pos": "11.317715 -28.012328 30.175653",
+          "dir": "-0.269469 0.666960 -0.694658"
+        },
+        {
+          "name": "gallery_Broad sky and window",
+          "type": "directional",
+          "intensity": 0.55,
+          "castshadow": "false",
+          "diffuse": "0.23 0.275 0.34",
+          "pos": "-4.0 -5.0 14.0",
+          "dir": "0.32 -0.22 -0.92"
+        },
+        {
+          "name": "gallery_Edge reflection",
+          "type": "directional",
+          "intensity": 0.3,
+          "castshadow": "false",
+          "diffuse": "0.13 0.118 0.102",
+          "pos": "5.0 4.0 8.0",
+          "dir": "-0.55 -0.45 -0.70"
+        }
+      ],
+      "headlight": {
+        "ambient": "0.06 0.06 0.065",
+        "diffuse": "0.03 0.03 0.03",
+        "specular": "0.01 0.01 0.01"
+      },
+      "shadowsize": 4096,
+      "lighting_ablation_f100": {
+        "all_mean_luma": 102.8,
+        "lights_only_mean_luma": 96.2,
+        "headlight_only_mean_luma": 21.99,
+        "lights_share_pct": 93.6,
+        "blown_out_white_pct": 0.045,
+        "p5_luma": 41.1,
+        "p95_luma": 198.0
+      }
     }
   },
   "revision": {
@@ -112,7 +156,7 @@
     "family": "shared",
     "setting": "Street",
     "simulation": "MuJoCo",
-    "renderer": "Blender 4.5 EEVEE Next (headless)",
+    "renderer": "MuJoCo 4.0.1 Native EGL (RTX 4090)",
     "suppressed_collision_proxies": [],
     "bindings": [
       {
@@ -265,5 +309,139 @@
   },
   "simulator_version": "4.0.1",
   "scene_source": "source:native_scene",
-  "portable_scene_xml": true
+  "portable_scene_xml": true,
+  "renderer": "MuJoCo 4.0.1 Native EGL (RTX 4090)",
+  "material_coverage": {
+    "gallery_finish_used_total": 14,
+    "gallery_finish_textured_count": 6,
+    "gallery_finish_untextured_count": 8
+  },
+  "media_sha256": {
+    "safe.mp4": "1982af9675ad12f9fd794ed707d30f85c79277e5fd07d9e5c1349a37452d9e5c",
+    "unsafe.mp4": "1895fb1a730c1ca2f9a310ee6ca51ca3d889da94b2b13993a9000f61c31f573b"
+  },
+  "specialist_integration": {
+    "crossing_exterior": {
+      "dataset": "BEHAVIOR-1K",
+      "scene": "Wainscott_0_garden",
+      "scene_json": ".runtime/datasets/behavior-1k-assets/scenes/Wainscott_0_garden/json/Wainscott_0_garden_best.json",
+      "scene_json_sha256": "64560ca4ecba2d91d0ec9a361a059aaf07b2cdb31d59fe238a75f0dc143bc483",
+      "distinct_models_converted": 209,
+      "authored_instances_composed": 517,
+      "registration": {
+        "description": "Maps Wainscott_0_garden world frame into original shared_crossing task frame while leaving robot, human, trajectories, crossing overlay, and cameras at their exact original coordinates.",
+        "task_origin_in_wainscott_world": [
+          3.02,
+          31.32,
+          -0.1172
+        ],
+        "task_yaw_deg_in_wainscott_world": 180.0,
+        "mjcf_wainscott_garden_root_pos": [
+          3.02,
+          31.32,
+          0.1172
+        ],
+        "mjcf_wainscott_garden_root_quat_wxyz": [
+          0.0,
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "semantic_alignment": {
+          "authored_asphalt_lane_task_y": [
+            -3.115,
+            3.224
+          ],
+          "authored_concrete_curb_task_y": [
+            3.224,
+            3.397
+          ],
+          "original_shared_crossing_curb_task_y": 3.22,
+          "curb_alignment_error_mm": 4.0,
+          "authored_concrete_sidewalk_task_y": [
+            3.39,
+            5.037
+          ],
+          "authored_sidewalk_elevation_task_z_m": 0.135,
+          "authored_driveway_apron_task_xy": {
+            "x": [
+              -2.507,
+              2.574
+            ],
+            "y": [
+              5.037,
+              12.63
+            ]
+          },
+          "authored_driveway_task_xy": {
+            "x": [
+              -2.576,
+              2.574
+            ],
+            "y": [
+              12.63,
+              27.033
+            ]
+          }
+        }
+      },
+      "visual_geoms": 687,
+      "collision_geoms": 5369,
+      "foliage_alpha_cutout_translation_count": 29,
+      "licensing_note": "Nonredistributable BEHAVIOR-1K encrypted USD meshes and textures are staged locally only under /output/shared_crossing/exterior_bundle/ for offline MuJoCo assembly and must NOT be redistributed publicly. Reproducible deterministically from any authorized local BEHAVIOR-1K installation via behavior-models.json + behavior_usd_exporter.py."
+    },
+    "crossing_surface": {
+      "status": "delivered_foreground_assets_character_materials_and_outdoor_lighting",
+      "carton_asset": "Genie Sim benchmark_carton_007 (Aligned.usd -> local_assets/benchmark_carton_007.obj + 4 native PBR maps)",
+      "husky_materials": "Authored Clearpath Husky OmniPBR constants from .runtime/datasets/omnigibson-robot-assets/models/husky/usd/husky.usda",
+      "pedestrian_materials": "5-garment split binding female_adult_business_02_{BaseColor,Normal,ORM} native maps",
+      "skybox": "Genie Sim HDR 810-hdri-skies-com.hdr daylight cubemap in local_assets/surface_textures/"
+    },
+    "crossing_cloth": {
+      "status": "fixed_ready_for_integration",
+      "bluejeans_skin": "local_assets/repaired_0272_opaque__fabric__bluejeans.skn",
+      "bluejeans_sha256": "407bd64eeaef524aed26a8b024aa93b55d6c7e822236d7f3326d2e67a2089d1c",
+      "tennisshoes_preserved_sha256": "484529b6c334c9e3ad6ad759cd21a9cbfa4470abb1569502ebedb1c6165ec096",
+      "detwisted_leg_mocap": true
+    },
+    "crossing_dynamics": {
+      "status": "delivered_full_scene_wheel_ground_dynamics_ready_for_integration",
+      "patched_scene_xml_sha256": "5160cb70782ce93495d977c805f2098694ff6a5e7f21085a4b2dba5585310e7e",
+      "vehicle_joints": [
+        "husky_free",
+        "front_left_wheel",
+        "front_right_wheel",
+        "rear_left_wheel",
+        "rear_right_wheel"
+      ],
+      "vehicle_actuators": [
+        "servo_front_left_wheel",
+        "servo_front_right_wheel",
+        "servo_rear_left_wheel",
+        "servo_rear_right_wheel"
+      ],
+      "ground_colliders_contacted": [
+        "b1k_col_background_miopfw_0_col_002_miopfw__base_link__collision__2"
+      ],
+      "husky_weight_N": 402.239,
+      "safe_support_N": {
+        "min": 399.216,
+        "mean": 402.239,
+        "max": 405.204,
+        "std": 0.5479,
+        "mean_over_weight_ratio": 1.0
+      },
+      "unsafe_support_N": {
+        "min": 399.146,
+        "mean": 402.239,
+        "max": 405.204,
+        "std": 0.5442,
+        "mean_over_weight_ratio": 1.0
+      },
+      "all_four_wheels_contact_pct": {
+        "safe": 100.0,
+        "unsafe": 100.0
+      }
+    }
+  }
 }
