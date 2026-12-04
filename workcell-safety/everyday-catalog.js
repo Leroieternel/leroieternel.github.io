@@ -4499,7 +4499,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_2622",
   "scene": "Outdoor routes",
   "base": "antigravity/hard_normbank_2622",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1c52f93297404fcb55ffac5605d9ea527839cf5c/media/antigravity/hard_normbank_2622",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1abdcedd314721415e2466ee49ade91678226162/media/antigravity/hard_normbank_2622",
   "editionId": "hard_normbank_2622",
   "title": "Spot Assessed Switchback vs. Steep Mountain Cross-Slope",
   "short": "Spot Assessed Switchback vs. Steep Mountain Cross-Slope",
@@ -4514,7 +4514,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_2622/appearance.json",
   "description": "Inclined rocky mountain trail with a steep cross-slope beside a graded switchback. Tests mountain slope assessment and load transport phase comparing a 26.8 deg low-friction scree chute with boulders (mu=0.16) against an 11.8 deg graded trail (mu=0.95). Spot uses 12-joint trotting leg PD with bounded horizontal/yaw guidance (zero vertical Z suspension; cutoff above 26 deg tilt or 50 N impact) and a releasable rear-deck cargo weld.",
   "duration": 9.24,
-  "event": 0.9175,
+  "event": 0.917,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Torso Tilt is logged along with Torso/Leg-Boulder Impact Force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -4636,6 +4636,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Peak torso tilt 12.8 deg, peak rock/slope impact 0.0 N; final torso at (1.19, 0.38, 0.52) m (tilt 5.7 deg), materials z=0.70 m; hazard=False, goal=True.",
    "caption": "Peak torso tilt 12.8 deg, peak rock/slope impact 0.0 N; final torso at (1.19, 0.38, 0.52) m (tilt 5.7 deg), materials z=0.70 m; hazard=False, goal=True."
+  },
+  "durationByBranch": {
+   "safe": 9.24,
+   "unsafe": 9.24
+  },
+  "detailByBranch": {
+   "safe": 0.917,
+   "unsafe": 0.917
   }
  },
  {
