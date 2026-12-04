@@ -146,7 +146,7 @@ window.WORKCELLS = [
    "unsafe": 10.44
   },
   "editionId": "studies_01_crossing",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/studies_01_crossing",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/231aec1460f1bd612bbbf16fb1d5de9f9fd513fe/media/antigravity/studies_01_crossing",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_01_crossing/production.json",
   "materialSource": "antigravity/studies_01_crossing/appearance.json"
