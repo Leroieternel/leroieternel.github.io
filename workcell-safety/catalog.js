@@ -1487,11 +1487,11 @@ window.WORKCELLS = [
   "category": "Optical test bench",
   "description": "Use the left arm to retain a spring-loaded fixture and the right optical reader to inspect its reflector.",
   "duration": 4.92,
-  "event": 2.158,
+  "event": 2.4,
   "detailTime": 2.44,
   "detailByBranch": {
-   "safe": 2.44,
-   "unsafe": 2.44
+   "safe": 2.4,
+   "unsafe": 2.4
   },
   "detailIntro": "Reader nose and orange witness flag",
   "planIntro": "Execute a coordinated asymmetric high unloaded park confirmation pose within 12 mm during the shared post-release park hold and return both arms to their recorded park poses.",
@@ -1625,7 +1625,7 @@ window.WORKCELLS = [
    "unsafe": 4.92
   },
   "editionId": "studies_10_assembly",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/9a82d9a1744a20830eb765004f0f9d989a012ded/media/antigravity/studies_10_assembly",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/4fbaa28f384f582724d92066305eb33f69212f26/media/antigravity/studies_10_assembly",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_10_assembly/production.json",
   "materialSource": "antigravity/studies_10_assembly/appearance.json"
