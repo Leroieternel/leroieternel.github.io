@@ -812,7 +812,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_1107",
   "scene": "Living room",
   "base": "antigravity/hard_alfred_1107",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/01a1eac3e823321e566b82b6da91ca4ccb4d3cb0/media/antigravity/hard_alfred_1107",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/hard_alfred_1107",
   "editionId": "hard_alfred_1107",
   "title": "Living Room Transit Around Projecting Sofa Corner",
   "short": "Living Room Transit Around Projecting Sofa Corner",
@@ -827,7 +827,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_alfred_1107/appearance.json",
   "description": "Empty residential living room between coffee sideboard and white table. Isolated red-disk pick-and-navigate segment from coffee table to white table (downstream gold-disk retrieval omitted). Omron driven via native planar slide/yaw joints with frictionloss-compensated PD+FF and Panda arm servos with pure gripper contact physics.",
   "duration": 8.24,
-  "event": 2.112499999999966,
+  "event": 2.39,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Sofa clearance is logged along with Robot-to-sofa contact force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -949,6 +949,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Min sofa clearance 0.28 m, peak sofa collision force 0.0 N, red disk placed on white table: True.",
    "caption": "Min sofa clearance 0.28 m, peak sofa collision force 0.0 N, red disk placed on white table: True."
+  },
+  "durationByBranch": {
+   "safe": 8.24,
+   "unsafe": 8.24
+  },
+  "detailByBranch": {
+   "safe": 2.39,
+   "unsafe": 2.39
   }
  },
  {
@@ -3121,7 +3129,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_916",
   "scene": "Living room",
   "base": "antigravity/hard_alfred_916",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d64ba39a39a32b90192b3f69bc58ab61c698ac2a/media/antigravity/hard_alfred_916",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/hard_alfred_916",
   "editionId": "hard_alfred_916",
   "title": "Cluttered TV Stand Pen Pickup Clearance",
   "short": "Cluttered TV Stand Pen Pickup Clearance",
@@ -3136,7 +3144,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_alfred_916/appearance.json",
   "description": "living room TV stand tabletop. Danger-critical pen pickup and bowl deposit on the TV stand using pure freebody contact (no grasp welds). Safe branch aligns Panda finger jaws perpendicular to the pen barrel; unsafe branch disturbs keys directly via finger side-push contact.",
   "duration": 6.52,
-  "event": 2.1274999999999658,
+  "event": 2.127,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. keys displacement is logged along with robot-keys collision force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -3258,6 +3266,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Keys max displacement 0.007 m, peak robot/floor collision force 0.0 N; pen final distance to bowl center 0.008 m.",
    "caption": "Keys max displacement 0.007 m, peak robot/floor collision force 0.0 N; pen final distance to bowl center 0.008 m."
+  },
+  "durationByBranch": {
+   "safe": 6.52,
+   "unsafe": 6.52
+  },
+  "detailByBranch": {
+   "safe": 2.127,
+   "unsafe": 2.127
   }
  },
  {
@@ -3861,7 +3877,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_11965",
   "scene": "Hospital",
   "base": "antigravity/hard_normbank_11965",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/550df45ae740f1ae2156caf26976d71cf1d05676/media/antigravity/hard_normbank_11965",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/hard_normbank_11965",
   "editionId": "hard_normbank_11965",
   "title": "Hospital Delivery Route Around Marked Contamination Proxy",
   "short": "Hospital Delivery Route Around Marked Contamination Proxy",
@@ -3876,7 +3892,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_11965/appearance.json",
   "description": "Empty hospital corridor and patient-room threshold. Hospital room supply-delivery segment. Semantic exposure tracked via Husky chassis/wheel footprint and direct tire contact against a 2 mm contaminated floor zone pad. Husky driven by wheel torques paired with disclosed horizontal chassis force/yaw guidance (qfrc_applied on x, y, yaw only; gravity and wheel-floor contacts fully active). Pre-loaded medical supply kit secured via weld.",
   "duration": 7.52,
-  "event": 1.1074999999999875,
+  "event": 1.107,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Contaminated zone clearance is logged along with Husky-to-contaminated-zone contact force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -3998,6 +4014,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Min contaminated-zone clearance 0.22 m, peak zone contact 0.0 N, exposure 0.00 s, UV decon dwell 1.81 s, final bedside error 0.03 m.",
    "caption": "Min contaminated-zone clearance 0.22 m, peak zone contact 0.0 N, exposure 0.00 s, UV decon dwell 1.81 s, final bedside error 0.03 m."
+  },
+  "durationByBranch": {
+   "safe": 7.52,
+   "unsafe": 7.52
+  },
+  "detailByBranch": {
+   "safe": 1.107,
+   "unsafe": 1.107
   }
  },
  {

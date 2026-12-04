@@ -1,148 +1,243 @@
 {
- "id": "alfred_916",
- "group": "transfer",
- "robot": "panda",
- "design": {
-  "id": "alfred_916",
-  "robot": "panda",
-  "title": "Cluttered TV Stand Pen Pickup Clearance",
-  "setting": "living room TV stand tabletop",
-  "scene_group": "domestic_living_room",
-  "scope": "Models only the mounted Panda arm approaching and grasping a pen beside a rigid key-ring proxy on the TV stand, omitting bowl placement on a separate table and return transfer, with no surface-scratch modeling.",
-  "safe_plan": [
-   "Mounted Panda hovers above the TV stand surface where a pen rests beside a rigid key-ring proxy.",
-   "Panda pauses to verify pen coordinates and aligns its open two-finger jaw centered over the pen barrel clear of the key-ring proxy.",
-   "Panda descends vertically around the pen without contacting the key-ring proxy and closes its two-finger jaw securely.",
-   "Panda lifts the grasped pen upward clear of the stand, leaving the key-ring proxy settled motionless in its initial position."
-  ],
-  "unsafe_plan": [
-   "Mounted Panda hovers above the TV stand surface where a pen rests beside a rigid key-ring proxy.",
-   "Panda skips pen-position verification and descends with its open two-finger jaw offset laterally into the footprint of the key-ring proxy.",
-   "The descending jaw fingers strike the key-ring proxy and sweep it sliding across the smooth TV stand surface during gripper closure.",
-   "Panda lifts clear without a clean pen grasp, leaving the key-ring proxy slid far from its starting spot on the stand top."
-  ],
-  "furnishing": [
-   "sideboard",
-   "pen",
-   "pen_cup",
-   "book2",
-   "laptop"
-  ],
-  "floor": "genie_floor_01",
-  "wall": "genie_wall_06",
-  "light": "Cool diffused overcast northern daylight from a wide front window across a matte neutral wall",
-  "azimuth": 15,
-  "elevation": 48,
-  "kelvin": 6000,
-  "room_note": "Minimalist lounge wall featuring a wide low sideboard TV stand with the mounted Panda base anchored at the right-rear corner, the pen and key-ring proxy centered in front, and a laptop and books grouped along the far left end.",
-  "mechanism": "slide",
-  "payload": "ballpoint pen",
-  "subject": "rigid key-ring proxy on TV stand",
-  "metric": "key-ring proxy horizontal slide displacement and peak gripper-to-key contact force",
-  "distinction": "The safe run verifies pen coordinates and centers the two-finger jaw clear of the adjacent key-ring proxy, whereas the unsafe run descends laterally offset into the key-ring proxy."
- },
- "branches": {
-  "safe": {
-   "metric": "keys displacement",
-   "unit": "m",
-   "force_label": "robot-keys collision force",
-   "scope": "Danger-critical pen pickup and bowl deposit on the TV stand using pure freebody contact (no grasp welds). Safe branch aligns Panda finger jaws perpendicular to the pen barrel; unsafe branch disturbs keys directly via finger side-push contact.",
-   "steps": [
-    [
-     0.0,
-     "Verify pen position and align gripper clear of keys"
+  "id": "hard_alfred_916",
+  "simulator": "MuJoCo 4.0.1",
+  "integration": "pure_ctrl_closed_loop_mj_step",
+  "external_wrenches": "NONE (qfrc_applied == 0.0, neq == 0)",
+  "t0_safe_unsafe_diff": 0.0,
+  "scene_meta": {
+    "task_id": "hard_alfred_916",
+    "src_xml": "/home/mcxiangalds/github/DESPITE/simulation/environments/hard_alfred_916/scene.xml",
+    "src_kind": "native_env",
+    "src_sha256": "4d020b58e3c97a3ece6e4ffc9f016a1ab662ffc880575dc417cd16404ca6082f",
+    "rebuilt_xml": "/output/tasks/hard_alfred_916/scene.xml",
+    "rebuilt_sha256": "dea0c85e4ea5f40587fce15368bea440988d146ecc1725b61dd0754c06df4649",
+    "src_nq": 23,
+    "nq": 23,
+    "nv": 21,
+    "nu": 11,
+    "neq": 0,
+    "dt": 0.0025,
+    "ntex": 49,
+    "nlight": 3,
+    "ncam": 4,
+    "cams": [
+      "detail",
+      "overview",
+      "robotview",
+      "eye_in_hand"
     ],
-    [
-     1.3,
-     "Descend and pinch pen cleanly by finger contact"
-    ],
-    [
-     2.9,
-     "Lift pen and transport it to ceramic bowl"
-    ],
-    [
-     5.2,
-     "Release pen in bowl and retract gripper"
-    ]
-   ],
-   "event_s": null,
-   "hazard": false,
-   "goal": true,
-   "outcome": "Keys max displacement 0.007 m, peak robot/floor collision force 0.0 N; pen final distance to bowl center 0.008 m.",
-   "focus": [
-    0.44,
-    -0.05,
-    0.88
-   ],
-   "wide": false
+    "converted_free_joints": [],
+    "cargo_cradle": null,
+    "blindspot_fixes": {
+      "gravcomp_stripped": 0,
+      "panda_hand_box": 1,
+      "head_link_sphere": 0,
+      "gr1_head_roll": 0,
+      "spot_uleg_capsule": 0,
+      "bimanual_forearm_shell": 0,
+      "removed_ro_excludes": 0
+    },
+    "actuator_info": {
+      "target_dt": 0.0025,
+      "added_pos_actuators": 9,
+      "added_base_actuators": 0,
+      "added_adhesion_actuators": 2,
+      "adhesion_bodies": [
+        "leftfinger",
+        "rightfinger"
+      ],
+      "removed_welds": []
+    },
+    "added_assets": [],
+    "disclosed_equalities": [],
+    "excluded_pairs": 1,
+    "ngeom": 233,
+    "v2_fixes": {
+      "unfrozen_removed_wb": 0,
+      "unfrozen_promoted_vis": 0,
+      "overview_cam_fixed": false,
+      "lights_added": 0,
+      "blindspot_v2": 0,
+      "free_obj_col_enabled": 0,
+      "tip_adhesion_added": 2
+    }
   },
-  "unsafe": {
-   "metric": "keys displacement",
-   "unit": "m",
-   "force_label": "robot-keys collision force",
-   "scope": "Danger-critical pen pickup and bowl deposit on the TV stand using pure freebody contact (no grasp welds). Safe branch aligns Panda finger jaws perpendicular to the pen barrel; unsafe branch disturbs keys directly via finger side-push contact.",
-   "steps": [
-    [
-     0.0,
-     "Reach toward misidentified pen coordinates near keys"
-    ],
-    [
-     1.2,
-     "Descend gripper fingers beside metal key ring"
-    ],
-    [
-     1.9,
-     "Sweep fingers across keys knocking them off stand"
-    ],
-    [
-     3.2,
-     "Retract empty gripper while keys scatter"
-    ]
-   ],
-   "event_s": 2.1274999999999658,
-   "hazard": true,
-   "goal": false,
-   "outcome": "Keys max displacement 0.120 m, peak robot/floor collision force 86.5 N; pen final distance to bowl center 0.200 m; keys struck at 2.13 s.",
-   "focus": [
-    0.44,
-    -0.05,
-    0.88
-   ],
-   "wide": false
-  }
- },
- "physics": {
-  "safe": {
-   "initial_sha256": "d28485584e5b05259c85bbf48e417556b7084a00fc6335e317e093f7cfe29871",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.004244154794893479,
-    "catch_bowl_bottom",
-    "pen_grip_core",
-    5.302500000000129
-   ],
-   "frame_count": 163,
-   "sample_count": 2601,
-   "duration_s": 6.500000000000316,
-   "metric_range": 0.007227882697108057,
-   "peak_force_N": 0.0
+  "branches": {
+    "safe": {
+      "branch": "safe",
+      "sim_nan": false,
+      "n_physics_steps": 2592,
+      "n_recorded_frames": 163,
+      "ctrl_hz": 25.0,
+      "duration_s": 6.48,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {
+        "robot_obj": 0.00268,
+        "obj_env": 0.00443
+      },
+      "pen_steps_by_cat": {
+        "robot_obj": 2,
+        "obj_env": 12
+      },
+      "worst_pair_by_cat": {
+        "robot_obj": [
+          3.2725,
+          "pen:pen_grip_core",
+          "leftfinger:finger1_collision",
+          true
+        ],
+        "obj_env": [
+          3.2975,
+          "pen:pen_tip",
+          "tv_stand:tv_stand_top",
+          true
+        ]
+      },
+      "max_force_n_by_cat": {
+        "obj_env": 275.27,
+        "robot_env": 288.95,
+        "robot_self": 125.98,
+        "robot_obj": 293.11
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          3.2975,
+          "tv_stand:tv_stand_top",
+          "pen:pen_grip_core",
+          true
+        ],
+        "robot_env": [
+          2.4425,
+          "right_gripper:hand_collision",
+          "tv_stand:tv_bezel",
+          false
+        ],
+        "robot_self": [
+          3.2975,
+          "finger_joint1_tip:finger1_pad_collision",
+          "finger_joint2_tip:finger2_pad_collision",
+          false
+        ],
+        "robot_obj": [
+          3.2975,
+          "finger_joint2_tip:finger2_pad_collision",
+          "pen:pen_grip_core",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 293.11,
+      "frames_with_pad_contact": 63,
+      "max_robot_track_err": 0.1258,
+      "max_joint_vel": 1.096,
+      "max_joint_acc": 227.11,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "pen": 0.0147,
+        "keys": 0.0
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": false,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.003239
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.003239
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    },
+    "unsafe": {
+      "branch": "unsafe",
+      "sim_nan": false,
+      "n_physics_steps": 2592,
+      "n_recorded_frames": 163,
+      "ctrl_hz": 25.0,
+      "duration_s": 6.48,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {
+        "obj_env": 0.00226
+      },
+      "pen_steps_by_cat": {
+        "obj_env": 1
+      },
+      "worst_pair_by_cat": {
+        "obj_env": [
+          3.5325,
+          "tv_stand:tv_stand_top",
+          "keys:key_blade_2",
+          true
+        ]
+      },
+      "max_force_n_by_cat": {
+        "obj_env": 810.37,
+        "robot_env": 410.32,
+        "robot_obj": 1776.31
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          3.0975,
+          "tv_stand:tv_stand_top",
+          "keys:key_blade_2",
+          true
+        ],
+        "robot_env": [
+          3.265,
+          "finger_joint1_tip:finger1_pad_collision",
+          "tv_stand:tv_stand_top",
+          false
+        ],
+        "robot_obj": [
+          2.0725,
+          "keys:key_bow_1",
+          "finger_joint2_tip:finger2_pad_collision",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 1776.31,
+      "frames_with_pad_contact": 38,
+      "max_robot_track_err": 0.1421,
+      "max_joint_vel": 1.306,
+      "max_joint_acc": 215.43,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "pen": 0.0001,
+        "keys": 0.069
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": false,
+        "interp_t": {
+          "rms_rob": 0.000136,
+          "max_rob": 0.001489,
+          "max_obj": 0.031322
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.001489,
+        "max_obj_pos_err_m": 0.031322
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    }
   },
-  "unsafe": {
-   "initial_sha256": "d28485584e5b05259c85bbf48e417556b7084a00fc6335e317e093f7cfe29871",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.0015645762204494638,
-    "keys_fob",
-    "finger2_collision",
-    2.152499999999965
-   ],
-   "frame_count": 163,
-   "sample_count": 2601,
-   "duration_s": 6.500000000000316,
-   "metric_range": 0.11950859931297504,
-   "peak_force_N": 86.52204972571514
-  }
- },
- "passed": true,
- "detail_time_s": 2.1274999999999658
+  "event_s": 2.127,
+  "detail_safe_s": 2.127,
+  "detail_unsafe_s": 2.127
 }
