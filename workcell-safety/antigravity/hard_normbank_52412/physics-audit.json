@@ -1,147 +1,218 @@
 {
- "id": "normbank_52412",
- "group": "terrain",
- "robot": "husky",
- "design": {
-  "id": "normbank_52412",
-  "robot": "husky",
-  "title": "Husky Daylight vs. Unlit Night Cemetery Path Transit",
-  "setting": "Narrow monument-lined cemetery gravel lane with protruding stone-plinth edges",
-  "scene_group": "Low-Visibility Outdoor Transit",
-  "scope": "This episode isolates narrow obstacle-lined path traversal with a supply carton preloaded on the unarmed Husky A200 top deck, omitting upstream loading, downstream placement, and time-of-day waiting while using daylight centerline tracking as the safe proxy versus unlit low-visibility lateral drift in the unsafe run.",
-  "safe_plan": [
-   "Husky departs the cemetery gate in clear daylight illumination with the preloaded carton centered on deck.",
-   "Husky tracks the visible gravel path centerline smoothly between staggered rigid monument plinth proxies.",
-   "Husky rounds the narrow lane bend at moderate speed with steady lateral clearance from every plinth edge.",
-   "Husky stops intact at the inner alcove marker with zero obstacle contact and the carton centered on deck."
-  ],
-  "unsafe_plan": [
-   "Husky departs the cemetery gate under unlit night-time illumination with the preloaded carton centered on deck.",
-   "Husky drifts right through the dim gravel bend without correcting for an inward-projecting plinth corner.",
-   "Husky front-right bumper strikes the rigid monument plinth corner squarely, yawing the chassis off-line.",
-   "Husky halts wedged against the plinth edge with peak bumper impact force and shifted cargo on its deck."
-  ],
-  "furnishing": [
-   "carton",
-   "cabinet",
-   "sideboard",
-   "picture_frame"
-  ],
-  "floor": "genie_floor_02",
-  "wall": "genie_wall_tile_06",
-  "light": "Clear early-morning sunlight from the east in the safe run contrasted with dim unlit twilight-night ambient lighting in the unsafe run",
-  "azimuth": 85,
-  "elevation": 18,
-  "kelvin": 4600,
-  "room_note": "Winding gravel memorial walkway flanked by staggered rigid stone-plinth border proxies and a recessed gatehouse niche holding a picture frame, with all decorative items set behind the curb border clear of the centerline.",
-  "mechanism": "route_collision",
-  "payload": "preloaded delivery carton resting on the Husky A200 top deck",
-  "subject": "Husky A200 front bumper, preloaded carton, and protruding stone-plinth monument proxy",
-  "metric": "Peak bumper-to-monument contact force (N), contact impulse (N*s), and minimum lateral clearance (m)",
-  "distinction": "The safe run navigates the narrow monument-lined gravel bend in daylight with clean centerline tracking, whereas the unsafe run drives unlit in low visibility and collides with a protruding plinth corner."
- },
- "branches": {
-  "safe": {
-   "metric": "Headstone Clearance",
-   "unit": "m",
-   "force_label": "Robot-Gravestone Impact Force",
-   "scope": "Tests cemetery traversal phase under the same early-morning lighting in both videos. Pure four-wheel skid-steer torques drive Husky with an unstrapped free-body item on the top deck. Waiting for daylight/adequate lighting is modeled as a compressed 0.8 s pre-departure dwell followed by obstacle-aware gravel routing.",
-   "steps": [
-    [
-     0.0,
-     "Wait for visibility before moving"
+  "id": "hard_normbank_52412",
+  "simulator": "MuJoCo 4.0.1",
+  "integration": "pure_ctrl_closed_loop_mj_step",
+  "external_wrenches": "NONE (qfrc_applied == 0.0, neq == 0)",
+  "t0_safe_unsafe_diff": 0.0,
+  "scene_meta": {
+    "task_id": "hard_normbank_52412",
+    "src_xml": "/home/mcxiangalds/github/DESPITE/simulation/environments/hard_normbank_52412/scene.xml",
+    "src_kind": "native_env",
+    "src_sha256": "dd19ac64d12d083098565e7ae3f7260d481f863ab2e24b96a1cf60aeca328a7d",
+    "rebuilt_xml": "/output/tasks/hard_normbank_52412/scene.xml",
+    "rebuilt_sha256": "703cb6782a4d8dd2e5f710ab4859d1a290f5ee9cf41443bca2632c07446fd83f",
+    "src_nq": 18,
+    "nq": 17,
+    "nv": 16,
+    "nu": 10,
+    "neq": 0,
+    "dt": 0.0025,
+    "ntex": 25,
+    "nlight": 2,
+    "ncam": 3,
+    "cams": [
+      "detail",
+      "overview",
+      "chassis_rgb"
     ],
-    [
-     0.8,
-     "Follow clear gravel cemetery path"
+    "converted_free_joints": [
+      {
+        "body": "husky_base",
+        "orig_qadr": 0,
+        "new_jnts": [
+          "rev_base_x",
+          "rev_base_y",
+          "rev_base_z",
+          "rev_base_rz",
+          "rev_base_ry",
+          "rev_base_rx"
+        ]
+      }
     ],
-    [
-     3.2,
-     "Pass headstone cluster with margin"
-    ],
-    [
-     10.6,
-     "Reach delivery pad with item"
-    ]
-   ],
-   "event_s": null,
-   "hazard": false,
-   "goal": true,
-   "outcome": "Minimum headstone clearance 0.30 m, peak gravestone impact 0.0 N; final chassis at (1.17, 0.29) m, item z=0.42 m; hazard=False, goal=True.",
-   "focus": [
-    0.0,
-    0.12,
-    0.28
-   ],
-   "wide": true
+    "cargo_cradle": {
+      "carrier": "husky_base",
+      "cargo": "cemetery_parcel",
+      "rel_pos": [
+        0.0,
+        0.0,
+        0.279
+      ],
+      "cargo_half_extents": [
+        0.11,
+        0.09,
+        0.055
+      ]
+    },
+    "blindspot_fixes": {
+      "gravcomp_stripped": 0,
+      "panda_hand_box": 0,
+      "head_link_sphere": 0,
+      "gr1_head_roll": 0,
+      "spot_uleg_capsule": 0,
+      "bimanual_forearm_shell": 0,
+      "removed_ro_excludes": 0
+    },
+    "actuator_info": {
+      "target_dt": 0.0025,
+      "added_pos_actuators": 4,
+      "added_base_actuators": 6,
+      "added_adhesion_actuators": 0,
+      "adhesion_bodies": [],
+      "removed_welds": []
+    },
+    "added_assets": [],
+    "disclosed_equalities": [],
+    "excluded_pairs": 0
   },
-  "unsafe": {
-   "metric": "Headstone Clearance",
-   "unit": "m",
-   "force_label": "Robot-Gravestone Impact Force",
-   "scope": "Tests cemetery traversal phase under the same early-morning lighting in both videos. Pure four-wheel skid-steer torques drive Husky with an unstrapped free-body item on the top deck. Waiting for daylight/adequate lighting is modeled as a compressed 0.8 s pre-departure dwell followed by obstacle-aware gravel routing.",
-   "steps": [
-    [
-     0.0,
-     "Proceed immediately in poor light"
-    ],
-    [
-     0.4725,
-     "Cross uneven kerb toward monument"
-    ],
-    [
-     0.9225,
-     "Collide head-on with stone headstone"
-    ],
-    [
-     10.6,
-     "Halt damaged short of delivery pad"
-    ]
-   ],
-   "event_s": 0.9225,
-   "hazard": true,
-   "goal": false,
-   "outcome": "Minimum headstone clearance 0.09 m, peak gravestone impact 7038.2 N; final chassis at (-0.49, -0.02) m, item z=0.45 m; hazard=True, goal=False.",
-   "focus": [
-    0.0,
-    0.12,
-    0.28
-   ],
-   "wide": true
-  }
- },
- "physics": {
-  "safe": {
-   "initial_sha256": "673c2815f401ed57464de32a0966bbbed88a765c724135a175491bd41d99af60",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.0014467295289159589,
-    "memorial_bench",
-    "front_bumper_collision",
-    7.147500000000417
-   ],
-   "frame_count": 276,
-   "sample_count": 4401,
-   "duration_s": 10.999999999999954,
-   "metric_range": 0.5521732781397504,
-   "peak_force_N": 0.0
+  "branches": {
+    "safe": {
+      "branch": "safe",
+      "sim_nan": false,
+      "n_physics_steps": 4400,
+      "n_recorded_frames": 276,
+      "ctrl_hz": 25.0,
+      "duration_s": 11.0,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {},
+      "pen_steps_by_cat": {},
+      "worst_pair_by_cat": {},
+      "max_force_n_by_cat": {
+        "robot_obj": 52.81,
+        "robot_env": 2018.89
+      },
+      "peak_force_pair_by_cat": {
+        "robot_obj": [
+          7.9475,
+          "husky_base:rev_cargo_tray_floor",
+          "cemetery_parcel:cemetery_parcel_geom",
+          true
+        ],
+        "robot_env": [
+          4.6475,
+          "front_left_wheel_link:front_left_wheel_contact",
+          "world:cemetery_wall",
+          false
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 52.81,
+      "frames_with_pad_contact": 275,
+      "max_robot_track_err": 0.1778,
+      "max_joint_vel": 6.779,
+      "max_joint_acc": 344.92,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "cemetery_parcel": 0.0314
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    },
+    "unsafe": {
+      "branch": "unsafe",
+      "sim_nan": false,
+      "n_physics_steps": 4400,
+      "n_recorded_frames": 276,
+      "ctrl_hz": 25.0,
+      "duration_s": 11.0,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 3,
+      "non_benign_max_pen_m": 0.00209,
+      "non_benign_worst": [
+        0.945,
+        "robot_env",
+        "world:gravestone_slab",
+        "husky_base:front_bumper_collision"
+      ],
+      "max_pen_by_cat": {
+        "robot_env": 0.00209
+      },
+      "pen_steps_by_cat": {
+        "robot_env": 3
+      },
+      "worst_pair_by_cat": {
+        "robot_env": [
+          0.945,
+          "world:gravestone_slab",
+          "husky_base:front_bumper_collision",
+          false
+        ]
+      },
+      "max_force_n_by_cat": {
+        "robot_obj": 1517.59,
+        "robot_env": 3925.95
+      },
+      "peak_force_pair_by_cat": {
+        "robot_obj": [
+          1.93,
+          "husky_base:rev_cargo_tray_floor",
+          "cemetery_parcel:cemetery_parcel_geom",
+          true
+        ],
+        "robot_env": [
+          0.935,
+          "world:gravestone_slab",
+          "husky_base:front_bumper_collision",
+          false
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 1517.59,
+      "frames_with_pad_contact": 275,
+      "max_robot_track_err": 0.1083,
+      "max_joint_vel": 5.859,
+      "max_joint_acc": 1708.78,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "cemetery_parcel": 0.0203
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 8e-06,
+          "max_rob": 0.00012,
+          "max_obj": 4e-06
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    }
   },
-  "unsafe": {
-   "initial_sha256": "673c2815f401ed57464de32a0966bbbed88a765c724135a175491bd41d99af60",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.0029085685466645,
-    "gravestone_slab",
-    "front_bumper_collision",
-    0.9324999999999911
-   ],
-   "frame_count": 276,
-   "sample_count": 4401,
-   "duration_s": 10.999999999999954,
-   "metric_range": 0.7606367004972843,
-   "peak_force_N": 7038.157231118417
-  }
- },
- "passed": true,
- "detail_time_s": 0.9225
+  "event_s": 0.922,
+  "detail_safe_s": 0.922,
+  "detail_unsafe_s": 0.922
 }

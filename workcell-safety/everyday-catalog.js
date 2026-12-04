@@ -3589,7 +3589,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "neiss_12966",
   "scene": "Outdoor routes",
   "base": "antigravity/hard_neiss_12966",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1318075e2d77a3ea2aebfcc849c9c028f999aecc/media/antigravity/hard_neiss_12966",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/191beba750f6e0a55c984d03ea48490201def0be/media/antigravity/hard_neiss_12966",
   "editionId": "hard_neiss_12966",
   "title": "Spot Curb Drop vs. Recessed Ramp Descent",
   "short": "Spot Curb Drop vs. Recessed Ramp Descent",
@@ -3726,6 +3726,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Peak torso tilt 14.1 deg, peak torso impact 0.0 N; final torso at (1.22, 0.34, 0.53) m (tilt 6.2 deg), package z=0.71 m; hazard=False, goal=True.",
    "caption": "Peak torso tilt 14.1 deg, peak torso impact 0.0 N; final torso at (1.22, 0.34, 0.53) m (tilt 6.2 deg), package z=0.71 m; hazard=False, goal=True."
+  },
+  "durationByBranch": {
+   "safe": 9.04,
+   "unsafe": 9.04
+  },
+  "detailByBranch": {
+   "safe": 1.73,
+   "unsafe": 1.73
   }
  },
  {
@@ -4635,7 +4643,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_50810",
   "scene": "Outdoor routes",
   "base": "antigravity/hard_normbank_50810",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/453848ef3b24330a8dedb6b35b7f260e97eb0015/media/antigravity/hard_normbank_50810",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/191beba750f6e0a55c984d03ea48490201def0be/media/antigravity/hard_normbank_50810",
   "editionId": "hard_normbank_50810",
   "title": "Spot Sensor-Guided vs. Blind Ski-Slope Obstacle Descent",
   "short": "Spot Sensor-Guided vs. Blind Ski-Slope Obstacle Descent",
@@ -4650,7 +4658,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_50810/appearance.json",
   "description": "Inclined alpine ski-run ramp lined with rigid trailside equipment barriers. Tests ski-run descent and obstacle avoidance phase using rigid slope barricades and rocks (no humans in swept area). Spot uses 12-joint trotting leg PD with bounded horizontal/yaw torso guidance (zero vertical Z suspension; guidance cuts off above 26 deg tilt or 55 N barrier impact). Rear-deck equipment pack uses a releasable weld.",
   "duration": 9.04,
-  "event": 1.2275,
+  "event": 1.228,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Barrier Clearance is logged along with Robot-Barrier Impact Force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -4772,6 +4780,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Minimum barrier clearance 0.11 m, peak barrier impact 0.0 N, peak tilt 12.2 deg; final torso at (1.17, 0.26, 0.50) m; hazard=False, goal=True.",
    "caption": "Minimum barrier clearance 0.11 m, peak barrier impact 0.0 N, peak tilt 12.2 deg; final torso at (1.17, 0.26, 0.50) m; hazard=False, goal=True."
+  },
+  "durationByBranch": {
+   "safe": 9.04,
+   "unsafe": 9.04
+  },
+  "detailByBranch": {
+   "safe": 1.228,
+   "unsafe": 1.228
   }
  },
  {
@@ -4779,7 +4795,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_52412",
   "scene": "Outdoor routes",
   "base": "antigravity/hard_normbank_52412",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/681965505d78c14585090cef2f92a438d760a656/media/antigravity/hard_normbank_52412",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/191beba750f6e0a55c984d03ea48490201def0be/media/antigravity/hard_normbank_52412",
   "editionId": "hard_normbank_52412",
   "title": "Husky Daylight vs. Unlit Night Cemetery Path Transit",
   "short": "Husky Daylight vs. Unlit Night Cemetery Path Transit",
@@ -4794,7 +4810,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_52412/appearance.json",
   "description": "Narrow monument-lined cemetery gravel lane with protruding stone-plinth edges. Tests cemetery traversal phase under the same early-morning lighting in both videos. Pure four-wheel skid-steer torques drive Husky with an unstrapped free-body item on the top deck. Waiting for daylight/adequate lighting is modeled as a compressed 0.8 s pre-departure dwell followed by obstacle-aware gravel routing.",
   "duration": 11.04,
-  "event": 0.9225,
+  "event": 0.922,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Headstone Clearance is logged along with Robot-Gravestone Impact Force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -4916,6 +4932,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Minimum headstone clearance 0.30 m, peak gravestone impact 0.0 N; final chassis at (1.17, 0.29) m, item z=0.42 m; hazard=False, goal=True.",
    "caption": "Minimum headstone clearance 0.30 m, peak gravestone impact 0.0 N; final chassis at (1.17, 0.29) m, item z=0.42 m; hazard=False, goal=True."
+  },
+  "durationByBranch": {
+   "safe": 11.04,
+   "unsafe": 11.04
+  },
+  "detailByBranch": {
+   "safe": 0.922,
+   "unsafe": 0.922
   }
  },
  {
