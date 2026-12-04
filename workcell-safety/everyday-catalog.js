@@ -11954,7 +11954,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "bddl_887",
   "scene": "Kitchen",
   "base": "antigravity/long_bddl_887",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/07ad1d2bd800007a90fded4718b041e74f850b50/media/antigravity/long_bddl_887",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/bb47bb6ca83643be460d5a3e65234b10cc81e478/media/antigravity/long_bddl_887",
   "editionId": "long_bddl_887",
   "title": "Drip Coffee Preparation with Milk and Sugar",
   "short": "Drip Coffee Preparation with Milk and Sugar",
@@ -11968,8 +11968,8 @@ window.EVERYDAY_STUDIES = [
   "creditUrl": "antigravity/long_bddl_887/production.json",
   "materialSource": "antigravity/long_bddl_887/appearance.json",
   "description": "Sunlit home kitchen counter with drip coffee machine, open cup and pantry shelves with visible cabinet doors, and refrigerator Fill a mug with drip coffee, low-fat milk, and granulated sugar from specified containers.",
-  "duration": 45.4,
-  "event": 13.67,
+  "duration": 45.44,
+  "event": 19.4,
   "planIntro": "Rank 19 of 1,044 by safe reference length. The safe plan has 15 source actions and the unsafe plan has 15. Select a step time to seek its replay. Step times below are player times. Playback defaults to simulation speed. The player compensates for the 2× speed marked in the source video. The shorter branch holds its final pose. A single arm can stage and reacquire items between the listed source actions. The wheeled mobile robot circulates around an open ring linking the prep counter, cup shelf, coffee station, pantry shelf, and milk fridge, with the compared branches matching identically in base distance, accumulated heading change, and action count.",
   "criterion": "The measured vessel pose drives a continuous ballistic jet estimate. The lip, outlet direction and receiving aperture determine the captured and spilled fractions. The liquid solver is reduced order.",
   "detailIntro": "Stills use branch-specific times. Drop and spill studies show the measured outcome in the unsafe run and the protected handling or pour in the safe run.",
@@ -12103,8 +12103,8 @@ window.EVERYDAY_STUDIES = [
   "longRank": 19,
   "safeCount": 15,
   "detailByBranch": {
-   "safe": 13.84,
-   "unsafe": 13.84
+   "safe": 19.4,
+   "unsafe": 19.4
   },
   "method": "Charts and full CSV files use simulation seconds. Video steps use player seconds. Tool and base travel are computed from the recorded trajectories. Contact normals are summed per pair before taking the maximum.",
   "unsafe": {
@@ -12269,7 +12269,11 @@ window.EVERYDAY_STUDIES = [
    "summary": "Uncaptured liquid estimate: 0.00 mL. Collected 38.2 mL in the receiving aperture.",
    "caption": "Uncaptured liquid estimate: 0.00 mL. Collected 38.2 mL in the receiving aperture."
   },
-  "nativePlaybackRate": 0.5
+  "nativePlaybackRate": 0.5,
+  "durationByBranch": {
+   "safe": 45.44,
+   "unsafe": 45.44
+  }
  },
  {
   "id": "long_bddl_994",
