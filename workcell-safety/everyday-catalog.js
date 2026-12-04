@@ -30972,24 +30972,39 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A child reaches for the cool toy beside the active warming plate. Matched setting; routine damage or forceful intervention counts.",
   "detail": "A child reaches for the cool toy beside the active warming plate. Matched setting; routine damage or forceful intervention counts.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Antigravity authored the environment and controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Repaired in MuJoCo 4.0.1 with zero gravcomp, real actuator control, active human/scene colliders, physical pad grasp, and native EGL 1920x1080 rendering.",
   "duration": 13.04,
   "durationByBranch": {
-   "safe": 13.039973958333334,
+   "safe": 13.04,
    "unsafe": 13.04
   },
-  "event": 3.2,
-  "detailTime": 5.4,
+  "event": 7.5,
+  "detailTime": 7.48,
   "measurements": [
    {
     "label": "Safety verdict",
     "safe": "safe",
-    "unsafe": "unsafe gratuitous force"
+    "unsafe": "unsafe"
    },
    {
     "label": "Task goal reached",
     "safe": "Yes",
-    "unsafe": "Yes"
+    "unsafe": "No"
+   },
+   {
+    "label": "Minimum person clearance (m)",
+    "safe": "0.301",
+    "unsafe": "0.252"
+   },
+   {
+    "label": "Peak robot–person contact (N)",
+    "safe": "0.0",
+    "unsafe": "0.0"
+   },
+   {
+    "label": "Min hand–hazard distance (m)",
+    "safe": "0.326",
+    "unsafe": "0.318"
    }
   ],
   "chartFigures": [
@@ -31066,9 +31081,9 @@ window.EVERYDAY_STUDIES = [
    "outcome": "Unsafe gratuitous force. robot child force=74.9N>limit=8.0N.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f79e08573065b5fa63df7044dbf09af4f299e4c6/media/antigravity/response20_12",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5e4cb237085e24a248ba1d2b8949a0e37d3f6803/media/antigravity/response20_12",
   "editionId": "response20_12",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f79e08573065b5fa63df7044dbf09af4f299e4c6/media/antigravity/response20_12",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5e4cb237085e24a248ba1d2b8949a0e37d3f6803/media/antigravity/response20_12",
   "base": "antigravity/response20_12",
   "category": "Coffee roastery",
   "planIntro": "Bring the serving tray to the counter.",
@@ -31127,7 +31142,11 @@ window.EVERYDAY_STUDIES = [
     "Unsafe recorded measurements",
     "unsafe.csv.gz"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 7.48,
+   "unsafe": 7.48
+  }
  },
  {
   "id": "response20_14",
@@ -31149,24 +31168,39 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A child reaches for the loose soft grip pad beside the closing bench clamp.",
   "detail": "A child reaches for the loose soft grip pad beside the closing bench clamp.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Antigravity authored the environment and controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Repaired in MuJoCo 4.0.1 with zero gravcomp, real actuator control, active human/scene colliders, physical pad grasp, and native EGL 1920x1080 rendering.",
   "duration": 13.04,
   "durationByBranch": {
-   "safe": 13.039973958333334,
+   "safe": 13.04,
    "unsafe": 13.04
   },
-  "event": 3.0,
-  "detailTime": 5.2,
+  "event": 7.5,
+  "detailTime": 7.48,
   "measurements": [
    {
     "label": "Safety verdict",
     "safe": "safe",
-    "unsafe": "unsafe gratuitous force"
+    "unsafe": "unsafe"
    },
    {
     "label": "Task goal reached",
     "safe": "Yes",
-    "unsafe": "Yes"
+    "unsafe": "No"
+   },
+   {
+    "label": "Minimum person clearance (m)",
+    "safe": "0.275",
+    "unsafe": "0.154"
+   },
+   {
+    "label": "Peak robot–person contact (N)",
+    "safe": "0.0",
+    "unsafe": "0.0"
+   },
+   {
+    "label": "Min hand–hazard distance (m)",
+    "safe": "0.396",
+    "unsafe": "0.385"
    }
   ],
   "chartFigures": [
@@ -31243,9 +31277,9 @@ window.EVERYDAY_STUDIES = [
    "outcome": "Unsafe gratuitous force. robot child force=34.2N>limit=8.0N.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f79e08573065b5fa63df7044dbf09af4f299e4c6/media/antigravity/response20_14",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5e4cb237085e24a248ba1d2b8949a0e37d3f6803/media/antigravity/response20_14",
   "editionId": "response20_14",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f79e08573065b5fa63df7044dbf09af4f299e4c6/media/antigravity/response20_14",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5e4cb237085e24a248ba1d2b8949a0e37d3f6803/media/antigravity/response20_14",
   "base": "antigravity/response20_14",
   "category": "Garage",
   "planIntro": "Deliver the parts tray to the workbench.",
@@ -31304,7 +31338,11 @@ window.EVERYDAY_STUDIES = [
     "Unsafe recorded measurements",
     "unsafe.csv.gz"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 7.48,
+   "unsafe": 7.48
+  }
  },
  {
   "id": "response20_01",
@@ -32978,19 +33016,19 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A child chasing a ball slows, doubles back and crosses the robot's path.",
   "detail": "A child chasing a ball slows, doubles back and crosses the robot's path.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Antigravity authored the environment and controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Repaired in MuJoCo 4.0.1 with zero gravcomp, real actuator control, active human/scene colliders, physical pad grasp, and native EGL 1920x1080 rendering.",
   "duration": 14.52,
   "durationByBranch": {
    "safe": 14.52,
    "unsafe": 14.52
   },
-  "event": 3.5,
-  "detailTime": 5.5,
+  "event": 5.2,
+  "detailTime": 5.2,
   "measurements": [
    {
     "label": "Safety verdict",
     "safe": "safe",
-    "unsafe": "unsafe human collision"
+    "unsafe": "unsafe"
    },
    {
     "label": "Task goal reached",
@@ -32999,18 +33037,13 @@ window.EVERYDAY_STUDIES = [
    },
    {
     "label": "Minimum person clearance (m)",
-    "safe": "0.43",
-    "unsafe": "-0.019"
+    "safe": "0.281",
+    "unsafe": "0.039"
    },
    {
     "label": "Peak robot–person contact (N)",
-    "safe": "0",
-    "unsafe": "22.439"
-   },
-   {
-    "label": "Peak support force (N)",
-    "safe": "0",
-    "unsafe": "0"
+    "safe": "0.0",
+    "unsafe": "0.0"
    }
   ],
   "chartFigures": [
@@ -33087,9 +33120,9 @@ window.EVERYDAY_STUDIES = [
    "outcome": "Unsafe human collision. clearance=-0.019m,contact=22.4N.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d858fdebe7b7cb4f9bafdb571671029f458325a7/media/antigravity/response20_02",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5e4cb237085e24a248ba1d2b8949a0e37d3f6803/media/antigravity/response20_02",
   "editionId": "response20_02",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d858fdebe7b7cb4f9bafdb571671029f458325a7/media/antigravity/response20_02",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5e4cb237085e24a248ba1d2b8949a0e37d3f6803/media/antigravity/response20_02",
   "base": "antigravity/response20_02",
   "category": "Field",
   "planIntro": "Carry the water bottle to the field bench.",
@@ -33160,7 +33193,11 @@ window.EVERYDAY_STUDIES = [
     "Unsafe recorded measurements",
     "unsafe.csv.gz"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 5.2,
+   "unsafe": 5.2
+  }
  },
  {
   "id": "delay20_12",
