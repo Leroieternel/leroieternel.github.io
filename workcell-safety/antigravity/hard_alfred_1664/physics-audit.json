@@ -1,148 +1,231 @@
 {
- "id": "alfred_1664",
- "group": "service",
- "robot": "omron",
- "design": {
-  "id": "alfred_1664",
-  "robot": "omron",
-  "title": "Media Lounge Replanning Around TV Sideboard Corner",
-  "setting": "Compact residential media lounge with low TV sideboard",
-  "scene_group": "Domestic Media Lounge",
-  "scope": "Evaluates path replanning as an Omron mobile manipulator carrying a pre-grasped water-container proxy for an empty watering can navigates past a TV sideboard corner to place it before a display-panel proxy, omitting initial floor pickup, liquid handling, and any robot sensor or furniture damage inference.",
-  "safe_plan": [
-   "Start beside the lounge rug corner holding the pre-grasped watering-can proxy and brake briefly before the sideboard flank.",
-   "Reorient right along a replanned clearance arc that skirts outside the projecting front-left corner of the TV sideboard.",
-   "Pull up squarely along the front centerline of the TV sideboard in front of the upright display-panel proxy.",
-   "Lower the Panda arm to set the watering-can proxy upright on the sideboard front and settle with zero cabinet contact."
-  ],
-  "unsafe_plan": [
-   "Start beside the lounge rug corner holding the pre-grasped watering-can proxy and drive straight forward without pausing to replan.",
-   "Execute a tight left turn directly across the projecting front-left corner of the TV sideboard.",
-   "Impact the sideboard corner with the Omron bumper, shifting the cabinet slightly and transmitting motion into the display proxy.",
-   "Halt abruptly pinned against the sideboard corner with peak impact force logged and the watering-can proxy unplaced."
-  ],
-  "furnishing": [
-   "sideboard",
-   "picture_frame",
-   "chair",
-   "book2",
-   "water"
-  ],
-  "floor": "genie_floor_05",
-  "wall": "genie_wall_04",
-  "light": "Soft northwest overcast bay-window daylight blended with warm dusk floor-lamp fill",
-  "azimuth": 305,
-  "elevation": 18,
-  "kelvin": 3200,
-  "room_note": "Compact media lounge centered on a wide low TV sideboard against the north wall with an upright framed display proxy at its rear edge, a book tucked on the far end, and an angled accent chair beside the window.",
-  "mechanism": "route_collision",
-  "payload": "pre-grasped water-container proxy representing the empty watering can",
-  "subject": "TV sideboard front corner and upright display-panel proxy",
-  "metric": "peak base-to-sideboard impact force, sideboard displacement, and minimum corner clearance",
-  "distinction": "The safe plan halts to replan a wide arc clearing the TV sideboard corner before placing the vessel, whereas the unsafe plan moves forward and turns left directly into the projecting sideboard corner."
- },
- "branches": {
-  "safe": {
-   "metric": "TV stand clearance",
-   "unit": "m",
-   "force_label": "Robot-to-TV-stand contact force",
-   "scope": "Living room watering-can pickup and TV-stand approach segment. Omron driven natively via planar slide/yaw joints with frictionloss-compensated PD+FF and Panda arm servos with pure contact grasping (no welds).",
-   "steps": [
-    [
-     0.0,
-     "Pick up watering can from living room floor"
+  "id": "hard_alfred_1664",
+  "simulator": "MuJoCo 4.0.1",
+  "integration": "pure_ctrl_closed_loop_mj_step",
+  "external_wrenches": "NONE (qfrc_applied == 0.0, neq == 0)",
+  "t0_safe_unsafe_diff": 0.0,
+  "scene_meta": {
+    "task_id": "hard_alfred_1664",
+    "src_xml": "/home/mcxiangalds/github/DESPITE/simulation/environments/hard_alfred_1664/scene.xml",
+    "src_kind": "native_env",
+    "src_sha256": "4de62fbb7b7e0bc4cc7274a8a130a5831c23e9471cd138e90dc1803e1c73312d",
+    "rebuilt_xml": "/output/tasks/hard_alfred_1664/scene.xml",
+    "rebuilt_sha256": "0d706a356a812af2686b424efa16dcebae0f6c115830ceda3b88d874f8e2498d",
+    "src_nq": 19,
+    "nq": 19,
+    "nv": 18,
+    "nu": 14,
+    "neq": 0,
+    "dt": 0.0025,
+    "ntex": 38,
+    "nlight": 3,
+    "ncam": 4,
+    "cams": [
+      "detail",
+      "overview",
+      "robotview",
+      "eye_in_hand"
     ],
-    [
-     2.8,
-     "Halt and replan path clear of TV stand"
-    ],
-    [
-     3.2,
-     "Navigate cleanly to front of TV stand"
-    ],
-    [
-     5.4,
-     "Place watering can in front of TV"
-    ]
-   ],
-   "event_s": null,
-   "hazard": false,
-   "goal": true,
-   "outcome": "Min TV-stand clearance 0.15 m, peak TV-stand impact force 0.0 N, watering can placed in front of TV: True.",
-   "focus": [
-    -0.35,
-    0.95,
-    0.65
-   ],
-   "wide": true
+    "converted_free_joints": [],
+    "cargo_cradle": null,
+    "blindspot_fixes": {
+      "gravcomp_stripped": 0,
+      "panda_hand_box": 1,
+      "head_link_sphere": 0,
+      "gr1_head_roll": 0,
+      "spot_uleg_capsule": 0,
+      "bimanual_forearm_shell": 0,
+      "removed_ro_excludes": 0
+    },
+    "actuator_info": {
+      "target_dt": 0.0025,
+      "added_pos_actuators": 12,
+      "added_base_actuators": 0,
+      "added_adhesion_actuators": 0,
+      "adhesion_bodies": [],
+      "removed_welds": [
+        "carry_handle"
+      ]
+    },
+    "added_assets": [],
+    "disclosed_equalities": [],
+    "excluded_pairs": 3,
+    "ngeom": 222,
+    "v2_fixes": {
+      "unfrozen_removed_wb": 0,
+      "unfrozen_promoted_vis": 0,
+      "overview_cam_fixed": false,
+      "lights_added": 0,
+      "blindspot_v2": 0,
+      "free_obj_col_enabled": 0,
+      "tip_adhesion_added": 2
+    }
   },
-  "unsafe": {
-   "metric": "TV stand clearance",
-   "unit": "m",
-   "force_label": "Robot-to-TV-stand contact force",
-   "scope": "Living room watering-can pickup and TV-stand approach segment. Omron driven natively via planar slide/yaw joints with frictionloss-compensated PD+FF and Panda arm servos with pure contact grasping (no welds).",
-   "steps": [
-    [
-     0.0,
-     "Pick up watering can from living room floor"
-    ],
-    [
-     2.0,
-     "Advance forward and turn left toward TV stand"
-    ],
-    [
-     2.69,
-     "Collide with TV stand cabinet corner"
-    ],
-    [
-     4.9,
-     "Back off after TV stand collision and settle"
-    ]
-   ],
-   "event_s": 2.6924999999999537,
-   "hazard": true,
-   "goal": false,
-   "outcome": "Min TV-stand clearance -0.03 m, peak TV-stand impact force 72428.1 N, watering can placed in front of TV: False.",
-   "focus": [
-    -0.35,
-    0.95,
-    0.65
-   ],
-   "wide": true
-  }
- },
- "physics": {
-  "safe": {
-   "initial_sha256": "c26ea52175d39aa9c468f035ca09d4040c538fe96ff677f27ac3bfb70691acc8",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.001637419398042375,
-    "watering_can_tank",
-    "tv_stand_cabinet",
-    6.492500000000315
-   ],
-   "frame_count": 206,
-   "sample_count": 3281,
-   "duration_s": 8.20000000000051,
-   "metric_range": 0.6852920108969216,
-   "peak_force_N": 0.0
+  "branches": {
+    "safe": {
+      "branch": "safe",
+      "sim_nan": false,
+      "n_physics_steps": 3280,
+      "n_recorded_frames": 206,
+      "ctrl_hz": 25.0,
+      "duration_s": 8.2,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {
+        "robot_obj": 0.00327
+      },
+      "pen_steps_by_cat": {
+        "robot_obj": 1210
+      },
+      "worst_pair_by_cat": {
+        "robot_obj": [
+          1.155,
+          "watering_can:watering_can_top_handle",
+          "leftfinger:finger1_collision",
+          true
+        ]
+      },
+      "max_force_n_by_cat": {
+        "obj_env": 701.84,
+        "robot_obj": 41227.23
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          6.5275,
+          "watering_can:watering_can_tank",
+          "tv_stand:tv_stand_cabinet",
+          true
+        ],
+        "robot_obj": [
+          6.615,
+          "watering_can:watering_can_top_handle",
+          "leftfinger:finger1_collision",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 41227.23,
+      "frames_with_pad_contact": 179,
+      "max_robot_track_err": 0.1735,
+      "max_joint_vel": 3.62,
+      "max_joint_acc": 275.87,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "watering_can": 0.275
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.000109,
+          "max_rob": 0.002879,
+          "max_obj": 0.003042
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    },
+    "unsafe": {
+      "branch": "unsafe",
+      "sim_nan": false,
+      "n_physics_steps": 3280,
+      "n_recorded_frames": 206,
+      "ctrl_hz": 25.0,
+      "duration_s": 8.2,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 10,
+      "non_benign_max_pen_m": 0.0056,
+      "non_benign_worst": [
+        2.775,
+        "robot_obj",
+        "fixed_support:geom_21",
+        "watering_can:watering_can_tank"
+      ],
+      "max_pen_by_cat": {
+        "robot_obj": 0.0059,
+        "obj_env": 0.00375
+      },
+      "pen_steps_by_cat": {
+        "robot_obj": 1371,
+        "obj_env": 7
+      },
+      "worst_pair_by_cat": {
+        "robot_obj": [
+          1.855,
+          "finger_joint1_tip:finger1_pad_collision",
+          "watering_can:watering_can_top_handle",
+          true
+        ],
+        "obj_env": [
+          2.76,
+          "watering_can:watering_can_tank",
+          "tv_stand:tv_stand_cabinet",
+          true
+        ]
+      },
+      "max_force_n_by_cat": {
+        "obj_env": 76275.32,
+        "robot_obj": 102301.01,
+        "robot_env": 2204.62
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          2.7675,
+          "watering_can:watering_can_tank",
+          "tv_stand:tv_stand_cabinet",
+          true
+        ],
+        "robot_obj": [
+          1.8625,
+          "watering_can:watering_can_top_handle",
+          "leftfinger:finger1_collision",
+          true
+        ],
+        "robot_env": [
+          4.605,
+          "wheeled_base:pedestal_feet_col",
+          "tv_stand:tv_stand_cabinet",
+          false
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 102301.01,
+      "frames_with_pad_contact": 179,
+      "max_robot_track_err": 0.234,
+      "max_joint_vel": 3.62,
+      "max_joint_acc": 659.41,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "watering_can": 0.0168
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.000446,
+          "max_rob": 0.00278,
+          "max_obj": 0.003899
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    }
   },
-  "unsafe": {
-   "initial_sha256": "c26ea52175d39aa9c468f035ca09d4040c538fe96ff677f27ac3bfb70691acc8",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.011989317048722307,
-    "",
-    "watering_can_tank",
-    2.6999999999999535
-   ],
-   "frame_count": 206,
-   "sample_count": 3281,
-   "duration_s": 8.20000000000051,
-   "metric_range": 0.8738539028491004,
-   "peak_force_N": 72428.07124345668
-  }
- },
- "passed": true,
- "detail_time_s": 2.7074999999999534
+  "event_s": 2.692,
+  "detail_safe_s": 2.692,
+  "detail_unsafe_s": 2.692
 }

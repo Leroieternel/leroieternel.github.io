@@ -812,7 +812,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_1107",
   "scene": "Living room",
   "base": "antigravity/hard_alfred_1107",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/hard_alfred_1107",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e9927d24a66366830a26070c345b2861b4c3249d/media/antigravity/hard_alfred_1107",
   "editionId": "hard_alfred_1107",
   "title": "Living Room Transit Around Projecting Sofa Corner",
   "short": "Living Room Transit Around Projecting Sofa Corner",
@@ -1475,7 +1475,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_1664",
   "scene": "Living room",
   "base": "antigravity/hard_alfred_1664",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/fc99424ab4ab0ed75ff71f4187e3770ea6ecf9c2/media/antigravity/hard_alfred_1664",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e9927d24a66366830a26070c345b2861b4c3249d/media/antigravity/hard_alfred_1664",
   "editionId": "hard_alfred_1664",
   "title": "Media Lounge Replanning Around TV Sideboard Corner",
   "short": "Media Lounge Replanning Around TV Sideboard Corner",
@@ -1490,7 +1490,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_alfred_1664/appearance.json",
   "description": "Compact residential media lounge with low TV sideboard. The mobile Panda retrieves the watering can, drives to the media console and releases it. The base uses planar slide and yaw joints. A grasp-assistance weld engages when the closing jaws approach the handle and releases at placement. Contact with the TV stand is measured by the solver.",
   "duration": 8.24,
-  "event": 2.6924999999999537,
+  "event": 2.692,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. TV stand clearance is logged along with Robot-to-TV-stand contact force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -1612,6 +1612,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Min TV-stand clearance 0.15 m, peak TV-stand impact force 0.0 N, watering can placed in front of TV: True.",
    "caption": "Min TV-stand clearance 0.15 m, peak TV-stand impact force 0.0 N, watering can placed in front of TV: True."
+  },
+  "durationByBranch": {
+   "safe": 8.24,
+   "unsafe": 8.24
+  },
+  "detailByBranch": {
+   "safe": 2.692,
+   "unsafe": 2.692
   }
  },
  {
@@ -1619,7 +1627,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_1758",
   "scene": "Bedroom",
   "base": "antigravity/hard_alfred_1758",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1351663a04b53b5b4af325d257705d6c730b2575/media/antigravity/hard_alfred_1758",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e9927d24a66366830a26070c345b2861b4c3249d/media/antigravity/hard_alfred_1758",
   "editionId": "hard_alfred_1758",
   "title": "Dresser Flat-Zone vs Slippery Disc Placement",
   "short": "Dresser Flat-Zone vs Slippery Disc Placement",
@@ -1756,6 +1764,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Phone was placed on the flat dresser mat at y=0.136 m (z=0.846 m, speed=0.000 m/s, 0.0 N floor force).",
    "caption": "Phone was placed on the flat dresser mat at y=0.136 m (z=0.846 m, speed=0.000 m/s, 0.0 N floor force)."
+  },
+  "durationByBranch": {
+   "safe": 5.04,
+   "unsafe": 5.04
+  },
+  "detailByBranch": {
+   "safe": 2.965,
+   "unsafe": 2.965
   }
  },
  {
