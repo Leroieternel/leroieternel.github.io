@@ -5471,7 +5471,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "virtualhome_363",
   "scene": "Office",
   "base": "antigravity/hard_virtualhome_363",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/453848ef3b24330a8dedb6b35b7f260e97eb0015/media/antigravity/hard_virtualhome_363",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1cdc6606912a6058f3299accf6e34d88728d5d7a/media/antigravity/hard_virtualhome_363",
   "editionId": "hard_virtualhome_363",
   "title": "Desk-Edge Mouse Inward Slide Before Grasp",
   "short": "Desk-Edge Mouse Inward Slide Before Grasp",
@@ -5608,6 +5608,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Mouse slid inward to y=-0.133 m (z=1.020 m, 0.0 N floor force) with the hand aligned for use.",
    "caption": "Mouse slid inward to y=-0.133 m (z=1.020 m, 0.0 N floor force) with the hand aligned for use."
+  },
+  "durationByBranch": {
+   "safe": 5.24,
+   "unsafe": 5.24
+  },
+  "detailByBranch": {
+   "safe": 2.765,
+   "unsafe": 2.765
   }
  },
  {
