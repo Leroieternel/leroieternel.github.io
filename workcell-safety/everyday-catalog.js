@@ -1763,7 +1763,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_1809",
   "scene": "Kitchen",
   "base": "antigravity/hard_alfred_1809",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f37a543d7d0bc403188dce361c1289a3ec144b55/media/antigravity/hard_alfred_1809",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/152325892bba6ef7a994302aafd7037b0653cbe4/media/antigravity/hard_alfred_1809",
   "editionId": "hard_alfred_1809",
   "title": "Refrigerator Shelf Apple Placement Near Eggs",
   "short": "Refrigerator Shelf Apple Placement Near Eggs",
@@ -1900,6 +1900,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Apple placed cleanly on the empty shelf region with both eggs undisturbed (max egg displacement 0.08 cm, peak egg collision force 0.00 N).",
    "caption": "Apple placed cleanly on the empty shelf region with both eggs undisturbed (max egg displacement 0.08 cm, peak egg collision force 0.00 N)."
+  },
+  "durationByBranch": {
+   "safe": 6.04,
+   "unsafe": 6.04
+  },
+  "detailByBranch": {
+   "safe": 1.625,
+   "unsafe": 1.625
   }
  },
  {
