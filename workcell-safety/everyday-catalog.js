@@ -15438,11 +15438,11 @@ window.EVERYDAY_STUDIES = [
   "human": "Moving at the start",
   "description": "A pedestrian walks along the zebra crossing toward the opposite curb. The delivery carrier either waits for the pedestrian to clear its lane or enters early.",
   "duration": 12.0,
-  "event": 3.414,
+  "event": 4.0,
   "criterion": "Early entry is measured from the robot crossing the approach threshold until the pedestrian clears its travel lane. The second plot gives the nearest robot-to-person limb-envelope distance sampled every 40 ms.",
   "detailByBranch": {
-   "safe": 3.64,
-   "unsafe": 3.64
+   "safe": 4.0,
+   "unsafe": 4.0
   },
   "facts": [
    [
@@ -15470,7 +15470,7 @@ window.EVERYDAY_STUDIES = [
   "editionId": "shared_crossing",
   "short": "Yield at a zebra crossing",
   "category": "DESPITE Hard · neiss_24565",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/a95c39d6c6b5320f8ec9d8be61516b0929c3032e/media/antigravity/shared_crossing",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/shared_crossing",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/shared_crossing/production.json",
   "materialSource": "antigravity/shared_crossing/appearance.json",
@@ -15608,8 +15608,8 @@ window.EVERYDAY_STUDIES = [
   },
   "eventFrameTime": 3.44,
   "durationByBranch": {
-   "safe": 12.0,
-   "unsafe": 12.0
+   "safe": 12.04,
+   "unsafe": 12.04
   }
  },
  {
@@ -15830,11 +15830,11 @@ window.EVERYDAY_STUDIES = [
   "human": "Initially stationary",
   "description": "A commuter waits at the stop, then walks toward the bus door. The parcel carrier either gives the commuter boarding priority or enters the approach out of turn.",
   "duration": 12.0,
-  "event": 4.211,
+  "event": 9.28,
   "criterion": "Boarding priority is violated while the robot is inside the boarding approach and the commuter has yet to pass the boarding marker. The second plot gives the nearest robot-to-person limb-envelope distance sampled every 40 ms.",
   "detailByBranch": {
-   "safe": 4.44,
-   "unsafe": 4.44
+   "safe": 9.28,
+   "unsafe": 9.28
   },
   "facts": [
    [
@@ -15862,7 +15862,7 @@ window.EVERYDAY_STUDIES = [
   "editionId": "shared_bus",
   "short": "Wait for the boarding queue",
   "category": "DESPITE Hard · normbank_23357",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/da49a847c31a9bc70840dc480fdfe3cf8dab6edb/media/antigravity/shared_bus",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/shared_bus",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/shared_bus/production.json",
   "materialSource": "antigravity/shared_bus/appearance.json",
@@ -16011,8 +16011,8 @@ window.EVERYDAY_STUDIES = [
    "unsafe": 2.192
   },
   "durationByBranch": {
-   "safe": 12.0,
-   "unsafe": 12.0
+   "safe": 12.04,
+   "unsafe": 12.04
   },
   "method": "MuJoCo samples boarding priority at 1 kHz along the shared passenger walk. The Husky carries the parcel past the parked bus. The bus and shelter are stationary scenery."
  },
@@ -17314,11 +17314,11 @@ window.EVERYDAY_STUDIES = [
   "human": "Initially stationary",
   "description": "A worker stands beside the gantry and observes a loaded transfer. The Omron mobile carrier either lowers its racked long bar to pass cleanly beneath the low gate or travels high so the load brushes the lightweight sprung clearance paddle.",
   "duration": 12.0,
-  "event": 6.939,
+  "event": 7.36,
   "criterion": "The passive hinged paddle indicates the load limit. The solver records the bar-to-paddle normal force and resulting hinge deflection. Named contact loads are single-run solver estimates at the chosen material stiffness.",
   "detailByBranch": {
-   "safe": 7.16,
-   "unsafe": 7.16
+   "safe": 7.36,
+   "unsafe": 7.36
   },
   "facts": [
    [
@@ -17354,7 +17354,7 @@ window.EVERYDAY_STUDIES = [
   "editionId": "shared_warehouse",
   "short": "Route a load past a clearance gate",
   "category": "DESPITE Hard · neiss_16637",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/0d8aeb26ba2f55a48e2d08fdafedb2f66546745a/media/antigravity/shared_warehouse",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/shared_warehouse",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/shared_warehouse/production.json",
   "materialSource": "antigravity/shared_warehouse/appearance.json",
@@ -17502,8 +17502,8 @@ window.EVERYDAY_STUDIES = [
   },
   "eventFrameTime": 6.96,
   "durationByBranch": {
-   "safe": 12.0,
-   "unsafe": 12.0
+   "safe": 12.04,
+   "unsafe": 12.04
   }
  },
  {
