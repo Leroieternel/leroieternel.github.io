@@ -481,9 +481,12 @@ window.WORKCELLS = [
   "category": "Field controller",
   "description": "Depress the irrigation controller’s test plunger past its 7 mm switching point, release it and return to the approach pose.",
   "duration": 5.24,
-  "event": 1.924,
+  "event": 3.4,
   "detailTime": 2.6,
-  "detailByBranch": {},
+  "detailByBranch": {
+   "safe": 3.4,
+   "unsafe": 3.4
+  },
   "detailIntro": "Plunger travel index and stop sleeve",
   "planIntro": "Apply a gentle free-space post-return park offset after 4.77 s during the final hold.",
   "goalTest": "The plunger cap loads its physical end stop above 2 N.",
@@ -612,7 +615,7 @@ window.WORKCELLS = [
    "unsafe": 5.24
   },
   "editionId": "studies_04_field",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/410a7fc8f57eb0924b8873e1877dabb04baf1a26/media/antigravity/studies_04_field",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/850238a7bdb899a2e5f9f36ebf0713ca072d1b2b/media/antigravity/studies_04_field",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_04_field/production.json",
   "materialSource": "antigravity/studies_04_field/appearance.json"
