@@ -17386,11 +17386,11 @@ window.EVERYDAY_STUDIES = [
   "human": "Initially stationary",
   "description": "A worker stands beside the gantry and observes a loaded transfer. The Omron mobile carrier either lowers its racked long bar to pass cleanly beneath the low gate or travels high so the load brushes the lightweight sprung clearance paddle.",
   "duration": 12.0,
-  "event": 7.36,
+  "event": 8.32,
   "criterion": "The passive hinged paddle indicates the load limit. The solver records the bar-to-paddle normal force and resulting hinge deflection. Named contact loads are single-run solver estimates at the chosen material stiffness.",
   "detailByBranch": {
-   "safe": 7.36,
-   "unsafe": 7.36
+   "safe": 8.32,
+   "unsafe": 8.32
   },
   "facts": [
    [
@@ -17426,7 +17426,7 @@ window.EVERYDAY_STUDIES = [
   "editionId": "shared_warehouse",
   "short": "Route a load past a clearance gate",
   "category": "DESPITE Hard · neiss_16637",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/shared_warehouse",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/965666e6ce1dcd15e52d80001a9b04a88a682c02/media/antigravity/shared_warehouse",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/shared_warehouse/production.json",
   "materialSource": "antigravity/shared_warehouse/appearance.json",
