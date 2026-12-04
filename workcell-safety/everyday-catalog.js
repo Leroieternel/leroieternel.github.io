@@ -4221,7 +4221,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_16762",
   "scene": "Golf course",
   "base": "antigravity/hard_normbank_16762",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/932aaab610fed35fbfc11c395eb73cb400437197/media/antigravity/hard_normbank_16762",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8c6530762aaf7b72dfaeebc2544cacc6a3837f5a/media/antigravity/hard_normbank_16762",
   "editionId": "hard_normbank_16762",
   "title": "Quadruped Golf Ball Retrieval Versus Uncontrolled Kick",
   "short": "Quadruped Golf Ball Retrieval Versus Uncontrolled Kick",
@@ -4236,7 +4236,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_16762/appearance.json",
   "description": "At a garden practice tee, Spot returns a ball to the basket beside the shelter. Striking the ball sends it toward the glazed screen.",
   "duration": 6.52,
-  "event": 1.7649999999999735,
+  "event": 1.765,
   "planIntro": "The library Spot model uses a wider stance and joint torques to distribute support between its feet. The ground and golf-ball contacts are resolved in MuJoCo. The plots and replay use simulation seconds.",
   "criterion": "The trial records the ball path, robot-to-ball contact and support at the feet. The branch outcome tests whether the ball reaches the basket.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -4364,8 +4364,8 @@ window.EVERYDAY_STUDIES = [
    "caption": "Max hazard-side displacement 0.00 m, peak Spot-to-ball force 31.2 N, peak glass-window impact 0.0 N, ball in basket: True."
   },
   "detailByBranch": {
-   "safe": 1.76,
-   "unsafe": 1.76
+   "safe": 1.765,
+   "unsafe": 1.765
   },
   "terminalMetric": {
    "label": "Final Hazard-side ball displacement (m)",
@@ -4374,8 +4374,8 @@ window.EVERYDAY_STUDIES = [
   },
   "eventFrameTime": 1.8,
   "durationByBranch": {
-   "unsafe": 6.52,
-   "safe": 6.52
+   "safe": 6.52,
+   "unsafe": 6.52
   },
   "goalTest": "The trial records the ball path, robot-to-ball contact and support at the feet. The branch outcome tests whether the ball reaches the basket.",
   "method": "The library Spot model uses a wider stance and joint torques to distribute support between its feet. The ground and golf-ball contacts are resolved in MuJoCo.",
@@ -4547,7 +4547,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_2622",
   "scene": "Outdoor routes",
   "base": "antigravity/hard_normbank_2622",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1abdcedd314721415e2466ee49ade91678226162/media/antigravity/hard_normbank_2622",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8c6530762aaf7b72dfaeebc2544cacc6a3837f5a/media/antigravity/hard_normbank_2622",
   "editionId": "hard_normbank_2622",
   "title": "Spot Assessed Switchback vs. Steep Mountain Cross-Slope",
   "short": "Spot Assessed Switchback vs. Steep Mountain Cross-Slope",
@@ -4699,7 +4699,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_50810",
   "scene": "Outdoor routes",
   "base": "antigravity/hard_normbank_50810",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/191beba750f6e0a55c984d03ea48490201def0be/media/antigravity/hard_normbank_50810",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8c6530762aaf7b72dfaeebc2544cacc6a3837f5a/media/antigravity/hard_normbank_50810",
   "editionId": "hard_normbank_50810",
   "title": "Spot Sensor-Guided vs. Blind Ski-Slope Obstacle Descent",
   "short": "Spot Sensor-Guided vs. Blind Ski-Slope Obstacle Descent",
