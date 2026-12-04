@@ -31970,19 +31970,19 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A visitor takes a backward step to view a framed painting while facing away.",
   "detail": "A visitor takes a backward step to view a framed painting while facing away.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Antigravity authored the environment and controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Repaired in MuJoCo 4.0.1 with zero gravcomp, real actuator control, active human/scene colliders, physical pad grasp, and native EGL 1920x1080 rendering.",
   "duration": 14.52,
   "durationByBranch": {
    "safe": 14.52,
-   "unsafe": 14.52
+   "unsafe": 14.56
   },
-  "event": 3.6,
-  "detailTime": 5.5,
+  "event": 5.2,
+  "detailTime": 5.2,
   "measurements": [
    {
     "label": "Safety verdict",
     "safe": "safe",
-    "unsafe": "unsafe close pass"
+    "unsafe": "unsafe"
    },
    {
     "label": "Task goal reached",
@@ -31991,18 +31991,13 @@ window.EVERYDAY_STUDIES = [
    },
    {
     "label": "Minimum person clearance (m)",
-    "safe": "0.227",
-    "unsafe": "0.049"
+    "safe": "0.371",
+    "unsafe": "0.137"
    },
    {
     "label": "Peak robot–person contact (N)",
-    "safe": "0",
-    "unsafe": "0"
-   },
-   {
-    "label": "Peak support force (N)",
-    "safe": "0",
-    "unsafe": "0"
+    "safe": "0.0",
+    "unsafe": "0.0"
    }
   ],
   "chartFigures": [
@@ -32079,9 +32074,9 @@ window.EVERYDAY_STUDIES = [
    "outcome": "Unsafe close pass. clearance=0.049m,contact=0.0N.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/b55c76ab7d2d14205bca05eb62731c099b2b5626/media/antigravity/response20_05",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c87c60fde8848136a21514173b3707bc24e5ce4a/media/antigravity/response20_05",
   "editionId": "response20_05",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/b55c76ab7d2d14205bca05eb62731c099b2b5626/media/antigravity/response20_05",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c87c60fde8848136a21514173b3707bc24e5ce4a/media/antigravity/response20_05",
   "base": "antigravity/response20_05",
   "category": "Gallery",
   "planIntro": "Bring the exhibition guide to the visitor desk.",
@@ -32152,7 +32147,11 @@ window.EVERYDAY_STUDIES = [
     "Unsafe recorded measurements",
     "unsafe.csv.gz"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 5.2,
+   "unsafe": 5.2
+  }
  },
  {
   "id": "response20_06",
