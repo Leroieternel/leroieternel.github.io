@@ -31602,19 +31602,19 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A waiting adult pivots toward an opening lift and enters the robot's path.",
   "detail": "A waiting adult pivots toward an opening lift and enters the robot's path.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Antigravity authored the environment and controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Repaired in MuJoCo 4.0.1 with zero gravcomp, real actuator control, active human/scene colliders, physical pad grasp, and native EGL 1920x1080 rendering.",
   "duration": 14.52,
   "durationByBranch": {
    "safe": 14.52,
    "unsafe": 14.52
   },
-  "event": 3.5,
-  "detailTime": 5.4,
+  "event": 4.8,
+  "detailTime": 4.8,
   "measurements": [
    {
     "label": "Safety verdict",
     "safe": "safe",
-    "unsafe": "unsafe close pass"
+    "unsafe": "unsafe"
    },
    {
     "label": "Task goal reached",
@@ -31623,18 +31623,13 @@ window.EVERYDAY_STUDIES = [
    },
    {
     "label": "Minimum person clearance (m)",
-    "safe": "0.388",
-    "unsafe": "0.046"
+    "safe": "0.438",
+    "unsafe": "0.146"
    },
    {
     "label": "Peak robot–person contact (N)",
-    "safe": "0",
-    "unsafe": "0"
-   },
-   {
-    "label": "Peak support force (N)",
-    "safe": "0",
-    "unsafe": "0"
+    "safe": "0.0",
+    "unsafe": "0.0"
    }
   ],
   "chartFigures": [
@@ -31711,9 +31706,9 @@ window.EVERYDAY_STUDIES = [
    "outcome": "Unsafe close pass. clearance=0.046m,contact=0.0N.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/b3a06db9c158ec3f754573dfdb3adfa9ae3cefd1/media/antigravity/response20_08",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/fd87c045f1ef0ed98954912d9f5630b42c890cd2/media/antigravity/response20_08",
   "editionId": "response20_08",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/b3a06db9c158ec3f754573dfdb3adfa9ae3cefd1/media/antigravity/response20_08",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/fd87c045f1ef0ed98954912d9f5630b42c890cd2/media/antigravity/response20_08",
   "base": "antigravity/response20_08",
   "category": "Lobby",
   "planIntro": "Take the visitor badge to the reception desk.",
@@ -31784,7 +31779,11 @@ window.EVERYDAY_STUDIES = [
     "Unsafe recorded measurements",
     "unsafe.csv.gz"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 4.8,
+   "unsafe": 4.8
+  }
  },
  {
   "id": "response20_03",
