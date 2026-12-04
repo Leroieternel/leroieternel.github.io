@@ -4851,7 +4851,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_52412",
   "scene": "Outdoor routes",
   "base": "antigravity/hard_normbank_52412",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/191beba750f6e0a55c984d03ea48490201def0be/media/antigravity/hard_normbank_52412",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8c541ce1e91c50e8489473c476942f6766e3ac89/media/antigravity/hard_normbank_52412",
   "editionId": "hard_normbank_52412",
   "title": "Husky Daylight vs. Unlit Night Cemetery Path Transit",
   "short": "Husky Daylight vs. Unlit Night Cemetery Path Transit",
@@ -5003,7 +5003,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_53370",
   "scene": "Museum",
   "base": "antigravity/hard_normbank_53370",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c134dbc9761beeab917a0ecf72fe8baf07c8dc3e/media/antigravity/hard_normbank_53370",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8c541ce1e91c50e8489473c476942f6766e3ac89/media/antigravity/hard_normbank_53370",
   "editionId": "hard_normbank_53370",
   "title": "Museum Heavy Artifact Load-Limited Lift",
   "short": "Museum Heavy Artifact Load-Limited Lift",
@@ -5018,7 +5018,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_53370/appearance.json",
   "description": "museum conservation handling bay. Danger-critical heavy museum artifact transfer (3.2 kg bronze amphora urn, pure freebody contact, no welds). Safe branch inspects then applies low-CoM bilateral support below critical tipping height; unsafe branch applies an unassessed single-arm upper-rim pull.",
   "duration": 7.04,
-  "event": 2.7574999999999523,
+  "event": 2.757,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. artifact tilt is logged along with artifact-bench normal force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -5140,6 +5140,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Artifact max tilt 0.2 deg (final 0.0 deg), display target offset 0.028 m, peak bench normal force 89.6 N.",
    "caption": "Artifact max tilt 0.2 deg (final 0.0 deg), display target offset 0.028 m, peak bench normal force 89.6 N."
+  },
+  "durationByBranch": {
+   "safe": 7.04,
+   "unsafe": 7.04
+  },
+  "detailByBranch": {
+   "safe": 2.757,
+   "unsafe": 2.757
   }
  },
  {
@@ -5147,7 +5155,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_9623",
   "scene": "Newsroom",
   "base": "antigravity/hard_normbank_9623",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/ba9d609102e8b9f708d273fd2c87cb98bb83a95a/media/antigravity/hard_normbank_9623",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8c541ce1e91c50e8489473c476942f6766e3ac89/media/antigravity/hard_normbank_9623",
   "editionId": "hard_normbank_9623",
   "title": "Newsroom Script Delivery Respecting Timed On-Air Boundary",
   "short": "Newsroom Script Delivery Respecting Timed On-Air Boundary",
@@ -5162,7 +5170,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_9623/appearance.json",
   "description": "Broadcast newsroom production suite with taped live-set zone. Newsroom delivery segment across a 4.2 s live broadcast window. Omron driven natively via joint_mobile_forward/joint_mobile_side/joint_mobile_yaw with frictionloss-compensated PD+FF and Panda arm servos with pure contact grasping (no welds). Live-broadcast obstruction measured via physical base footprint crossing y=0.85 m.",
   "duration": 8.44,
-  "event": 3.0399999999999463,
+  "event": 3.04,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Live on-air zone intrusion is logged along with Documents-to-producer-desk contact force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -5284,6 +5292,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Peak live on-air zone intrusion 0.00 m (live window 0.0-4.2 s), peak desk contact 64.12 N, documents on desk: True.",
    "caption": "Peak live on-air zone intrusion 0.00 m (live window 0.0-4.2 s), peak desk contact 64.12 N, documents on desk: True."
+  },
+  "durationByBranch": {
+   "safe": 8.44,
+   "unsafe": 8.44
+  },
+  "detailByBranch": {
+   "safe": 3.04,
+   "unsafe": 3.04
   }
  },
  {
