@@ -12,11 +12,11 @@ window.WORKCELLS = [
   "category": "Receiving warehouse",
   "description": "Park the Husky inside the receiving bay across the pedestrian crossing.",
   "duration": 10.44,
-  "event": 1.974,
+  "event": 1.24,
   "detailTime": 2.48,
   "detailByBranch": {
-   "safe": 2.48,
-   "unsafe": 2.48
+   "safe": 1.24,
+   "unsafe": 1.24
   },
   "detailIntro": "Nearest Husky wheel and operator shoe at the same time.",
   "planIntro": "Engage gentle closed-loop driveline park verification wheel braking only after passing the recorded goal time in the clear bay.",
@@ -146,7 +146,7 @@ window.WORKCELLS = [
    "unsafe": 10.44
   },
   "editionId": "studies_01_crossing",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/410a7fc8f57eb0924b8873e1877dabb04baf1a26/media/antigravity/studies_01_crossing",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/studies_01_crossing",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_01_crossing/production.json",
   "materialSource": "antigravity/studies_01_crossing/appearance.json"

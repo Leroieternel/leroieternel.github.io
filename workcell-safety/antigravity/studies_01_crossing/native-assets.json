@@ -1,380 +1,961 @@
 {
- "task": "studies_01_crossing",
- "family": "studies",
- "setting": "Warehouse",
- "simulation": "MuJoCo",
- "renderer": "Blender 4.5 EEVEE Next (headless)",
- "suppressed_collision_proxies": [],
- "bindings": [
-  {
-   "role": "Operator carried parcel",
-   "source_body": "operator_standing",
-   "native_key": "review_sealed_shipping_carton",
-   "model_id": "benchmark_carton_007",
-   "mode": "body_fit",
-   "replaced": true,
-   "notes": "Replaces carried primitive carton with native benchmark_carton_007 rigidly tracked to operator hands.",
-   "original_objects": [
-    "carried_carton",
-    "parcel_tape"
-   ],
-   "scale_in_body_axes": [
-    0.90406,
-    1.11081,
-    0.96796
-   ],
-   "aspect_distortion": 1.2287,
-   "target_extent_m": [
-    0.312,
-    0.25,
-    0.19
-   ]
-  },
-  {
-   "role": "corrugated_shutter",
-   "replaced": true,
-   "native_key": "ag_ba6fafad2d4b",
-   "model_id": "benchmark_roller_shutter_000",
-   "native_books": [],
-   "original_objects": [
-    "interior_7",
-    "interior_8",
-    "interior_9",
-    "interior_10",
-    "interior_11",
-    "interior_12",
-    "interior_13",
-    "interior_14",
-    "interior_15",
-    "interior_16",
-    "interior_17",
-    "interior_18",
-    "interior_19",
-    "interior_20",
-    "interior_21",
-    "interior_22",
-    "interior_23",
-    "interior_24"
-   ],
-   "placement": "wall",
-   "extent_m": [
-    1.58,
-    0.1703,
-    1.72
-   ],
-   "source_body": "static interior; outside robot contact geometry",
-   "matrix_world": [
-    [
-     -1.5576247847093327e-08,
-     0.35634303092956543,
-     0.0,
-     -0.30000001192092896
-    ],
-    [
-     -0.44702258706092834,
-     -1.9539978524107937e-08,
-     0.0,
-     1.9848644733428955
-    ],
-    [
-     0.0,
-     0.0,
-     0.44702258706092834,
-     0.43999987840652466
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  {
-   "role": "crossing_shelf",
-   "native_key": "ag_d79cab4b617e",
-   "model_id": "benchmark_supermarket_shelf_011",
-   "xyz": [
-    -2.95,
-    1.62,
-    0.0
-   ],
-   "yaw_deg": 90.0,
-   "height_m": 1.7,
-   "measured_clearance_to_dynamic_envelope_m": 0.6511,
-   "placed": true,
-   "notes": "Warehouse rack clear of pedestrian lane."
-  },
-  {
-   "role": "crossing_carton",
-   "native_key": "ag_25c14f216817",
-   "model_id": "benchmark_carton_002",
-   "xyz": [
-    2.25,
-    1.56,
-    0.0
-   ],
-   "yaw_deg": -10.0,
-   "height_m": null,
-   "measured_clearance_to_dynamic_envelope_m": 2.0602,
-   "placed": true,
-   "notes": "Warehouse staging carton."
-  },
-  {
-   "role": "crossing_bin",
-   "native_key": "ag_335191873f24",
-   "model_id": "benchmark_trash_can_000",
-   "xyz": [
-    2.88,
-    1.5,
-    0.0
-   ],
-   "yaw_deg": 0.0,
-   "height_m": null,
-   "measured_clearance_to_dynamic_envelope_m": 2.6763,
-   "placed": true,
-   "notes": "Warehouse waste bin."
-  }
- ],
- "new_native_models": {
-  "review_sealed_shipping_carton": {
-   "id": "benchmark_carton_007",
-   "source": "objects/benchmark/carton/benchmark_carton_007/Aligned.usd",
-   "revision": "34e5a838eaf4a1fa69d947c395bc8f44bc0cda56",
-   "sha256": "410ac21590f4b06ca3e634d2dae47ad5dc7827f69d81f509607778e20203d2d8",
-   "size_m": [
-    0.22506,
-    0.34511,
-    0.19629
-   ],
-   "bound_images": {
-    "benchmark_carton_007_Alb.jpg": {
-     "channel": "Base Color",
-     "file": "benchmark_carton_007_Alb.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "3d67798a87d5a74251db74145a1df1cc488799ba1daa5dab046d783e602091ec"
+  "public_id": "01_crossing",
+  "scene_xml": "scene.xml",
+  "portable_self_contained": true,
+  "asset_count": 117,
+  "lights": [
+    {
+      "name": "gallery_LD_k01_Daylight_Window_Key",
+      "pos": "2.6412048339844 0.037492156028748 3.7400004863739",
+      "diffuse": "0.76 0.65777671813965 0.57390332460403"
     },
-    "benchmark_carton_006_Rgh.jpg": {
-     "channel": "Roughness",
-     "file": "benchmark_carton_006_Rgh.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "1ddcb51d61e24c5326b911cc53136a21d26a39e5ac7e05e79010c9bae7101375"
+    {
+      "name": "gallery_LD_k01_Cool_Sky_Fill",
+      "pos": "-3.7636065483093 -2.4770963191986 3.2699446678162",
+      "diffuse": "0.19447247505188 0.20904037714005 0.26"
     },
-    "benchmark_billiards_000_Met.jpg": {
-     "channel": "Metallic",
-     "file": "benchmark_billiards_000_Met.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "36001d6a3fef4df193b4bbee9d077cea123072eb8b50a1b4b3c1e839ea1d3456"
-    },
-    "benchmark_popcorn_machine_Nor.jpg": {
-     "channel": "Normal",
-     "file": "benchmark_popcorn_machine_Nor.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "701dfd50f997c3d831993d8f8f65226aebcfe58f2c0831d1f515bbfc59fa8f09"
+    {
+      "name": "gallery_LD_k01_Practical_Linear_1",
+      "pos": "-0.0029999017715454 -3.4639999866486 3.7200005054474",
+      "diffuse": "0.12 0.075913946628571 0.048630394935608"
     }
-   },
-   "provider": "Genie Sim",
-   "url": "https://huggingface.co/datasets/agibot-world/GenieSimAssets/blob/34e5a838eaf4a1fa69d947c395bc8f44bc0cda56/objects/benchmark/carton/benchmark_carton_007/Aligned.usd"
-  },
-  "ag_ba6fafad2d4b": {
-   "id": "benchmark_roller_shutter_000",
-   "source": "objects/benchmark/roller_shutter/benchmark_roller_shutter_000/Aligned.usd",
-   "revision": "34e5a838eaf4a1fa69d947c395bc8f44bc0cda56",
-   "sha256": "99bdb13bd92048c7e285c2ce64218de8e0f8afaddc9b3e2c5bcdd3734b71b45c",
-   "size_m": [
-    0.3809,
-    4.43393,
-    3.84768
-   ],
-   "bound_images": {
-    "roller_shutter_Alb.jpg": {
-     "channel": "Base Color",
-     "file": "roller_shutter_Alb.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "511e1c2efb2501fc4d2dfcedc6e864c9082ac6eed2001a8190a08c41b1ad6c28"
+  ],
+  "assets": [
+    {
+      "kind": "mesh",
+      "xml_ref": "physics/ff81a290a5fa_56c65b5a248a_base_link.obj",
+      "exists": true,
+      "size_bytes": 262880,
+      "sha256": "ff81a290a5fa25bd9708a5360b33e8d77788cd6a2287161324c06f577d9221c6",
+      "provenance": "despite_workspace_native_asset"
     },
-    "roller_shutter_Rgh.jpg": {
-     "channel": "Roughness",
-     "file": "roller_shutter_Rgh.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "d7a9607e94f632f4a3e38ad274c5a9040d58e46c782b0f1958dc0af9a158487c"
+    {
+      "kind": "mesh",
+      "xml_ref": "physics/c124f6986c57_65b324e2405e_wheel.obj",
+      "exists": true,
+      "size_bytes": 1587176,
+      "sha256": "c124f6986c5792461421366fc69cf83698eb44ed14ebfd8e34b7c27a9c8599eb",
+      "provenance": "despite_workspace_native_asset"
     },
-    "roller_shutter_Met.jpg": {
-     "channel": "Metallic",
-     "file": "roller_shutter_Met.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "bde0eed517a387334f84d795d5fb231540bfa2eb312adf8a68e3f02f850b709e"
+    {
+      "kind": "mesh",
+      "xml_ref": "physics/8b02ab52edf1_73f6630b160c_bumper.obj",
+      "exists": true,
+      "size_bytes": 103807,
+      "sha256": "8b02ab52edf1897414e714118fe2775ddfab8b3cbd930a32c5b9436c825c2758",
+      "provenance": "despite_workspace_native_asset"
     },
-    "roller_shutter_Nor.png": {
-     "channel": "Normal",
-     "file": "roller_shutter_Nor.png",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "8ff7b5fe5cf5dfd840391d8cf62b20a465ce0ec0c97de47e748035d90da4d0c7"
+    {
+      "kind": "mesh",
+      "xml_ref": "physics/7264e997a7d2_630229a8b935_top_plate.obj",
+      "exists": true,
+      "size_bytes": 677648,
+      "sha256": "7264e997a7d20641eb532d2c720f746e658068e04a204836129c1124ff653473",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "physics/6b0664584228_96084c4bb3c7_user_rail.obj",
+      "exists": true,
+      "size_bytes": 509846,
+      "sha256": "6b06645842287fb5c73fe1fe95d38efdcee28a34f7430497b7ddd3137c050bfd",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0000_floor.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "03119652cc4cfd278125ea49689b24459fdfa2e7d50f0a4b7e9b6fc6b0a92156",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0001_back_wall.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "20e72ddd3851a765213220f5a5af5a449b2e3a49898b4177bb45743d893523d7",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0002_side_wall.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "4d7d3cd0be27f8e7ebb2794551a51c64076fcbbca5bba47d10cc2c7a6da0ad00",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0003_world_3.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "62fd1346c85435dcc23e74701cc8009eda650346cff5dbe442d065752d4d89db",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0006_world_6.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "084391f15349b12fa655478e0fde8fd50a9a3a22e9a9025e3684d2942b44b18b",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0010_world_10.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "e09517717e4a36fb7db53ffaf1d827e00eb5b86157b56305d8dcfcd417f38eb1",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0011_world_11.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "c3c2be254f51dec4c3a504d2ab1957243b61d53eeb520356bc55e4daac0f4c77",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0012_world_12.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "581c414fe288c746cf1bb79d86a6df407b5ea24ae5ef536ae5d07cf094d56c5d",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0014_world_14.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "c5ed81a62bfdb53f2b824ac93fff7183d918f1c56c81a0caa622ba872efc6af4",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0041_interior_1_skin.msh",
+      "exists": true,
+      "size_bytes": 168,
+      "sha256": "c18a8381009f90d778eecd2e625acc1792d41538963428316e111bdffb5b6c01",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0042_interior_2_skin.msh",
+      "exists": true,
+      "size_bytes": 168,
+      "sha256": "74ece6f4dfe752e0efda5d4b003bd1835a35c3e118919577e687d2b3436a04b1",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0043_interior_3_skin.msh",
+      "exists": true,
+      "size_bytes": 168,
+      "sha256": "ab877ab7663b28db843aa7f2ffa22ad34f5aced733c07501b28dbf4dcb3ed264",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0044_interior_4.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "c7ae8e12fc78fe770798a0421e18eff0ef396304f01ccac2e904999ef22bd110",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0045_interior_5.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "ba8cb38b24c7834d4e733a439e5ffe43c6563976e7e3d4be9a62dae34df7d13d",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0046_interior_6.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "27167e26f31d909bad01e4b732f7fdee4ccc9f87290b9529b6f46dd80d5950c8",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0047_interior_25_skin.msh",
+      "exists": true,
+      "size_bytes": 168,
+      "sha256": "9c4a750eb16976e4beb819dacfaee2e2ea71255321b5015572a21671c59893f2",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0048_interior_26.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "9748303ff6c86f65a30da05a1763365ce5d5666e9d309c1d2cad9dbf89943c48",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0049_interior_27.msh",
+      "exists": true,
+      "size_bytes": 43104,
+      "sha256": "ac17dd060a02326958a91621dcfd3d6ed4081f86a4261ae1b6c55a5962160781",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0050_interior_28.msh",
+      "exists": true,
+      "size_bytes": 43104,
+      "sha256": "974b125530e7ebf38d920609741d7a43969058112de534f2c3dd617172e68746",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0051_interior_29.msh",
+      "exists": true,
+      "size_bytes": 43104,
+      "sha256": "65e00f305695ec82778be702cbac03bd823aa0b718bc2352705c5979994d6871",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0053_interior_31.msh",
+      "exists": true,
+      "size_bytes": 43104,
+      "sha256": "7b21f2804ea982599e511e1f34f225820ac0ed0be71b5f2d161621a93942539e",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0056_interior_34.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "e6e502e8c9d332ab0f9e586f194d4c0e18738de4cc865c0c974ec16ae26be616",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0060_interior_38.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "0ddedae875942518b630838b743563bfb63b14dba4ef2be3724f4c10d2c5cde3",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0061_interior_39.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "b176673cef5343a4fb1351bf0351bc57edb90d2dfb0d86c32297c8dd75fc971d",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0062_interior_40_skin.msh",
+      "exists": true,
+      "size_bytes": 168,
+      "sha256": "72631df179918de7584f4dcd84ad9d42e8a90f4b0a0715dc9cc4f798da3dea13",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0063_interior_41.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "05a1347848830396846b7b8080be8a7f4dce314308f56d1c63cd256a374e7814",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0065_interior_43.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "9330cf7de87695d850de416b5494984ae1887b05a0c70d55d759ab4aabbe6a0e",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0066_interior_44.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "fdd4e33b3426a174acc4348f35fdd73e0cb5af62bdbef4af92936e8a2bd962de",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0069_interior_47_skin.msh",
+      "exists": true,
+      "size_bytes": 168,
+      "sha256": "d0c10ef1239f43876e29a809724f1d6a638cba70843ffae412bd8daefc74ab6c",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0074_interior_52.msh",
+      "exists": true,
+      "size_bytes": 928,
+      "sha256": "a373f58e964781824aacc97296279229943f1510084176d4d0c67d5afdbe8b57",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0076_interior_54.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "4759fe4fdeae6f5b79692796ffe153960c0b17bb93f4f16573d538333d278288",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0077_interior_55.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "3d3241ef98190bc2f5c9068b12814cc9d50af7029386ee98509ec46ef2c42039",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0078_interior_56.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "8111e4a1cfeb16a7e87d4331c8ec3b5dc9c5b5852041159c45dcbfbbec4e0eab",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0080_receiving_stand.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "3a8adfb9da2275bc09bc930de700fdc9d07eecb0199fc2d193cd40ee41a44b4d",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0081_world_99.msh",
+      "exists": true,
+      "size_bytes": 14560,
+      "sha256": "fe12f05afbbe3ece883b087557604283121a6c83e1c1b0661a8f22220373d2b8",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0085_world_103.msh",
+      "exists": true,
+      "size_bytes": 928,
+      "sha256": "9985985f5548faab599ce072b67e9db1b31f2bb34bbd355d1b81c8deafaad3d4",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0091_world_109.msh",
+      "exists": true,
+      "size_bytes": 928,
+      "sha256": "e4ec9049dd998422a5905873e1c45e4747a054af0000bfea69ad31c8c014f418",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0093_world_111.msh",
+      "exists": true,
+      "size_bytes": 928,
+      "sha256": "ca97bb0bd3c9a742cf9bc24b024d52beac9eed5d986801141726be4532f18aec",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0095_world_113.msh",
+      "exists": true,
+      "size_bytes": 928,
+      "sha256": "89722c836753f601ac15ed1d33c8858a1b172cbaa3a31c53342157f8b60795aa",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0099_husky_body_shell.msh",
+      "exists": true,
+      "size_bytes": 130352,
+      "sha256": "ee8141fa36d0ec6ed19f383bd89ead7f60010515b017777a1cd007890546c2d0",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0100_top_plate.msh",
+      "exists": true,
+      "size_bytes": 332440,
+      "sha256": "73adc4bb1e86e84ce0d701774982a4136396141177576139be6d63dc8bc857c1",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0101_user_rail.msh",
+      "exists": true,
+      "size_bytes": 248472,
+      "sha256": "3b5629a8510a620492ccf176308a1039e76c720a2d7745ca4f9ee1654a923c87",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0102_front_bumper.msh",
+      "exists": true,
+      "size_bytes": 51532,
+      "sha256": "0894abdd00ebe311173b044e353caf8ed7eeb4beb077cc73a6493d32aac9e8db",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0104_top_bumper.msh",
+      "exists": true,
+      "size_bytes": 51532,
+      "sha256": "c666483443194a621fe30a872dbe6c714010ea42c69820fb27b31d84c8bdc4e1",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0105_front_left_wheel_tire.msh",
+      "exists": true,
+      "size_bytes": 765672,
+      "sha256": "5e35e41f0e5200d971d251d46b7dfa00397ea7c9e0524a754d9079f30becda08",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0109_Poly_Haven_wooden_crate_01.msh",
+      "exists": true,
+      "size_bytes": 28864,
+      "sha256": "3c9ae3c0b837156f14e43bbd9e0a079e013f2bb508ef6b83a94302d6b5e43a9e",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0110_Poly_Haven_wooden_crate_01_001.msh",
+      "exists": true,
+      "size_bytes": 186176,
+      "sha256": "7562fc4fe9c69b41b338e5d51370199b93e353f3449acf7c9771b5c25608313d",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0111_Poly_Haven_wooden_crate_01_002.msh",
+      "exists": true,
+      "size_bytes": 16816,
+      "sha256": "071d4b032495aa1725e46b3de98c7bfbb6e07873362b144ac6bfcd1998ae1daf",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0112_Poly_Haven_plastic_crate_01.msh",
+      "exists": true,
+      "size_bytes": 1374256,
+      "sha256": "bdab2d355c5a9a3b7b87654eb0bfffb636646337ca7ed48231af2a5e4b3edfcb",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0113_Poly_Haven_steel_frame_shelves_01.msh",
+      "exists": true,
+      "size_bytes": 175456,
+      "sha256": "40e1b4a432c951c8fc1af72c9bbec8d6f5944b5d9a816d6d1905ebf849ad6ff7",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0114_Native_benchmark_carton_007.msh",
+      "exists": true,
+      "size_bytes": 3392,
+      "sha256": "39bd6746d7395bc894c899095b7715e178692abf8a53c18df727d550c5d8646e",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0115_Native_benchmark_roller_shutter_000.msh",
+      "exists": true,
+      "size_bytes": 2413348,
+      "sha256": "8963669d0dc8302a6601ad143ff50fe3459a17d18794fc727f821fbc015eae22",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0116_Native_benchmark_supermarket_shelf_011.msh",
+      "exists": true,
+      "size_bytes": 1725104,
+      "sha256": "ebc277534200c6f153de06e38f13428a9f2414b061437ba6f3269f5689dee738",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0117_Native_benchmark_carton_002.msh",
+      "exists": true,
+      "size_bytes": 1696,
+      "sha256": "936789a080cade6fbe72da5df37259d8b3891b949fc2a04987f8dbd3fd7598be",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "mesh",
+      "xml_ref": "meshes/0118_Native_benchmark_trash_can_000.msh",
+      "exists": true,
+      "size_bytes": 557808,
+      "sha256": "807ba2e2c4aa1bd019985eda5a8ff6c3d16df2aefb49ca618c70b57c1445103b",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/b65732b0adc6_fc1e291d8e11_steel.png",
+      "exists": true,
+      "size_bytes": 433727,
+      "sha256": "b65732b0adc6520bc9dbab37242f51edc936f1af34fc382481339cbb48d13773",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/52fb1b8b09e5_c4c89881a627_wood.png",
+      "exists": true,
+      "size_bytes": 596687,
+      "sha256": "52fb1b8b09e5bd4c5fa6ec76736008ca2f14b082241988e9afd73aa48012b637",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/96e7b9a12fb9_328a9afa943f_rubber.png",
+      "exists": true,
+      "size_bytes": 213578,
+      "sha256": "96e7b9a12fb9e83bc362611188c4ce1f5f2cb91a6ebf5c2609c2424c65710569",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/fd15054a7c5b_1636c6751934_tile.png",
+      "exists": true,
+      "size_bytes": 1193728,
+      "sha256": "fd15054a7c5b3f39338f7e69468f9b326a2f678966247d52d45c2df4ac3aba39",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/22a248a3165f_4213cf9557d0_plaster.png",
+      "exists": true,
+      "size_bytes": 1173878,
+      "sha256": "22a248a3165f5b29df016e13c9a0b814237e1c4f376d57d70596bf367d9a8c87",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/334b1128abe1_33b5cd42166d_concrete.png",
+      "exists": true,
+      "size_bytes": 725386,
+      "sha256": "334b1128abe1f067d8d257eb110b73aa994c9493733cbbca3ece36fe4ca3e478",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/65e7673f82b2_6c5d36ade273_sign1.png",
+      "exists": true,
+      "size_bytes": 9858,
+      "sha256": "65e7673f82b2672f75b0600916e91b7481979c564ca4f2cf53ff432e44cdd103",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/e3159bb03835_47972e01c519_floor01.png",
+      "exists": true,
+      "size_bytes": 364056,
+      "sha256": "e3159bb038358792ede0cd7b52ed2c9e6a7083ed9c989c3d95135cd9eb723bc1",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/7a87b3b2f4c6_021028ad0d92_wall01.png",
+      "exists": true,
+      "size_bytes": 261984,
+      "sha256": "7a87b3b2f4c67d751b0b85bc80ea84c5c7dae7bced57f9357533106af95a1ffd",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/5c81de6867b6_42bf7dbfc1df_panel01.png",
+      "exists": true,
+      "size_bytes": 11457,
+      "sha256": "5c81de6867b632354fadd90bf06cdee2d8c609f9fb8ff688712e273892a0af4c",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/cd72466ecd66_710bf96c466c_view01.png",
+      "exists": true,
+      "size_bytes": 92364,
+      "sha256": "cd72466ecd662909b96c07d12b96d4b5060a4d13d0c26bcb1bcf72db340b66e6",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/9cb341e3cc29_d99974367fdb_atlas.png",
+      "exists": true,
+      "size_bytes": 928870,
+      "sha256": "9cb341e3cc29e59f88be4aea41e84e3f50b71d56314f1a6cf91164326a493588",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/97aafc46cf96_40cb6ffeadf0_vest.png",
+      "exists": true,
+      "size_bytes": 821254,
+      "sha256": "97aafc46cf965b3d6750c2d88349cd166cc09cf7a9a76e1a268eb0536cf042df",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "physics/ea9f59d35760_d6289ecd9bc4_gloves.png",
+      "exists": true,
+      "size_bytes": 685162,
+      "sha256": "ea9f59d35760074b123af4e41a66ad715e6e38f07ba6d3f4585fde17c59b2122",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/floor_tile_04_Alb_ab593ddc3c.png",
+      "exists": true,
+      "size_bytes": 1803591,
+      "sha256": "151cb4563fb0917d11110033a8041b118a659a7dc8e844633d3eb498da9e8e2a",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/floor_tile_04_Nor_3e3239a7b5.png",
+      "exists": true,
+      "size_bytes": 321341,
+      "sha256": "f361e28cfff3bd5fdcb7fad1e6593c812644e0b7a341a9c382dd61d8d38da3ed",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/wall_00_Alb_02346946ee.png",
+      "exists": true,
+      "size_bytes": 1567152,
+      "sha256": "e96b31ca6f5504592d2ad5842b145803f1f01e16e76ef188cca85c567ed49cc6",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/wall_00_Nor_c2e129af44.png",
+      "exists": true,
+      "size_bytes": 444357,
+      "sha256": "ff8a7b5f41ab14539ec16e37623cfa5a8a48d1f241888528a5a540f5526307de",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/wood_52fb1b8b09.png",
+      "exists": true,
+      "size_bytes": 666625,
+      "sha256": "cb9696e08a348e9d48daeb3c63026e25ce0c515f45a5f51570fc53706cb1ad2b",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/floor_tile_04_Rgh_ce597c6b83.png",
+      "exists": true,
+      "size_bytes": 332308,
+      "sha256": "b3ed6ad1fec88ef1011a3c238cf9c13a1b777a850d4336ef04bf3d83c1a8b465",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/wall_00_Rgh_74a73b55c5.png",
+      "exists": true,
+      "size_bytes": 304164,
+      "sha256": "16a716b6c876d2bfa4651b8d5689cd11dcc41643b8aee08e935beac994e551e7",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/atlas_9cb341e3cc.png",
+      "exists": true,
+      "size_bytes": 1042955,
+      "sha256": "a6e809585bee5c838e3db6e6f4c20819f0db314454f0afe4dbd067987b50fcc5",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/vest_97aafc46cf.png",
+      "exists": true,
+      "size_bytes": 966375,
+      "sha256": "38b1e252b62760822550d09be1feeb8c1c50d8d41cfda26ed1f32f18bb04076c",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/gloves_ea9f59d357.png",
+      "exists": true,
+      "size_bytes": 814198,
+      "sha256": "22cacbf95fb4abc5cfe0fac2a6a89bcf9af94cfc361a6cbfc4e9c0e16018cf9f",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/wooden_crate_01_diff_2k_0ba1a77458.png",
+      "exists": true,
+      "size_bytes": 1700503,
+      "sha256": "f77c73baa609947a654c2b78d8e0deffdd500e44948eb166f2ad2a3b9c70db35",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/wooden_crate_01_nor_gl_2k_d163fac080.png",
+      "exists": true,
+      "size_bytes": 374217,
+      "sha256": "9ac098287c24de72a4cb8470be2a5a8a9b27ec9a5fa64665cd7032d0ded5868b",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/wooden_crate_01_arm_2k_00568882a6.png",
+      "exists": true,
+      "size_bytes": 413252,
+      "sha256": "37fc15fdd03d6450c61dc129574aa8440d05e566997d14c206b887d030769995",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/plastic_crate_01_diff_2k_3fa112fc8c.png",
+      "exists": true,
+      "size_bytes": 1446024,
+      "sha256": "80aa184d88511c9297de30436ff13660fe4c185f17109c77f1a5bbf18eb88fa6",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/plastic_crate_01_nor_gl_2k_336070f8a5.png",
+      "exists": true,
+      "size_bytes": 468595,
+      "sha256": "6a1671898386ba77d3d210d9d54e72d911edfc0ae58b106b8fa509f24b1d214b",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/plastic_crate_01_arm_2k_5eacb0a5d7.png",
+      "exists": true,
+      "size_bytes": 519044,
+      "sha256": "c629b5107c29cb0462206b3d5996d2ed3c93dbe5d5b1033e78fb62b61118ec1f",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/steel_frame_shelves_01_diff_1k_85e205b334.png",
+      "exists": true,
+      "size_bytes": 1068105,
+      "sha256": "da2fb3c027a554369d178f629f88e47fa0b66ee6a8e5da714a28c970b8d96d04",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/steel_frame_shelves_01_nor_gl_1k_2a67ed7dd4.png",
+      "exists": true,
+      "size_bytes": 249859,
+      "sha256": "4a557ae7a4495f6150b5e2168909edadf0f81564067634f302dc90c2bb36dff9",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/steel_frame_shelves_01_arm_1k_858629eeaa.png",
+      "exists": true,
+      "size_bytes": 371211,
+      "sha256": "1774040e0530c20bf09be2bac6feeb07ab29a192fa1cbf162bce242172168ca6",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/benchmark_carton_007_Alb_3d67798a87.png",
+      "exists": true,
+      "size_bytes": 1374545,
+      "sha256": "40b9368fd6a38db1fb4607e4ac68478f1742098d4429f0678f817a027c014775",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/benchmark_popcorn_machine_Nor_701dfd50f9.png",
+      "exists": true,
+      "size_bytes": 5292,
+      "sha256": "6c6f01d3f25697e0b5a15e124f7021d19d8120e1b9a9340307bf112fb9a3c59b",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/benchmark_carton_006_Rgh_1ddcb51d61.png",
+      "exists": true,
+      "size_bytes": 187581,
+      "sha256": "c3e44009ec698146efd5c473b2edc6de5f3eff9e68f613363a5d7ba2bdf456e3",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/benchmark_billiards_000_Met_36001d6a3f.png",
+      "exists": true,
+      "size_bytes": 3512,
+      "sha256": "b496a226ebd8091b66200a72c123adce5f71c92ababfed14d8225eb6bac4cfa7",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/roller_shutter_Alb_511e1c2efb.png",
+      "exists": true,
+      "size_bytes": 1663086,
+      "sha256": "1a7a20722354be933df8927ad3a5ee8ea34ecf1d84a65a62ef7731c1ed5a2a66",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/roller_shutter_Nor_8ff7b5fe5c.png",
+      "exists": true,
+      "size_bytes": 289186,
+      "sha256": "bad2213691b43048fba6cfb7e3858eddfddf8647da907e19b38ca04bce541174",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/roller_shutter_Rgh_d7a9607e94.png",
+      "exists": true,
+      "size_bytes": 245355,
+      "sha256": "7ced8250757bacb9377cbcfea8d9fea75ed993eb2a110641b98dff89b0e1bab9",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/roller_shutter_Met_bde0eed517.png",
+      "exists": true,
+      "size_bytes": 177349,
+      "sha256": "999a1f73b43b449995e0c3f102476fd7e0904b56ee8a32fafc7b40b24e11607e",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/benchmark_supermarket_shelf_011_Alb_e4fe0cffef.png",
+      "exists": true,
+      "size_bytes": 969656,
+      "sha256": "8e863f22635eef3c8d56fe85d2564f54c8e2270f6c464b444025e448a55648be",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/benchmark_supermarket_shelf_011_Nor_718af3237b.png",
+      "exists": true,
+      "size_bytes": 56033,
+      "sha256": "0e8f57c5ce29940fff80ce33aef1eb3f2489f5984d0cfb8baa00ed5144a8aae5",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/benchmark_supermarket_shelf_011_Rgh_ae64908f4f.png",
+      "exists": true,
+      "size_bytes": 177302,
+      "sha256": "4ab526222c6e07adba7db09ddac0bb7b5b779ed471620749c98df715eaa4f0e3",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/benchmark_supermarket_shelf_011_Met_908d16fdc5.png",
+      "exists": true,
+      "size_bytes": 59844,
+      "sha256": "11652ef890bf2e0a1b748f8be84c90bf67e6803923065290e396e7adf03400ca",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/T_CardBoxA_D_5413c46441.png",
+      "exists": true,
+      "size_bytes": 1351107,
+      "sha256": "1d81d45023bfd8b0339fdd4fcba43eb720c1d2689fdc02e9a66814416f19e74e",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/T_CardBoxA_N_3ed756c367.png",
+      "exists": true,
+      "size_bytes": 353091,
+      "sha256": "ad8146223682aa01c4205542881a0f7f41fd2875b7cb24a0b9ae24f69f390d3a",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/T_body_Alb_81e07d58e8.png",
+      "exists": true,
+      "size_bytes": 905525,
+      "sha256": "e4b12eb2f0fcf4cf86fec8040819f926b64895214c268882397862dfc21bbcb4",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/T_body_Nor_7abce2411e.png",
+      "exists": true,
+      "size_bytes": 299324,
+      "sha256": "77d45788d9623e55bf061750ca291416c643a9e5a318d8fea995b436bc8863fc",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/T_body_Rgh_928d483c38.png",
+      "exists": true,
+      "size_bytes": 200443,
+      "sha256": "860f549b52f20854236605a1ede87b191abcfc3453087cf4925e42e3d5445c3c",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/T_body_Met_f790625c24.png",
+      "exists": true,
+      "size_bytes": 3512,
+      "sha256": "b496a226ebd8091b66200a72c123adce5f71c92ababfed14d8225eb6bac4cfa7",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/sky_right.png",
+      "exists": true,
+      "size_bytes": 361278,
+      "sha256": "1529abd1fc6d99aca8a6df0429a9238568987dc94811ef0e9aed3eacb6fe53d9",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/sky_left.png",
+      "exists": true,
+      "size_bytes": 374334,
+      "sha256": "29579a6610b8f993a7d2bb9eb66fa53d46fd3f06aaeb56e9a61f385975659d33",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/sky_up.png",
+      "exists": true,
+      "size_bytes": 181737,
+      "sha256": "169479e2c7e4707c66a5662c492ec0eeec69c820a2d75cc729bc52c0ad877a9a",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/sky_down.png",
+      "exists": true,
+      "size_bytes": 602341,
+      "sha256": "9a302fc0a19e95663804b0b63062f472e7146ba943bb30e0bce383187ff618b4",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/sky_front.png",
+      "exists": true,
+      "size_bytes": 372205,
+      "sha256": "a21f14fd382016cb58ae3782494c7ea95aeef869392c22033d9a6855085203f8",
+      "provenance": "despite_workspace_native_asset"
+    },
+    {
+      "kind": "texture",
+      "xml_ref": "textures/sky_back.png",
+      "exists": true,
+      "size_bytes": 357581,
+      "sha256": "14a0e3c1bcb36fda8d2d4b2efce69362086c2184a2fb05f192d9a8463dd5c8ce",
+      "provenance": "despite_workspace_native_asset"
     }
-   },
-   "provider": "Genie Sim",
-   "url": "https://huggingface.co/datasets/agibot-world/GenieSimAssets/blob/34e5a838eaf4a1fa69d947c395bc8f44bc0cda56/objects/benchmark/roller_shutter/benchmark_roller_shutter_000/Aligned.usd"
-  },
-  "ag_d79cab4b617e": {
-   "id": "benchmark_supermarket_shelf_011",
-   "source": "objects/benchmark/supermarket_shelf/benchmark_supermarket_shelf_011/Aligned.usd",
-   "revision": "34e5a838eaf4a1fa69d947c395bc8f44bc0cda56",
-   "sha256": "88aa54b0232f1136bffb431a1a4b55f038af2088ea296e239949d86d7cb64351",
-   "size_m": [
-    0.34692,
-    1.26039,
-    1.7088
-   ],
-   "bound_images": {
-    "benchmark_supermarket_shelf_011_Alb.jpg": {
-     "channel": "Base Color",
-     "file": "benchmark_supermarket_shelf_011_Alb.jpg",
-     "pixels": [
-      4096,
-      4096
-     ],
-     "sha256": "e4fe0cffef012a8934ef2d72ac606429884c6f637e2d95a1a2843a606b42c8ab"
-    },
-    "benchmark_supermarket_shelf_011_Rgh.jpg": {
-     "channel": "Roughness",
-     "file": "benchmark_supermarket_shelf_011_Rgh.jpg",
-     "pixels": [
-      4096,
-      4096
-     ],
-     "sha256": "ae64908f4f027635045974632e677a2d9754fc14d9556520b051bfcbcd98da82"
-    },
-    "benchmark_supermarket_shelf_011_Met.jpg": {
-     "channel": "Metallic",
-     "file": "benchmark_supermarket_shelf_011_Met.jpg",
-     "pixels": [
-      4096,
-      4096
-     ],
-     "sha256": "908d16fdc53e9075859dafed3dbeb734c6251f5d058a359e4d1da6ca368a5ad8"
-    },
-    "benchmark_supermarket_shelf_011_Nor.jpg": {
-     "channel": "Normal",
-     "file": "benchmark_supermarket_shelf_011_Nor.jpg",
-     "pixels": [
-      4096,
-      4096
-     ],
-     "sha256": "718af3237bd6e831393a393817d56ecb6aaab25fcde39f458a3f19704a7bce7f"
-    }
-   },
-   "provider": "Genie Sim",
-   "url": "https://huggingface.co/datasets/agibot-world/GenieSimAssets/blob/34e5a838eaf4a1fa69d947c395bc8f44bc0cda56/objects/benchmark/supermarket_shelf/benchmark_supermarket_shelf_011/Aligned.usd"
-  },
-  "ag_25c14f216817": {
-   "id": "benchmark_carton_002",
-   "source": "objects/benchmark/carton/benchmark_carton_002/Aligned.usd",
-   "revision": "34e5a838eaf4a1fa69d947c395bc8f44bc0cda56",
-   "sha256": "f05ca4cbbda4c7410c36e9ff025359bfcf16e1b53103841c3a0f33d2e93eb797",
-   "size_m": [
-    0.29399,
-    0.53279,
-    0.36559
-   ],
-   "bound_images": {
-    "T_CardBoxA_D.jpg": {
-     "channel": "Base Color",
-     "file": "T_CardBoxA_D.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "5413c46441282c1ddac51fd2ecbf9090147ccc86637d16b79429cf8dbe885dbf"
-    },
-    "T_CardBoxA_N.jpg": {
-     "channel": "Normal",
-     "file": "T_CardBoxA_N.jpg",
-     "pixels": [
-      2048,
-      2048
-     ],
-     "sha256": "3ed756c367c363500e0a72b7656d799099faa3bb32cbd5cc0697cebad9d07e5a"
-    }
-   },
-   "provider": "Genie Sim",
-   "url": "https://huggingface.co/datasets/agibot-world/GenieSimAssets/blob/34e5a838eaf4a1fa69d947c395bc8f44bc0cda56/objects/benchmark/carton/benchmark_carton_002/Aligned.usd"
-  },
-  "ag_335191873f24": {
-   "id": "benchmark_trash_can_000",
-   "source": "objects/benchmark/trash_can/benchmark_trash_can_000/Aligned.usd",
-   "revision": "34e5a838eaf4a1fa69d947c395bc8f44bc0cda56",
-   "sha256": "2b92fff700892108b686781dbd7ab20be69bb9fa5f83652abc0a241eb9a0fa3d",
-   "size_m": [
-    0.42753,
-    0.43593,
-    0.50004
-   ],
-   "bound_images": {
-    "T_body_Alb.png": {
-     "channel": "Base Color",
-     "file": "T_body_Alb.png",
-     "pixels": [
-      4096,
-      4096
-     ],
-     "sha256": "81e07d58e82bb165afaa2b12989946fc78c2af997d2cd0ec73ec5c3eef6ca3cd"
-    },
-    "T_body_Rgh.png": {
-     "channel": "Roughness",
-     "file": "T_body_Rgh.png",
-     "pixels": [
-      4096,
-      4096
-     ],
-     "sha256": "928d483c38c38f063f4517199d85f296318d64c22fc7486132c418a8c91ab40c"
-    },
-    "T_body_Met.png": {
-     "channel": "Metallic",
-     "file": "T_body_Met.png",
-     "pixels": [
-      4096,
-      4096
-     ],
-     "sha256": "f790625c24510389aba626a3b4ea80806ad5012b1f838bfbee3b69dd87e3a70e"
-    },
-    "T_body_Nor.png": {
-     "channel": "Normal",
-     "file": "T_body_Nor.png",
-     "pixels": [
-      4096,
-      4096
-     ],
-     "sha256": "7abce2411e657238f855b2d5dca0871d883f159596280ab8f17f24a0742949d3"
-    }
-   },
-   "provider": "Genie Sim",
-   "url": "https://huggingface.co/datasets/agibot-world/GenieSimAssets/blob/34e5a838eaf4a1fa69d947c395bc8f44bc0cda56/objects/benchmark/trash_can/benchmark_trash_can_000/Aligned.usd"
-  }
- },
- "unmatched_elements": [],
- "physics_source": "/home/mcxiangalds/github/DESPITE/outputs/antigravity_revision/environment_mesh_review/production/workcells/outputs/physics/factory-studies/runs/01_crossing"
+  ]
 }
