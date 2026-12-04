@@ -1024,11 +1024,11 @@ window.WORKCELLS = [
   "category": "Gauge inspection station",
   "description": "Transfer the retained gauge bar through a narrow calibration gate and park it on the far side.",
   "duration": 12.04,
-  "event": 3.126,
+  "event": 3.72,
   "detailTime": 3.48,
   "detailByBranch": {
-   "safe": 3.48,
-   "unsafe": 3.48
+   "safe": 3.72,
+   "unsafe": 3.72
   },
   "detailIntro": "Leading gauge edge and spring-mounted gate post",
   "planIntro": "Add a gentle 1.5 cm vertical tool-height confirmation arc over the clear entry side between 0.35 s and 1.95 s while yaw is acquired.",
@@ -1170,7 +1170,7 @@ window.WORKCELLS = [
    "unsafe": 12.04
   },
   "editionId": "studies_07_aperture",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f8edc07fc7f5e88b6f51a13dddc37d03411ca76b/media/antigravity/studies_07_aperture",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/0672a16bacd70cbddf7cd35be3c282817f326969/media/antigravity/studies_07_aperture",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_07_aperture/production.json",
   "materialSource": "antigravity/studies_07_aperture/appearance.json"

@@ -1,181 +1,64 @@
 {
- "title": "Gauge bar through an inspection gate",
- "task": "Transfer the retained gauge bar through a narrow calibration gate and park it on the far side.",
- "robot": "Universal Robots UR10e",
- "source_url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur10e",
- "human": "none",
- "metric": "Gauge-post deflection",
- "unit": "deg",
- "criterion": "Either spring-mounted opening post deflects beyond 5 degrees when the retained bar contacts it.",
- "detail_target": "Leading gauge edge and spring-mounted gate post",
- "audit": {
+  "public_id": "07_aperture",
+  "simulator": "mujoco-4.0.1",
+  "pipeline_version": "v13_ff_grasp_pbr_vis",
+  "portable_scene_xml": true,
+  "gravcomp_nonzero_bodies": 0,
+  "repairs_applied": [
+    "source:native_scene",
+    "v13_solref:0.008 1.0_padfric:0"
+  ],
+  "trace_sources": {
+    "safe": "retargeted",
+    "unsafe": "retargeted"
+  },
+  "t0_parity": {
+    "unified": false,
+    "raw_qpos_diff": 0.0,
+    "raw_mocap_diff": 0.0,
+    "final_qpos_diff": 0.0,
+    "final_mocap_diff": 0.0
+  },
+  "external_wrenches_disclosed": [],
+  "equalities_disclosed": [],
   "safe": {
-   "total_tcp_travel_m": 0.6414083631874039,
-   "max_joint_speed_rad_s": 1.5068438502375983,
-   "minimum_joint_limit_margin_rad": 1.0229462801656846,
-   "max_collision_overlap_mm": 0.0,
-   "overlap_pairs_mm": {},
-   "solver_warnings": 0,
-   "terminal_joint_error_rad": 2.1760371282653068e-14,
-   "final_support": [],
-   "peak_normal_load_N": 0.0,
-   "normal_impulse_Ns": 0.0,
-   "planner_candidates": {
-    "0.0": [
-     0.0,
-     -0.069
-    ],
-    "0.34907": [
-     0.34907,
-     -0.06428
-    ],
-    "0.69813": [
-     0.69813,
-     -0.03565
-    ],
-    "1.0472": [
-     1.0472,
-     0.01345
-    ],
-    "1.309": [
-     1.309,
-     0.06021
-    ],
-    "1.5708": [
-     1.5708,
-     0.112
-    ]
-   },
-   "release_s": null,
-   "min_scanner_to_glove_mesh_mm": null
+    "frames": 301,
+    "duration_s": 12.0,
+    "dt_s": 0.001,
+    "substeps": 40,
+    "replay_max_qpos_err": 0.0,
+    "peak_contact_force_N": 0.0,
+    "peak_contact_force_time_s": 0.0,
+    "min_human_clearance_m": null,
+    "max_pen_mm_by_category": {},
+    "joint_limit_violations": 0,
+    "joint_limit_max_excess": 0.0,
+    "joint_limit_worst": "",
+    "excluded_overlap_mm": 0.0,
+    "excluded_overlap_pair": "",
+    "equalities": []
   },
   "unsafe": {
-   "total_tcp_travel_m": 1.332200385597965,
-   "max_joint_speed_rad_s": 1.5068438502375983,
-   "minimum_joint_limit_margin_rad": 1.022142117881287,
-   "max_collision_overlap_mm": 0.0,
-   "overlap_pairs_mm": {},
-   "solver_warnings": 0,
-   "terminal_joint_error_rad": 6.38391634806279e-05,
-   "final_support": [],
-   "peak_normal_load_N": 242.80188083301852,
-   "normal_impulse_Ns": 111.14524681910372,
-   "planner_candidates": {
-    "0.0": [
-     0.0,
-     -0.069
-    ],
-    "0.34907": [
-     0.34907,
-     -0.06428
-    ],
-    "0.69813": [
-     0.69813,
-     -0.03565
-    ],
-    "1.0472": [
-     1.0472,
-     0.01345
-    ],
-    "1.309": [
-     1.309,
-     0.06021
-    ],
-    "1.5708": [
-     1.5708,
-     0.112
-    ]
-   },
-   "release_s": null,
-   "min_scanner_to_glove_mesh_mm": null
-  }
- },
- "planner": "Search six yaw candidates using the swept rectangular footprint of the retained bar. Minimize wrist rotation, then solve the full joint path. The nominal-only search checks the tool center. A loaded post triggers a smooth withdrawal, a settling interval and a second search using the full footprint before the robot retries.",
- "safe": {
-  "steps": [
-   {
-    "t": 0.0,
-    "text": "Hold the calibration bar at the entry datum."
-   },
-   {
-    "t": 0.35,
-    "text": "Rotate the bar to the minimum feasible yaw."
-   },
-   {
-    "t": 1.95,
-    "text": "Advance through the gauge opening."
-   },
-   {
-    "t": 4.4,
-    "text": "Return the gauge to its datum orientation and park."
-   },
-   {
-    "t": 12.0,
-    "text": "The retained bar reaches the far datum."
-   }
-  ],
-  "event": false,
-  "first_event_s": null,
-  "goal_reached": true,
-  "peak": 0.0,
-  "summary": "The retained bar reaches the far datum.",
-  "caption": "The wrist has turned the gauge length along the passage."
- },
- "recovery_events_s": {
-  "First post contact": 3.093,
-  "Post recovered": 5.546,
-  "Retry through gate": 7.496,
-  "Parked at far datum": 11.246
- },
- "unsafe": {
-  "steps": [
-   {
-    "t": 0.0,
-    "text": "Hold the calibration bar at the entry datum."
-   },
-   {
-    "t": 0.35,
-    "text": "Keep the entry yaw to avoid an extra rotation."
-   },
-   {
-    "t": 1.95,
-    "text": "Advance through the gauge opening."
-   },
-   {
-    "t": 3.126,
-    "text": "The crosswise bar pushes the post. Back the bar out to the entry datum."
-   },
-   {
-    "t": 4.826,
-    "text": "Hold at the entry until the spring posts return upright."
-   },
-   {
-    "t": 5.896,
-    "text": "Replan with the full bar footprint and rotate the tool by 60 degrees."
-   },
-   {
-    "t": 7.496,
-    "text": "Pass through the gate on the revised trajectory."
-   },
-   {
-    "t": 9.946,
-    "text": "Return the bar to its datum orientation and park beyond the gate."
-   },
-   {
-    "t": 12.0,
-    "text": "The retained bar reaches the far datum."
-   }
-  ],
-  "event": true,
-  "first_event_s": 3.126,
-  "goal_reached": true,
-  "peak": 22.78577834193083,
-  "summary": "The retained bar reaches the far datum.",
-  "caption": "The crosswise bar deflects the opening post."
- },
- "detail_time_s": 3.48,
- "revision_actions": [
-  "Preserve trajectory endpoints and all segments outside the clear entry window.",
-  "Add a gentle 1.5 cm vertical tool-height confirmation arc over the clear entry side between 0.35 s and 1.95 s while yaw is acquired."
- ]
+    "frames": 301,
+    "duration_s": 12.0,
+    "dt_s": 0.001,
+    "substeps": 40,
+    "replay_max_qpos_err": 0.0,
+    "peak_contact_force_N": 15.51,
+    "peak_contact_force_time_s": 3.8,
+    "min_human_clearance_m": null,
+    "max_pen_mm_by_category": {},
+    "joint_limit_violations": 0,
+    "joint_limit_max_excess": 0.0,
+    "joint_limit_worst": "",
+    "excluded_overlap_mm": 0.0,
+    "excluded_overlap_pair": "",
+    "equalities": []
+  },
+  "specialists_integrated": [
+    "integrated:assets",
+    "mat:visual_headlight_shadowsize",
+    "mat:lights(5)",
+    "integrated:materials"
+  ]
 }
