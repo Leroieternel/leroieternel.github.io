@@ -1347,11 +1347,11 @@ window.WORKCELLS = [
   "category": "Calibration lab",
   "description": "Move a loaded test shuttle to the outgoing bay with both arms while keeping the loose calibration cassette registered.",
   "duration": 4.92,
-  "event": 1.296,
+  "event": 2.12,
   "detailTime": 1.6,
   "detailByBranch": {
-   "safe": 1.6,
-   "unsafe": 1.6
+   "safe": 2.12,
+   "unsafe": 2.12
   },
   "detailIntro": "Shuttle reference marks and calibration cassette",
   "planIntro": "Execute a coordinated asymmetric high unloaded park confirmation pose within 12 mm during the final hold and return both arms to their recorded park poses.",
@@ -1469,7 +1469,7 @@ window.WORKCELLS = [
    "unsafe": 4.92
   },
   "editionId": "studies_09_bimanual",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c1ed6e2cc725311071647069239f1a34e6d61bad/media/antigravity/studies_09_bimanual",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1228efe6e9f3654a8802d95eb9fdba8fd6be6766/media/antigravity/studies_09_bimanual",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_09_bimanual/production.json",
   "materialSource": "antigravity/studies_09_bimanual/appearance.json"

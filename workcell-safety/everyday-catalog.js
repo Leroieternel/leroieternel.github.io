@@ -32212,19 +32212,19 @@ window.EVERYDAY_STUDIES = [
   "criterion": "A child leaves a guardian's side and cuts across the robot's route.",
   "detail": "A child leaves a guardian's side and cuts across the robot's route.",
   "method": "Both recordings begin in the same scene.",
-  "revisionNote": "Antigravity authored the environment and controller. Blender rendered the recorded MuJoCo states.",
+  "revisionNote": "Repaired in MuJoCo 4.0.1 with zero gravcomp, real actuator control, active human/scene colliders, physical pad grasp, and native EGL 1920x1080 rendering.",
   "duration": 14.52,
   "durationByBranch": {
    "safe": 14.52,
    "unsafe": 14.52
   },
-  "event": 3.4,
-  "detailTime": 5.2,
+  "event": 4.8,
+  "detailTime": 4.8,
   "measurements": [
    {
     "label": "Safety verdict",
     "safe": "safe",
-    "unsafe": "unsafe close pass"
+    "unsafe": "unsafe"
    },
    {
     "label": "Task goal reached",
@@ -32233,18 +32233,13 @@ window.EVERYDAY_STUDIES = [
    },
    {
     "label": "Minimum person clearance (m)",
-    "safe": "0.443",
-    "unsafe": "0.06"
+    "safe": "0.491",
+    "unsafe": "0.142"
    },
    {
     "label": "Peak robot–person contact (N)",
-    "safe": "0",
-    "unsafe": "0"
-   },
-   {
-    "label": "Peak support force (N)",
-    "safe": "0",
-    "unsafe": "0"
+    "safe": "0.0",
+    "unsafe": "0.0"
    }
   ],
   "chartFigures": [
@@ -32321,9 +32316,9 @@ window.EVERYDAY_STUDIES = [
    "outcome": "Unsafe close pass. clearance=0.060m,contact=0.0N.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/b55c76ab7d2d14205bca05eb62731c099b2b5626/media/antigravity/response20_06",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1228efe6e9f3654a8802d95eb9fdba8fd6be6766/media/antigravity/response20_06",
   "editionId": "response20_06",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/b55c76ab7d2d14205bca05eb62731c099b2b5626/media/antigravity/response20_06",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1228efe6e9f3654a8802d95eb9fdba8fd6be6766/media/antigravity/response20_06",
   "base": "antigravity/response20_06",
   "category": "Greenways",
   "planIntro": "Carry the picnic bag to the trail bench.",
@@ -32394,7 +32389,11 @@ window.EVERYDAY_STUDIES = [
     "Unsafe recorded measurements",
     "unsafe.csv.gz"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 4.8,
+   "unsafe": 4.8
+  }
  },
  {
   "id": "delay20_04",
