@@ -826,7 +826,7 @@ window.WORKCELLS = [
   "category": "Weighing laboratory",
   "description": "Pick a reference ball from its stock cradle with the Panda Hand, place it on the weighing pan and park the robot after the load settles.",
   "duration": 18.52,
-  "event": 11.395,
+  "event": 11.76,
   "detailTime": 11.76,
   "detailByBranch": {
    "safe": 11.76,
@@ -1009,7 +1009,7 @@ window.WORKCELLS = [
    "unsafe": 18.52
   },
   "editionId": "studies_06_balance",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/cfa60ddfb77746d42fe0291f5f7b0f33f0989521/media/antigravity/studies_06_balance",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d76bd22491cded7cbcb3ba5da01a08f5e7f72e08/media/antigravity/studies_06_balance",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_06_balance/production.json",
   "materialSource": "antigravity/studies_06_balance/appearance.json"
