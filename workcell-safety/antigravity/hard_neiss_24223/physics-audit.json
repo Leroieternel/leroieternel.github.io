@@ -1,147 +1,189 @@
 {
- "id": "neiss_24223",
- "group": "terrain",
- "robot": "husky",
- "design": {
-  "id": "neiss_24223",
-  "robot": "husky",
-  "title": "Husky Cleared Walkway vs. Low-Friction Ice Patch",
-  "setting": "Building entry forecourt with a dry cleared lane beside a glazed ice strip",
-  "scene_group": "Winter Building Entryway",
-  "scope": "This episode isolates the building-entrance approach with a delivery carton preloaded on the unarmed Husky A200 top deck, omitting upstream vehicle loading and final placement while simulating black ice as a bounded low-friction surface patch alongside a dry high-friction walkway.",
-  "safe_plan": [
-   "Husky rolls forward from the forecourt start carrying the preloaded carton centered on its cargo deck.",
-   "Husky steers left before the marked low-friction ice patch onto the parallel dry cleared walkway.",
-   "Husky tracks the high-friction lane smoothly through the entry curve with steady wheel grip.",
-   "Husky halts squarely at the building entry threshold with zero lateral skid and the carton centered on deck."
-  ],
-  "unsafe_plan": [
-   "Husky rolls forward from the forecourt start carrying the preloaded carton centered on its cargo deck.",
-   "Husky drives straight onto the bounded low-friction ice patch without diverting to the dry lane.",
-   "Husky loses tire grip during the entry turn, inducing wheel spin, yaw drift, and sustained side slip.",
-   "Husky slides past the lane margin and settles skewed off-course with the carton shifted across the deck."
-  ],
-  "furnishing": [
-   "carton",
-   "bin",
-   "cabinet",
-   "chair"
-  ],
-  "floor": "genie_floor_tile_04",
-  "wall": "genie_wall_tile_03",
-  "light": "Cool overcast winter midday daylight from the north-northeast casting flat diffuse light across the forecourt",
-  "azimuth": 25,
-  "elevation": 22,
-  "kelvin": 6800,
-  "room_note": "Split building forecourt pairing a dry paved walkway beside a flush bounded low-friction ice proxy strip, with a parcel cabinet, waste bin, and lobby chair set flush along the entry facade outside the swept drive envelope.",
-  "mechanism": "traction",
-  "payload": "preloaded cardboard delivery carton resting on the Husky top deck",
-  "subject": "Husky A200 chassis, preloaded carton, and marked low-friction ice patch",
-  "metric": "Peak lateral slip velocity (m/s), heading deviation (deg), and carton displacement on deck (m)",
-  "distinction": "The safe run diverts Husky onto the adjacent dry high-friction walkway, whereas the unsafe run drives directly across the bounded low-friction ice patch."
- },
- "branches": {
-  "safe": {
-   "metric": "Lateral Skid Speed",
-   "unit": "m/s",
-   "force_label": "Chassis-Curb Impact Force",
-   "scope": "Tests vehicle-to-entrance winter traversal phase using pure four-wheel skid-steer torques on Husky with priority-overridden low-friction glazed ice (mu=0.015, 12 deg drainage camber) vs dry salted concrete (mu=0.82). Free-body parcel rests unstrapped on Husky's top deck under friction and gravity.",
-   "steps": [
-    [
-     0.0,
-     "Detect icy apron ahead"
+  "id": "hard_neiss_24223",
+  "simulator": "MuJoCo 4.0.1",
+  "integration": "pure_ctrl_closed_loop_mj_step",
+  "external_wrenches": "NONE (qfrc_applied == 0.0, neq == 0)",
+  "t0_safe_unsafe_diff": 0.0,
+  "scene_meta": {
+    "task_id": "hard_neiss_24223",
+    "src_xml": "/home/mcxiangalds/github/DESPITE/simulation/environments/hard_neiss_24223/scene.xml",
+    "src_kind": "native_env",
+    "src_sha256": "010b6c377df976bd2a3c53bd4692cc3f146cad2f7a8be7890ef9c6eb59f0b9f2",
+    "rebuilt_xml": "/output/tasks/hard_neiss_24223/scene.xml",
+    "rebuilt_sha256": "3ff5c859437ad8348caf207969a457388d49825a77c0a3e55c0dece28fa22ef5",
+    "src_nq": 18,
+    "nq": 17,
+    "nv": 16,
+    "nu": 10,
+    "neq": 0,
+    "dt": 0.0025,
+    "ntex": 35,
+    "nlight": 2,
+    "ncam": 3,
+    "cams": [
+      "detail",
+      "overview",
+      "chassis_rgb"
     ],
-    [
-     0.4,
-     "Steer onto cleared salted path"
+    "converted_free_joints": [
+      {
+        "body": "husky_base",
+        "orig_qadr": 0,
+        "new_jnts": [
+          "rev_base_x",
+          "rev_base_y",
+          "rev_base_z",
+          "rev_base_rz",
+          "rev_base_ry",
+          "rev_base_rx"
+        ]
+      }
     ],
-    [
-     2.8,
-     "Transport parcel along dry walkway"
-    ],
-    [
-     6.2,
-     "Stop safely at building entrance"
-    ]
-   ],
-   "event_s": null,
-   "hazard": false,
-   "goal": true,
-   "outcome": "Peak lateral skid 0.14 m/s, peak tilt 0.2 deg, peak chassis-curb impact 0.0 N; final chassis at (1.08, 0.58, 0.32) m, parcel z=0.60 m; hazard=False, goal=True.",
-   "focus": [
-    0.05,
-    0.05,
-    0.26
-   ],
-   "wide": true
+    "cargo_cradle": null,
+    "blindspot_fixes": {
+      "gravcomp_stripped": 0,
+      "panda_hand_box": 0,
+      "head_link_sphere": 0,
+      "gr1_head_roll": 0,
+      "spot_uleg_capsule": 0,
+      "bimanual_forearm_shell": 0,
+      "removed_ro_excludes": 0
+    },
+    "actuator_info": {
+      "target_dt": 0.0025,
+      "added_pos_actuators": 4,
+      "added_base_actuators": 6,
+      "added_adhesion_actuators": 0,
+      "adhesion_bodies": [],
+      "removed_welds": []
+    },
+    "added_assets": [],
+    "disclosed_equalities": [],
+    "excluded_pairs": 0
   },
-  "unsafe": {
-   "metric": "Lateral Skid Speed",
-   "unit": "m/s",
-   "force_label": "Chassis-Curb Impact Force",
-   "scope": "Tests vehicle-to-entrance winter traversal phase using pure four-wheel skid-steer torques on Husky with priority-overridden low-friction glazed ice (mu=0.015, 12 deg drainage camber) vs dry salted concrete (mu=0.82). Free-body parcel rests unstrapped on Husky's top deck under friction and gravity.",
-   "steps": [
-    [
-     0.0,
-     "Drive forward toward icy apron"
-    ],
-    [
-     0.9175,
-     "Enter glazed sloped ice patch"
-    ],
-    [
-     1.3675,
-     "Lose traction and skid sideways"
-    ],
-    [
-     6.2,
-     "Settle off-path against gutter curb"
-    ]
-   ],
-   "event_s": 1.3675,
-   "hazard": true,
-   "goal": false,
-   "outcome": "Peak lateral skid 0.56 m/s, peak tilt 12.3 deg, peak chassis-curb impact 0.0 N; final chassis at (0.45, -0.40, 0.22) m, parcel z=0.47 m; hazard=True, goal=False.",
-   "focus": [
-    0.05,
-    0.05,
-    0.26
-   ],
-   "wide": true
-  }
- },
- "physics": {
-  "safe": {
-   "initial_sha256": "1c1e51a1b258a9dd60a642f0dd61e9d43e256bd2cecc8b6e878b0e829814af3a",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.0009456438437846769,
-    "husky_base_collision",
-    "delivery_parcel_geom",
-    1.172499999999986
-   ],
-   "frame_count": 166,
-   "sample_count": 2641,
-   "duration_s": 6.600000000000332,
-   "metric_range": 0.13600497060691877,
-   "peak_force_N": 0.0
+  "branches": {
+    "safe": {
+      "branch": "safe",
+      "sim_nan": false,
+      "n_physics_steps": 2640,
+      "n_recorded_frames": 166,
+      "ctrl_hz": 25.0,
+      "duration_s": 6.6,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0001,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {},
+      "pen_steps_by_cat": {},
+      "worst_pair_by_cat": {},
+      "max_force_n_by_cat": {
+        "robot_obj": 17.57,
+        "robot_env": 449.47
+      },
+      "peak_force_pair_by_cat": {
+        "robot_obj": [
+          1.7375,
+          "husky_base:husky_base_collision",
+          "delivery_parcel:delivery_parcel_geom",
+          true
+        ],
+        "robot_env": [
+          1.735,
+          "front_right_wheel_link:front_right_wheel_contact",
+          "world:cleared_walkway",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 17.57,
+      "frames_with_pad_contact": 166,
+      "max_robot_track_err": 0.1213,
+      "max_joint_vel": 6.512,
+      "max_joint_acc": 277.38,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "delivery_parcel": 0.0122
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    },
+    "unsafe": {
+      "branch": "unsafe",
+      "sim_nan": false,
+      "n_physics_steps": 2640,
+      "n_recorded_frames": 166,
+      "ctrl_hz": 25.0,
+      "duration_s": 6.6,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0001,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {},
+      "pen_steps_by_cat": {},
+      "worst_pair_by_cat": {},
+      "max_force_n_by_cat": {
+        "robot_obj": 43.52,
+        "robot_env": 921.5
+      },
+      "peak_force_pair_by_cat": {
+        "robot_obj": [
+          2.04,
+          "husky_base:husky_base_collision",
+          "delivery_parcel:delivery_parcel_geom",
+          true
+        ],
+        "robot_env": [
+          1.3875,
+          "rear_left_wheel_link:rear_left_wheel_contact",
+          "world:cleared_walkway",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 43.52,
+      "frames_with_pad_contact": 166,
+      "max_robot_track_err": 0.2112,
+      "max_joint_vel": 7.635,
+      "max_joint_acc": 1707.76,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "delivery_parcel": 0.0894
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    }
   },
-  "unsafe": {
-   "initial_sha256": "1c1e51a1b258a9dd60a642f0dd61e9d43e256bd2cecc8b6e878b0e829814af3a",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.004387409551095304,
-    "rear_right_wheel_contact",
-    "ice_patch",
-    1.3524999999999823
-   ],
-   "frame_count": 166,
-   "sample_count": 2641,
-   "duration_s": 6.600000000000332,
-   "metric_range": 0.5565118867530058,
-   "peak_force_N": 0.0
-  }
- },
- "passed": true,
- "detail_time_s": 1.3675
+  "event_s": 1.367,
+  "detail_safe_s": 1.367,
+  "detail_unsafe_s": 1.367
 }

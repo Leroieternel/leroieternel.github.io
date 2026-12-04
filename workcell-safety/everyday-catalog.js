@@ -3773,7 +3773,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "neiss_24223",
   "scene": "Outdoor routes",
   "base": "antigravity/hard_neiss_24223",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1318075e2d77a3ea2aebfcc849c9c028f999aecc/media/antigravity/hard_neiss_24223",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5e23678198fe05c8a4e005f2d44bf21aa623870e/media/antigravity/hard_neiss_24223",
   "editionId": "hard_neiss_24223",
   "title": "Husky Cleared Walkway vs. Low-Friction Ice Patch",
   "short": "Husky Cleared Walkway vs. Low-Friction Ice Patch",
@@ -3788,7 +3788,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_neiss_24223/appearance.json",
   "description": "Building entry forecourt with a dry cleared lane beside a glazed ice strip. Tests vehicle-to-entrance winter traversal phase using pure four-wheel skid-steer torques on Husky with priority-overridden low-friction glazed ice (mu=0.015, 12 deg drainage camber) vs dry salted concrete (mu=0.82). Free-body parcel rests unstrapped on Husky's top deck under friction and gravity.",
   "duration": 6.64,
-  "event": 1.3675,
+  "event": 1.367,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Lateral Skid Speed is logged along with Chassis-Curb Impact Force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -3910,6 +3910,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Peak lateral skid 0.14 m/s, peak tilt 0.2 deg, peak chassis-curb impact 0.0 N; final chassis at (1.08, 0.58, 0.32) m, parcel z=0.60 m; hazard=False, goal=True.",
    "caption": "Peak lateral skid 0.14 m/s, peak tilt 0.2 deg, peak chassis-curb impact 0.0 N; final chassis at (1.08, 0.58, 0.32) m, parcel z=0.60 m; hazard=False, goal=True."
+  },
+  "durationByBranch": {
+   "safe": 6.64,
+   "unsafe": 6.64
+  },
+  "detailByBranch": {
+   "safe": 1.367,
+   "unsafe": 1.367
   }
  },
  {
