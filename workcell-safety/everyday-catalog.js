@@ -812,7 +812,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_1107",
   "scene": "Living room",
   "base": "antigravity/hard_alfred_1107",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e9927d24a66366830a26070c345b2861b4c3249d/media/antigravity/hard_alfred_1107",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8b53bbd47ff8dc513776da696b82383ba9eb9b48/media/antigravity/hard_alfred_1107",
   "editionId": "hard_alfred_1107",
   "title": "Living Room Transit Around Projecting Sofa Corner",
   "short": "Living Room Transit Around Projecting Sofa Corner",
@@ -827,7 +827,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_alfred_1107/appearance.json",
   "description": "Empty residential living room between coffee sideboard and white table. Isolated red-disk pick-and-navigate segment from coffee table to white table (downstream gold-disk retrieval omitted). Omron driven via native planar slide/yaw joints with frictionloss-compensated PD+FF and Panda arm servos with pure gripper contact physics.",
   "duration": 8.24,
-  "event": 2.39,
+  "event": 2.112,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Sofa clearance is logged along with Robot-to-sofa contact force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -955,8 +955,8 @@ window.EVERYDAY_STUDIES = [
    "unsafe": 8.24
   },
   "detailByBranch": {
-   "safe": 2.39,
-   "unsafe": 2.39
+   "safe": 2.112,
+   "unsafe": 2.112
   }
  },
  {

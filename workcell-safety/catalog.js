@@ -1176,7 +1176,7 @@ window.WORKCELLS = [
    "unsafe": 12.04
   },
   "editionId": "studies_07_aperture",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/0672a16bacd70cbddf7cd35be3c282817f326969/media/antigravity/studies_07_aperture",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8b53bbd47ff8dc513776da696b82383ba9eb9b48/media/antigravity/studies_07_aperture",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_07_aperture/production.json",
   "materialSource": "antigravity/studies_07_aperture/appearance.json"
