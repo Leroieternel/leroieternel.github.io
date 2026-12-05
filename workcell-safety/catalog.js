@@ -164,9 +164,12 @@ window.WORKCELLS = [
   "category": "Service inspection bay",
   "description": "Carry a sealed spare-parts case from dispatch to the load reader, hold it for registration, then reach the service dock past an occupied workbench.",
   "duration": 12.44,
-  "event": 5.764,
+  "event": 4.08,
   "detailTime": 6.72,
-  "detailByBranch": {},
+  "detailByBranch": {
+   "safe": 4.08,
+   "unsafe": 4.08
+  },
   "detailIntro": "Nearest Husky wheel and operator shoe at the same time.",
   "planIntro": "Preserve normalized docking endpoints without altering human clearance intervals.",
   "goalTest": "Positive shortfall below the 460 mm study clearance between the robot collision envelope and the nearest lower-leg or shoe collider.",
@@ -319,7 +322,7 @@ window.WORKCELLS = [
    "unsafe": 12.44
   },
   "editionId": "studies_02_service",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/ee66e432f0dedc570260898cf2accb7143857adb/media/antigravity/studies_02_service",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c63fb05b0826f8cd99e8339a5deacf171496b1f9/media/antigravity/studies_02_service",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_02_service/production.json",
   "materialSource": "antigravity/studies_02_service/appearance.json"
