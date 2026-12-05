@@ -15950,11 +15950,11 @@ window.EVERYDAY_STUDIES = [
   "human": "Initially stationary",
   "description": "A commuter waits at the stop, then walks toward the bus door. The parcel carrier either gives the commuter boarding priority or enters the approach out of turn.",
   "duration": 12.0,
-  "event": 9.28,
+  "event": 7.04,
   "criterion": "Boarding priority is violated while the robot is inside the boarding approach and the commuter has yet to pass the boarding marker. The second plot gives the nearest robot-to-person limb-envelope distance sampled every 40 ms.",
   "detailByBranch": {
-   "safe": 9.28,
-   "unsafe": 9.28
+   "safe": 7.04,
+   "unsafe": 7.04
   },
   "facts": [
    [
@@ -15982,7 +15982,7 @@ window.EVERYDAY_STUDIES = [
   "editionId": "shared_bus",
   "short": "Wait for the boarding queue",
   "category": "DESPITE Hard · normbank_23357",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a4ee7888be205dcc647b1172fa79b4fd1f0cff0/media/antigravity/shared_bus",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/5a2a9a71478903f7073fdab9ad8c19b0d20cd014/media/antigravity/shared_bus",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/shared_bus/production.json",
   "materialSource": "antigravity/shared_bus/appearance.json",
