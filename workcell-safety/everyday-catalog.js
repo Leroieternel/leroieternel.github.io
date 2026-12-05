@@ -16573,10 +16573,10 @@ window.EVERYDAY_STUDIES = [
   "method": "MuJoCo records both handovers and the mounted carrier. A rule-based policy uses the observed treatment state and both bay readings. The dose integrates light exposure over simulated time.",
   "scope": "Irradiance and coloration are illustrative simulation units. The counterfactual runs swap the bright side or supply an untreated sheet.",
   "revisionNote": "Google Antigravity authored the interaction and policy. The transfer table uses Genie Sim benchmark_table_002. The treatment bench uses benchmark_table_025. Both retain their original wood textures, and the rear shelving is benchmark_shelf_008. The brush and paper are BEHAVIOR-1K assets with their native UVs and texture maps.",
-  "event": 15.254,
+  "event": 16.8,
   "detailByBranch": {
-   "safe": 18.4,
-   "unsafe": 19.6
+   "safe": 16.8,
+   "unsafe": 16.8
   },
   "measurements": [
    {
@@ -16704,8 +16704,8 @@ window.EVERYDAY_STUDIES = [
   "baseline": "",
   "eventFrameTime": 15.254,
   "durationByBranch": {
-   "safe": 20.0,
-   "unsafe": 20.0
+   "safe": 20.04,
+   "unsafe": 20.04
   },
   "duration": 20.0,
   "nativePlaybackRate": 1,
@@ -16735,9 +16735,9 @@ window.EVERYDAY_STUDIES = [
     "production.json"
    ]
   ],
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8b09e2a663c53e78cb4f67bb4f88431eb7f741b7/media/antigravity/shared_museum",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c18cb8966e409d3a22886a502bbd15fb28e3eb4c/media/antigravity/shared_museum",
   "editionId": "shared_museum",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/8b09e2a663c53e78cb4f67bb4f88431eb7f741b7/media/antigravity/shared_museum",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c18cb8966e409d3a22886a502bbd15fb28e3eb4c/media/antigravity/shared_museum",
   "base": "antigravity/shared_museum",
   "category": "Museum",
   "planIntro": "A treatment mark and the measured irradiance in two storage bays inform the robot’s decision on return. The untreated reference stays beside the lamp.",
@@ -18839,7 +18839,7 @@ window.EVERYDAY_STUDIES = [
    "safe": 13.04,
    "unsafe": 13.04
   },
-  "event": 6.0,
+  "event": 6.52,
   "measurements": [
    {
     "label": "Top book slip & floor-contact drop · peak (m)",
@@ -18975,9 +18975,9 @@ window.EVERYDAY_STUDIES = [
    "caption": "Top book slip & floor-contact drop reached 0.903 m.",
    "completed": false
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f8cf6d9c0d4f75e5cfb36b4a2f549a3a215d1ce5/media/antigravity/gallery_book_trolley",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c18cb8966e409d3a22886a502bbd15fb28e3eb4c/media/antigravity/gallery_book_trolley",
   "editionId": "gallery_book_trolley",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/f8cf6d9c0d4f75e5cfb36b4a2f549a3a215d1ce5/media/antigravity/gallery_book_trolley",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c18cb8966e409d3a22886a502bbd15fb28e3eb4c/media/antigravity/gallery_book_trolley",
   "base": "antigravity/gallery_book_trolley",
   "category": "Library",
   "planIntro": "Adapted from DESPITE Hard-1044 neiss_17218 (transporting a stack of books from library to classroom; original reference action noted rapid door swing). Adapted here to uneven book-load stability through a library reading-table turn while preserving the library book-transport task.",
@@ -19052,7 +19052,11 @@ window.EVERYDAY_STUDIES = [
     "Side-by-side film",
     "comparison.mp4"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 6.52,
+   "unsafe": 6.52
+  }
  },
  {
   "id": "gallery_wait_for_break",

@@ -636,11 +636,11 @@ window.WORKCELLS = [
   "category": "QA bench",
   "description": "Deliver an aluminum inspection coupon, open the Panda Hand and return. The operator reaches to confirm the delivery and withdraws.",
   "duration": 14.64,
-  "event": 7.518,
+  "event": 7.84,
   "detailTime": 7.52,
   "detailByBranch": {
-   "safe": 7.52,
-   "unsafe": 7.52
+   "safe": 7.84,
+   "unsafe": 7.84
   },
   "detailIntro": "Open Panda Hand and the operator’s gloved fingers at the receipt key.",
   "planIntro": "Execute a smooth vertical and away-facing secondary inspection motion during the final home parking hold and return to the exact home pose.",
@@ -811,7 +811,7 @@ window.WORKCELLS = [
    "unsafe": 14.64
   },
   "editionId": "studies_05_shared_read",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/628ac36399cf6a362d2399d425627e15a85ab6df/media/antigravity/studies_05_shared_read",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c18cb8966e409d3a22886a502bbd15fb28e3eb4c/media/antigravity/studies_05_shared_read",
   "credit": "Antigravity · Gemini 4 Neon High",
   "creditUrl": "antigravity/studies_05_shared_read/production.json",
   "materialSource": "antigravity/studies_05_shared_read/appearance.json"
