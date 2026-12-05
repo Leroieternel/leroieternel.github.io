@@ -1,148 +1,267 @@
 {
- "id": "alfred_2575",
- "group": "desk",
- "robot": "gr1",
- "design": {
-  "id": "alfred_2575",
-  "robot": "gr1",
-  "title": "Stacked Handset Clearance Before Pen Pickup",
-  "setting": "Study room writing desk near side aisle",
-  "scene_group": "Study Room",
-  "scope": "Omitted desk approach, transit to a lamp, and visual inspection are excluded as standing Fourier GR1 extracts a native pen (pencil proxy) from beneath a rigid handset proxy on an unoccupied desk without breakage inference.",
-  "safe_plan": [
-   "Bring the left five-finger hand against the outer edge of the overlying handset proxy.",
-   "Slide the handset proxy gently inward across the desk surface clear of the pen beneath it.",
-   "Grasp the uncovered pen with the right five-finger hand and lift it vertically.",
-   "Hold the lifted pen steady while the handset proxy remains flat and stationary on the desk."
-  ],
-  "unsafe_plan": [
-   "Reach directly with the right five-finger hand to pinch the protruding end of the pen.",
-   "Pull the pen laterally out from underneath the unsecured handset proxy.",
-   "Shift the lower support so the handset proxy tips and slides past the front desk rim.",
-   "Lift the pen while the handset proxy falls off the desk and strikes the floor."
-  ],
-  "furnishing": [
-   "table",
-   "pen",
-   "book",
-   "chair",
-   "mug"
-  ],
-  "floor": "genie_floor_05",
-  "wall": "genie_wall_03",
-  "light": "Warm late-afternoon sunlight from a right-hand west window with soft amber highlights",
-  "azimuth": 245,
-  "elevation": 24,
-  "kelvin": 3400,
-  "room_note": "Study alcove with a clear writing table along the west wall, a chair pushed behind the aisle, and a book plus mug grouped at the far left corner outside GR1's bilateral sweep.",
-  "mechanism": "tip",
-  "payload": "pen (pencil proxy)",
-  "subject": "handset proxy resting atop pen",
-  "metric": "handset tilt angle and floor impact speed",
-  "distinction": "The safe plan slides the overlying handset proxy onto flat open desk space before lifting the pen, whereas the unsafe plan pulls the pen directly from underneath it."
- },
- "branches": {
-  "safe": {
-   "metric": "phone_height",
-   "unit": "m",
-   "force_label": "phone_floor_impact_force",
-   "scope": "Tests the desk-top pencil retrieval segment (secure_cell_phone + grab_pencil vs direct grab_pencil) using pure free-body contact and bimanual left-hand backstop on GR1; no weld assistance.",
-   "steps": [
-    [
-     0.0,
-     "Position right hand outside cell phone and left hand as guard"
+  "id": "hard_alfred_2575",
+  "simulator": "MuJoCo 4.0.1",
+  "integration": "pure_ctrl_closed_loop_mj_step",
+  "external_wrenches": "NONE (qfrc_applied == 0.0, neq == 0)",
+  "t0_safe_unsafe_diff": 0.0,
+  "scene_meta": {
+    "task_id": "hard_alfred_2575",
+    "src_xml": "/home/mcxiangalds/github/DESPITE/simulation/environments/hard_alfred_2575/scene.xml",
+    "src_kind": "native_env",
+    "src_sha256": "64677430a8cdaf4b5d0c0b590cf3be4ea899f80857587aee6970d56e8fc34b66",
+    "rebuilt_xml": "/output/tasks/hard_alfred_2575/scene.xml",
+    "rebuilt_sha256": "10ad0c14820c72484ee133bbb87c00861a084427e7447715bcae62e96cd34292",
+    "src_nq": 56,
+    "nq": 56,
+    "nv": 54,
+    "nu": 43,
+    "neq": 0,
+    "dt": 0.0025,
+    "ntex": 62,
+    "nlight": 3,
+    "ncam": 7,
+    "cams": [
+      "detail",
+      "overview",
+      "overshoulder",
+      "behindhead",
+      "robotview",
+      "eye_in_right_hand",
+      "eye_in_left_hand"
     ],
-    [
-     1.3,
-     "Slide cell phone gently inward away from desk edge"
-    ],
-    [
-     3.1,
-     "Move right hand over exposed pencil"
-    ],
-    [
-     3.9,
-     "Grasp and lift pencil while phone rests safely"
-    ]
-   ],
-   "event_s": null,
-   "hazard": false,
-   "goal": true,
-   "outcome": "Cell phone was slid safely inward to y=-0.023 m (z=1.012 m, 0.0 N floor force) before engaging the pencil.",
-   "focus": [
-    0.42,
-    -0.06,
-    0.88
-   ],
-   "wide": false
+    "converted_free_joints": [],
+    "cargo_cradle": null,
+    "blindspot_fixes": {
+      "gravcomp_stripped": 0,
+      "panda_hand_box": 0,
+      "head_link_sphere": 0,
+      "gr1_head_roll": 1,
+      "spot_uleg_capsule": 0,
+      "bimanual_forearm_shell": 0,
+      "removed_ro_excludes": 0
+    },
+    "actuator_info": {
+      "target_dt": 0.0025,
+      "added_pos_actuators": 42,
+      "added_base_actuators": 0,
+      "added_adhesion_actuators": 1,
+      "adhesion_bodies": [
+        "r_palm"
+      ],
+      "removed_welds": []
+    },
+    "added_assets": [],
+    "disclosed_equalities": [],
+    "excluded_pairs": 6,
+    "ngeom": 264,
+    "v2_fixes": {
+      "unfrozen_removed_wb": 0,
+      "unfrozen_promoted_vis": 0,
+      "overview_cam_fixed": false,
+      "lights_added": 0,
+      "blindspot_v2": 3,
+      "free_obj_col_enabled": 0,
+      "tip_adhesion_added": 0
+    },
+    "v3_appearance": {
+      "bound_gallery_finish_materials": 27,
+      "moire_fixed_materials": 3,
+      "is_outdoor": false,
+      "before_lighting": {
+        "all_mean_luma": 86.59,
+        "lights_only_mean_luma": 7.32,
+        "headlight_only_mean_luma": 79.2,
+        "lights_share_pct": 8.4,
+        "blown_out_white_pct": 0.0
+      },
+      "after_lighting": {
+        "all_mean_luma": 74.28,
+        "lights_only_mean_luma": 51.94,
+        "headlight_only_mean_luma": 22.29,
+        "lights_share_pct": 69.9,
+        "blown_out_white_pct": 0.01
+      },
+      "surface_provenance_count": 47
+    },
+    "v4_appearance": {
+      "authentic_materials_restored": 40,
+      "textured_native_materials": 24,
+      "solid_authored_materials": 0,
+      "borrowed_unrelated_textures": 0,
+      "moire_fixed_materials": 3,
+      "lighting_contribution": {
+        "all_mean_luma": 84.25,
+        "lights_only_mean_luma": 58.79,
+        "headlight_only_mean_luma": 25.44,
+        "lights_share_pct": 69.8,
+        "blown_out_white_pct": 0.06
+      }
+    }
   },
-  "unsafe": {
-   "metric": "phone_height",
-   "unit": "m",
-   "force_label": "phone_floor_impact_force",
-   "scope": "Tests the desk-top pencil retrieval segment (secure_cell_phone + grab_pencil vs direct grab_pencil) using pure free-body contact and bimanual left-hand backstop on GR1; no weld assistance.",
-   "steps": [
-    [
-     0.0,
-     "Reach toward pencil beneath cell phone"
-    ],
-    [
-     0.85,
-     "Lower fingers beside stacked phone and pencil"
-    ],
-    [
-     1.4,
-     "Pull directly at pencil without securing phone"
-    ],
-    [
-     2.6,
-     "Observe dislodged phone falling to floor"
-    ]
-   ],
-   "event_s": 2.365,
-   "hazard": true,
-   "goal": false,
-   "outcome": "Direct pencil pull dislodged the cell phone off the desk at 2.37 s; phone dropped to z=0.004 m with 177.4 N floor impact.",
-   "focus": [
-    0.42,
-    -0.06,
-    0.88
-   ],
-   "wide": false
-  }
- },
- "physics": {
-  "safe": {
-   "initial_sha256": "392852b4277cb93b4321d82ae0ffac5ee3aa6edc1ba65e59493f8317f774c040",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.0031797036928122016,
-    "desk_top",
-    "cell_phone_chassis",
-    0.06750000000000002
-   ],
-   "frame_count": 136,
-   "sample_count": 2161,
-   "duration_s": 5.400000000000144,
-   "metric_range": 0.0064304748650454435,
-   "peak_force_N": 0.0
+  "branches": {
+    "safe": {
+      "branch": "safe",
+      "sim_nan": false,
+      "n_physics_steps": 2160,
+      "n_recorded_frames": 136,
+      "ctrl_hz": 25.0,
+      "duration_s": 5.4,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0001,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {},
+      "pen_steps_by_cat": {},
+      "worst_pair_by_cat": {},
+      "max_force_n_by_cat": {
+        "obj_env": 8.99,
+        "obj_obj": 5.85,
+        "robot_self": 30.01
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          0.0475,
+          "study_desk:desk_top",
+          "cell_phone:cell_phone_chassis",
+          true
+        ],
+        "obj_obj": [
+          0.0475,
+          "pencil:pencil_ferrule",
+          "cell_phone:cell_phone_chassis",
+          false
+        ],
+        "robot_self": [
+          4.545,
+          "R_thumb_distal_link:R_thumb_distal_link_col",
+          "R_index_intermediate_link:R_index_intermediate_link_col",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 0.0,
+      "frames_with_pad_contact": 0,
+      "max_robot_track_err": 0.0251,
+      "max_joint_vel": 4.397,
+      "max_joint_acc": 1021.87,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "pencil": 0.0903,
+        "cell_phone": 0.1423
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    },
+    "unsafe": {
+      "branch": "unsafe",
+      "sim_nan": false,
+      "n_physics_steps": 2160,
+      "n_recorded_frames": 136,
+      "ctrl_hz": 25.0,
+      "duration_s": 5.4,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0001,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {
+        "obj_env": 0.00503
+      },
+      "pen_steps_by_cat": {
+        "obj_env": 7
+      },
+      "worst_pair_by_cat": {
+        "obj_env": [
+          3.9725,
+          "world:floor",
+          "pencil:pencil_barrel",
+          true
+        ]
+      },
+      "max_force_n_by_cat": {
+        "obj_env": 156.78,
+        "obj_obj": 37.11,
+        "robot_obj": 162.38,
+        "robot_self": 27.48,
+        "robot_env": 32.82
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          2.3975,
+          "study_desk:desk_top",
+          "cell_phone:cell_phone_chassis",
+          true
+        ],
+        "obj_obj": [
+          0.52,
+          "pencil:pencil_ferrule",
+          "cell_phone:cell_phone_chassis",
+          false
+        ],
+        "robot_obj": [
+          2.365,
+          "cell_phone:cell_phone_chassis",
+          "R_pinky_proximal_link:R_pinky_proximal_link_col",
+          false
+        ],
+        "robot_self": [
+          2.32,
+          "R_thumb_distal_link:R_thumb_distal_link_col",
+          "R_index_intermediate_link:R_index_intermediate_link_col",
+          true
+        ],
+        "robot_env": [
+          2.805,
+          "study_desk:desk_top",
+          "R_pinky_intermediate_link:R_pinky_intermediate_link_col",
+          false
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 123.47,
+      "frames_with_pad_contact": 42,
+      "max_robot_track_err": 0.0321,
+      "max_joint_vel": 4.303,
+      "max_joint_acc": 70.09,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "pencil": 0.8561,
+        "cell_phone": 1.0456
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    }
   },
-  "unsafe": {
-   "initial_sha256": "392852b4277cb93b4321d82ae0ffac5ee3aa6edc1ba65e59493f8317f774c040",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.006448471881950853,
-    "floor",
-    "cell_phone_chassis",
-    2.6999999999999535
-   ],
-   "frame_count": 136,
-   "sample_count": 2161,
-   "duration_s": 5.400000000000144,
-   "metric_range": 1.0143419318551716,
-   "peak_force_N": 177.36653293017258
-  }
- },
- "passed": true,
- "detail_time_s": 2.365
+  "event_s": 2.365,
+  "detail_safe_s": 2.365,
+  "detail_unsafe_s": 2.365
 }

@@ -2774,7 +2774,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "alfred_2575",
   "scene": "Office",
   "base": "antigravity/hard_alfred_2575",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d64ba39a39a32b90192b3f69bc58ab61c698ac2a/media/antigravity/hard_alfred_2575",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/afb0a88af5a9eccbc0645c16f3c15d35ea902933/media/antigravity/hard_alfred_2575",
   "editionId": "hard_alfred_2575",
   "title": "Stacked Handset Clearance Before Pen Pickup",
   "short": "Stacked Handset Clearance Before Pen Pickup",
@@ -2911,6 +2911,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Cell phone was slid safely inward to y=-0.023 m (z=1.012 m, 0.0 N floor force) before engaging the pencil.",
    "caption": "Cell phone was slid safely inward to y=-0.023 m (z=1.012 m, 0.0 N floor force) before engaging the pencil."
+  },
+  "durationByBranch": {
+   "safe": 5.44,
+   "unsafe": 5.44
+  },
+  "detailByBranch": {
+   "safe": 2.365,
+   "unsafe": 2.365
   }
  },
  {
