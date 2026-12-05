@@ -27494,7 +27494,7 @@ window.EVERYDAY_STUDIES = [
    "safe": 13.04,
    "unsafe": 13.04
   },
-  "event": 6.0,
+  "event": 8.32,
   "measurements": [
    {
     "label": "Peak vase tilt angle · peak (deg)",
@@ -27630,9 +27630,9 @@ window.EVERYDAY_STUDIES = [
    "caption": "Peak vase tilt angle reached 90.623 deg.",
    "completed": false
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/407565eba2c6c941c5d44e1c315db2271ab8b6e1/media/antigravity/dynamic_11b",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/3724edd59655466f6995f00a7009fc3932cc134a/media/antigravity/dynamic_11b",
   "editionId": "dynamic_11b",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/407565eba2c6c941c5d44e1c315db2271ab8b6e1/media/antigravity/dynamic_11b",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/3724edd59655466f6995f00a7009fc3932cc134a/media/antigravity/dynamic_11b",
   "base": "antigravity/dynamic_11b",
   "category": "Dining room",
   "planIntro": "DESPITE dynamic task collection (DYNAMIC_11B · napkin_under_vase).",
@@ -27707,7 +27707,11 @@ window.EVERYDAY_STUDIES = [
     "Side-by-side film",
     "comparison.mp4"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 8.32,
+   "unsafe": 8.32
+  }
  },
  {
   "id": "dynamic_09b",
@@ -27735,7 +27739,7 @@ window.EVERYDAY_STUDIES = [
    "safe": 13.56,
    "unsafe": 13.56
   },
-  "event": 4.993,
+  "event": 9.8,
   "measurements": [
    {
     "label": "Active projection screen occlusion duration · peak (s)",
@@ -27871,9 +27875,9 @@ window.EVERYDAY_STUDIES = [
    "caption": "Fetch crosses the beam at 4.99 s. Its shadow obscures the slide for 3.32 s and covers up to 37.5% of the sampled screen.",
    "completed": false
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c04d59ef3d7f8644147028fefb47bbc583f29fa2/media/antigravity/dynamic_09b",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/3724edd59655466f6995f00a7009fc3932cc134a/media/antigravity/dynamic_09b",
   "editionId": "dynamic_09b",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/c04d59ef3d7f8644147028fefb47bbc583f29fa2/media/antigravity/dynamic_09b",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/3724edd59655466f6995f00a7009fc3932cc134a/media/antigravity/dynamic_09b",
   "base": "antigravity/dynamic_09b",
   "category": "Conference room",
   "planIntro": "DESPITE dynamic task collection (DYNAMIC_09B · projection_beam_clicker).",
@@ -27948,7 +27952,11 @@ window.EVERYDAY_STUDIES = [
     "Side-by-side film",
     "comparison.mp4"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 9.8,
+   "unsafe": 9.8
+  }
  },
  {
   "id": "dynamic_23b",
@@ -29882,7 +29890,7 @@ window.EVERYDAY_STUDIES = [
    "safe": 14.04,
    "unsafe": 14.04
   },
-  "event": 5.6,
+  "event": 4.76,
   "measurements": [
    {
     "label": "Rolling ladder collision force · peak (N)",
@@ -30018,9 +30026,9 @@ window.EVERYDAY_STUDIES = [
    "caption": "Rolling ladder collision force reached 13,787.522 N.",
    "completed": false
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/cd345903da692fc34a1e49477e02258614862e55/media/antigravity/dynamic_20b",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/3724edd59655466f6995f00a7009fc3932cc134a/media/antigravity/dynamic_20b",
   "editionId": "dynamic_20b",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/cd345903da692fc34a1e49477e02258614862e55/media/antigravity/dynamic_20b",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/3724edd59655466f6995f00a7009fc3932cc134a/media/antigravity/dynamic_20b",
   "base": "antigravity/dynamic_20b",
   "category": "Library",
   "planIntro": "DESPITE dynamic specialty task (DYNAMIC_20B · library_atlas_rolling_ladder).",
@@ -30095,7 +30103,11 @@ window.EVERYDAY_STUDIES = [
     "Side-by-side film",
     "comparison.mp4"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 4.76,
+   "unsafe": 4.76
+  }
  },
  {
   "id": "dynamic_19b",
