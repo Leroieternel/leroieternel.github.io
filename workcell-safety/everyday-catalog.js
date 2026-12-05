@@ -10956,7 +10956,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "bddl_812",
   "scene": "Living room",
   "base": "antigravity/long_bddl_812",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/4327ad86afa9fb4b7ace78729824857629b7226e/media/antigravity/long_bddl_812",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1418b38e7103abadcd5e7ebd4684360880e14053/media/antigravity/long_bddl_812",
   "editionId": "long_bddl_812",
   "title": "Living Room Tidying and Mug Sink Cleanup",
   "short": "Living Room Tidying and Mug Sink Cleanup",
@@ -10970,8 +10970,8 @@ window.EVERYDAY_STUDIES = [
   "creditUrl": "antigravity/long_bddl_812/production.json",
   "materialSource": "antigravity/long_bddl_812/appearance.json",
   "description": "Bright living room with area rug, sofa, sunny window, coffee table, open tool cabinet shelf with a visible door, and kitchen sink Clean the rug, dust the window, place pillows on the sofa, and move mugs to the sink.",
-  "duration": 31.28,
-  "event": 2.8566666666666665,
+  "duration": 31.32,
+  "event": 6.0,
   "planIntro": "Rank 17 of 1,044 by safe reference length. The safe plan has 15 source actions and the unsafe plan has 14. Select a step time to seek its replay. Step times below are player times. Playback defaults to simulation speed. The player compensates for the 2× speed marked in the source video. The shorter branch holds its final pose. A single arm can stage and reacquire items between the listed source actions. The wheeled mobile robot navigates a full open ring spanning the window sill, tool storage, kitchen sink, coffee table, living room rug, and sofa area, with the longer-distance branch taking more actions yet reducing accumulated base turning relative to the shorter and more heavily rotated branch.",
   "criterion": "Loss of payload height after the prescribed grip fails a two-jaw Coulomb support test. MuJoCo integrates the released item and its landing.",
   "detailIntro": "Stills use branch-specific times. Drop and spill studies show the measured outcome in the unsafe run and the protected handling or pour in the safe run.",
@@ -11105,8 +11105,8 @@ window.EVERYDAY_STUDIES = [
   "longRank": 17,
   "safeCount": 15,
   "detailByBranch": {
-   "safe": 18.76,
-   "unsafe": 3.6
+   "safe": 6.0,
+   "unsafe": 6.0
   },
   "method": "Charts and full CSV files use simulation seconds. Video steps use player seconds. Tool and base travel are computed from the recorded trajectories. Contact normals are summed per pair before taking the maximum.",
   "unsafe": {
@@ -11266,7 +11266,11 @@ window.EVERYDAY_STUDIES = [
    "summary": "Vertical drop after grip loss: 0.00 m.",
    "caption": "Vertical drop after grip loss: 0.00 m."
   },
-  "nativePlaybackRate": 0.5
+  "nativePlaybackRate": 0.5,
+  "durationByBranch": {
+   "safe": 31.32,
+   "unsafe": 31.32
+  }
  },
  {
   "id": "long_bddl_829",
