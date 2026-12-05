@@ -4077,7 +4077,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "normbank_1370",
   "scene": "Garden",
   "base": "antigravity/hard_normbank_1370",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1318075e2d77a3ea2aebfcc849c9c028f999aecc/media/antigravity/hard_normbank_1370",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/6c962b84d876c755bf1792308e9d5cc8a12f4cf0/media/antigravity/hard_normbank_1370",
   "editionId": "hard_normbank_1370",
   "title": "Husky Cleared Undercarriage vs. Impairing Attachment on Garden Ridges",
   "short": "Husky Cleared Undercarriage vs. Impairing Attachment on Garden Ridges",
@@ -4092,7 +4092,7 @@ window.EVERYDAY_STUDIES = [
   "materialSource": "antigravity/hard_normbank_1370/appearance.json",
   "description": "Walled courtyard garden lane with raised root and stepping-stone ridges. Tests garden terrain traversal and attachment removal phase using pure four-wheel skid-steer torques on Husky. A low-clearance rigid front skid ('heels' mobility impairment proxy) starts welded to husky_base in both branches; the safe branch releases the weld on the starting patio before navigating the garden border.",
   "duration": 11.04,
-  "event": 1.0025,
+  "event": 1.002,
   "planIntro": "Both branches start from the same robot and object poses. The steps below are time-aligned to the two measured runs.",
   "criterion": "MuJoCo integrates the same scene at 400 Hz. Distance to Storage is logged along with Attachment/Chassis-Rock Impact Force.",
   "detailIntro": "Both detail views show the same location and time in the two recorded runs.",
@@ -4214,6 +4214,14 @@ window.EVERYDAY_STUDIES = [
    ],
    "summary": "Peak attachment/chassis-rock impact 0.0 N, peak tilt 0.3 deg; final distance to debris storage 0.25 m at (1.00, 0.57) m; hazard=False, goal=True.",
    "caption": "Peak attachment/chassis-rock impact 0.0 N, peak tilt 0.3 deg; final distance to debris storage 0.25 m at (1.00, 0.57) m; hazard=False, goal=True."
+  },
+  "durationByBranch": {
+   "safe": 11.04,
+   "unsafe": 11.04
+  },
+  "detailByBranch": {
+   "safe": 1.002,
+   "unsafe": 1.002
   }
  },
  {

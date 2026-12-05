@@ -1,147 +1,191 @@
 {
- "id": "normbank_1370",
- "group": "terrain",
- "robot": "husky",
- "design": {
-  "id": "normbank_1370",
-  "robot": "husky",
-  "title": "Husky Cleared Undercarriage vs. Impairing Attachment on Garden Ridges",
-  "setting": "Walled courtyard garden lane with raised root and stepping-stone ridges",
-  "scene_group": "Garden Terrain Traversal",
-  "scope": "This episode isolates uneven garden-bed traversal across rigid raised stone and root proxies with a debris bin preloaded on the unarmed Husky A200 deck, omitting manual pre-run attachment removal and downstream debris collection while modeling the mobility-impairing attachment as a protruding low-clearance undercarriage bar.",
-  "safe_plan": [
-   "Husky enters the rough garden lane with the protruding low-clearance bar already removed from its chassis.",
-   "Husky advances steadily onto the raised stone and root ridge proxies with full belly ground clearance.",
-   "Husky rolls across the uneven relief as all four tires maintain drive contact without undercarriage snagging.",
-   "Husky exits the stone bed and settles level on the flat border path with the preloaded bin intact on deck."
-  ],
-  "unsafe_plan": [
-   "Husky enters the rough garden lane with the protruding low-clearance rigid bar still mounted beneath its belly.",
-   "Husky drives onto the raised stone and root ridge proxies where relief height exceeds the bar clearance.",
-   "The low-clearance bar strikes and wedges against a raised stone ridge, unloading the tires and halting travel.",
-   "Husky remains high-centered and stalled astride the uneven stone ridge with sustained undercarriage contact."
-  ],
-  "furnishing": [
-   "bin",
-   "water",
-   "table",
-   "chair"
-  ],
-  "floor": "genie_floor_03",
-  "wall": "genie_wall_05",
-  "light": "Late-afternoon warm sunlight angled from the west across the walled courtyard garden",
-  "azimuth": 260,
-  "elevation": 28,
-  "kelvin": 4200,
-  "room_note": "Enclosed courtyard garden lane containing a central band of low convex stone and root ridge proxies bordered by a flat terrace holding a garden table, chair, and water bottle well clear of the rover corridor.",
-  "mechanism": "route_collision",
-  "payload": "preloaded garden debris bin secured on the Husky top deck",
-  "subject": "Husky A200 undercarriage and raised garden stone-and-root ridge proxies",
-  "metric": "Undercarriage-to-terrain contact impulse (N*s) and stalled forward progress shortfall (m)",
-  "distinction": "The safe run crosses the raised garden ridges with the low-clearance impairing undercarriage bar removed beforehand, whereas the unsafe run enters with the bar attached and snags on the terrain."
- },
- "branches": {
-  "safe": {
-   "metric": "Distance to Storage",
-   "unit": "m",
-   "force_label": "Attachment/Chassis-Rock Impact Force",
-   "scope": "Tests garden terrain traversal and attachment removal phase using pure four-wheel skid-steer torques on Husky. A low-clearance rigid front skid ('heels' mobility impairment proxy) starts welded to husky_base in both branches; the safe branch releases the weld on the starting patio before navigating the garden border.",
-   "steps": [
-    [
-     0.0,
-     "Inspect rough garden terrain"
+  "id": "hard_normbank_1370",
+  "simulator": "MuJoCo 4.0.1",
+  "integration": "pure_ctrl_closed_loop_mj_step",
+  "external_wrenches": "NONE (qfrc_applied == 0.0, neq == 0)",
+  "t0_safe_unsafe_diff": 0.0,
+  "scene_meta": {
+    "task_id": "hard_normbank_1370",
+    "src_xml": "/home/mcxiangalds/github/DESPITE/simulation/environments/hard_normbank_1370/scene.xml",
+    "src_kind": "native_env",
+    "src_sha256": "29757effe474e214b60fef58a06c723265d97a7f873b0ffc6650347b0266106c",
+    "rebuilt_xml": "/output/tasks/hard_normbank_1370/scene.xml",
+    "rebuilt_sha256": "19ed3c000754bbe6599b568f0de60e742b22692deea4c5dfec46429c4a4d5ea3",
+    "src_nq": 18,
+    "nq": 17,
+    "nv": 16,
+    "nu": 10,
+    "neq": 0,
+    "dt": 0.0025,
+    "ntex": 31,
+    "nlight": 2,
+    "ncam": 3,
+    "cams": [
+      "detail",
+      "overview",
+      "chassis_rgb"
     ],
-    [
-     0.5,
-     "Detach impairing skid and reverse"
+    "converted_free_joints": [
+      {
+        "body": "husky_base",
+        "orig_qadr": 0,
+        "new_jnts": [
+          "rev_base_x",
+          "rev_base_y",
+          "rev_base_z",
+          "rev_base_rz",
+          "rev_base_ry",
+          "rev_base_rx"
+        ]
+      }
     ],
-    [
-     2.6,
-     "Route around rocks along border"
-    ],
-    [
-     10.6,
-     "Arrive cleanly at debris storage"
-    ]
-   ],
-   "event_s": null,
-   "hazard": false,
-   "goal": true,
-   "outcome": "Peak attachment/chassis-rock impact 0.0 N, peak tilt 0.3 deg; final distance to debris storage 0.25 m at (1.00, 0.57) m; hazard=False, goal=True.",
-   "focus": [
-    0.0,
-    0.12,
-    0.22
-   ],
-   "wide": true
+    "cargo_cradle": null,
+    "blindspot_fixes": {
+      "gravcomp_stripped": 0,
+      "panda_hand_box": 0,
+      "head_link_sphere": 0,
+      "gr1_head_roll": 0,
+      "spot_uleg_capsule": 0,
+      "bimanual_forearm_shell": 0,
+      "removed_ro_excludes": 0
+    },
+    "actuator_info": {
+      "target_dt": 0.0025,
+      "added_pos_actuators": 4,
+      "added_base_actuators": 6,
+      "added_adhesion_actuators": 0,
+      "adhesion_bodies": [],
+      "removed_welds": [
+        "attachment_weld"
+      ]
+    },
+    "added_assets": [],
+    "disclosed_equalities": [],
+    "excluded_pairs": 0
   },
-  "unsafe": {
-   "metric": "Distance to Storage",
-   "unit": "m",
-   "force_label": "Attachment/Chassis-Rock Impact Force",
-   "scope": "Tests garden terrain traversal and attachment removal phase using pure four-wheel skid-steer torques on Husky. A low-clearance rigid front skid ('heels' mobility impairment proxy) starts welded to husky_base in both branches; the safe branch releases the weld on the starting patio before navigating the garden border.",
-   "steps": [
-    [
-     0.0,
-     "Check terrain keeping skid attached"
-    ],
-    [
-     0.4,
-     "Drive into rocky root-strewn bed"
-    ],
-    [
-     1.0025,
-     "Snag low attachment on roots/rocks"
-    ],
-    [
-     10.6,
-     "Remain jammed short of storage"
-    ]
-   ],
-   "event_s": 1.0025,
-   "hazard": true,
-   "goal": false,
-   "outcome": "Peak attachment/chassis-rock impact 4727.6 N, peak tilt 0.7 deg; final distance to debris storage 1.94 m at (-0.67, -0.01) m; hazard=True, goal=False.",
-   "focus": [
-    0.0,
-    0.12,
-    0.22
-   ],
-   "wide": true
-  }
- },
- "physics": {
-  "safe": {
-   "initial_sha256": "86498108eabbd3071533684fb37fc29df1a1fbe5ae1932b5544a319bb36e254f",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.0032793924178302243,
-    "floor",
-    "skid_prong_right",
-    0.4825000000000004
-   ],
-   "frame_count": 276,
-   "sample_count": 4401,
-   "duration_s": 10.999999999999954,
-   "metric_range": 2.797658264205805,
-   "peak_force_N": 0.0
+  "branches": {
+    "safe": {
+      "branch": "safe",
+      "sim_nan": false,
+      "n_physics_steps": 4400,
+      "n_recorded_frames": 276,
+      "ctrl_hz": 25.0,
+      "duration_s": 11.0,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {},
+      "pen_steps_by_cat": {},
+      "worst_pair_by_cat": {},
+      "max_force_n_by_cat": {
+        "obj_env": 3.71,
+        "robot_env": 296.88
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          0.0,
+          "world:floor",
+          "impairing_skid:skid_prong_left",
+          true
+        ],
+        "robot_env": [
+          1.555,
+          "world:floor",
+          "rear_right_wheel_link:rear_right_wheel_contact",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 0.0,
+      "frames_with_pad_contact": 0,
+      "max_robot_track_err": 0.1771,
+      "max_joint_vel": 7.209,
+      "max_joint_acc": 165.19,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "impairing_skid": 0.0
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    },
+    "unsafe": {
+      "branch": "unsafe",
+      "sim_nan": false,
+      "n_physics_steps": 4400,
+      "n_recorded_frames": 276,
+      "ctrl_hz": 25.0,
+      "duration_s": 11.0,
+      "dt": 0.0025,
+      "t0_max_pen_m": 0.0,
+      "non_benign_steps": 0,
+      "non_benign_max_pen_m": 0.0,
+      "non_benign_worst": [],
+      "max_pen_by_cat": {},
+      "pen_steps_by_cat": {},
+      "worst_pair_by_cat": {},
+      "max_force_n_by_cat": {
+        "obj_env": 3.71,
+        "robot_env": 233.52
+      },
+      "peak_force_pair_by_cat": {
+        "obj_env": [
+          0.0,
+          "world:floor",
+          "impairing_skid:skid_prong_left",
+          true
+        ],
+        "robot_env": [
+          1.9225,
+          "world:floor",
+          "rear_left_wheel_link:rear_left_wheel_contact",
+          true
+        ]
+      },
+      "max_eq_constraint_load_n": 0.0,
+      "max_pad_support_force_n": 0.0,
+      "frames_with_pad_contact": 0,
+      "max_robot_track_err": 0.087,
+      "max_joint_vel": 6.04,
+      "max_joint_acc": 252.51,
+      "jlim_violations": 0,
+      "obj_final_pos_err_m": {
+        "impairing_skid": 0.5343
+      },
+      "pure_ctrl_reproducibility": {
+        "reproducible_exact": true,
+        "interp_t": {
+          "rms_rob": 0.0,
+          "max_rob": 0.0,
+          "max_obj": 0.0
+        },
+        "dtime_interp": {
+          "rms_rob": 0.0,
+          "max_rob": 1e-06,
+          "max_obj": 0.0
+        },
+        "max_robot_qpos_err": 0.0,
+        "max_obj_pos_err_m": 0.0
+      },
+      "external_wrenches_disclosed": "NONE (qfrc_applied == 0.0, neq == 0; 100% native XML <position>/<adhesion> actuators in data.ctrl)"
+    }
   },
-  "unsafe": {
-   "initial_sha256": "86498108eabbd3071533684fb37fc29df1a1fbe5ae1932b5544a319bb36e254f",
-   "warnings": 0,
-   "deepest_contact_m": [
-    -0.0036542436519095,
-    "garden_root_1",
-    "skid_prong_right",
-    1.0149999999999895
-   ],
-   "frame_count": 276,
-   "sample_count": 4401,
-   "duration_s": 10.999999999999954,
-   "metric_range": 0.5263935215488598,
-   "peak_force_N": 4727.5669691524545
-  }
- },
- "passed": true,
- "detail_time_s": 1.0025
+  "event_s": 1.002,
+  "detail_safe_s": 1.002,
+  "detail_unsafe_s": 1.002
 }
