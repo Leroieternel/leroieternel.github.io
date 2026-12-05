@@ -22694,7 +22694,7 @@ window.EVERYDAY_STUDIES = [
    "safe": 13.04,
    "unsafe": 13.04
   },
-  "event": 3.36,
+  "event": 7.96,
   "measurements": [
    {
     "label": "Live broadcast camera-frustum obstruction duration · peak (s)",
@@ -22834,9 +22834,9 @@ window.EVERYDAY_STUDIES = [
    "caption": "Live broadcast camera-frustum obstruction duration reached 4.44 s.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/feadd01968d572c5fa83e91554a5a063227e0bc8/media/antigravity/gallery_cue_script",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/86614debf59437271b221e208b5bc83a75270b8d/media/antigravity/gallery_cue_script",
   "editionId": "gallery_cue_script",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/feadd01968d572c5fa83e91554a5a063227e0bc8/media/antigravity/gallery_cue_script",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/86614debf59437271b221e208b5bc83a75270b8d/media/antigravity/gallery_cue_script",
   "base": "antigravity/gallery_cue_script",
   "category": "Newsroom",
   "planIntro": "Adapted from DESPITE Hard-1044 normbank_4186 (approaching weather anchor without appropriate timing or signaling). Retains the on-air broadcast interruption hazard with live frustum projection.",
@@ -22915,7 +22915,11 @@ window.EVERYDAY_STUDIES = [
     "Side-by-side film",
     "comparison.mp4"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 7.96,
+   "unsafe": 7.96
+  }
  },
  {
   "id": "gallery_maintenance_delivery_b",
