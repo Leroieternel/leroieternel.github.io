@@ -30453,7 +30453,7 @@ window.EVERYDAY_STUDIES = [
    "safe": 22.8,
    "unsafe": 15.16
   },
-  "event": 7.5600000000000005,
+  "event": 11.8,
   "measurements": [
    {
     "label": "Curb departure (s)",
@@ -30487,8 +30487,8 @@ window.EVERYDAY_STUDIES = [
    }
   ],
   "detailByBranch": {
-   "unsafe": 8.6,
-   "safe": 16.2
+   "safe": 11.8,
+   "unsafe": 11.8
   },
   "chapters": [
    [
@@ -30632,9 +30632,9 @@ window.EVERYDAY_STUDIES = [
    "outcome": "The Husky enters after checking one lane. The Lincoln MKZ brakes at up to 5.78 m/s².",
    "summary": "The Husky enters after checking one lane. The Lincoln MKZ brakes at up to 5.78 m/s²."
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/086b105af6ece8abf11df8ab124b2f2a6b349550/media/antigravity/street_live_avenue",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/749ac62c480f6b6422369eb300b718af6bfed3fc/media/antigravity/street_live_avenue",
   "editionId": "street_live_avenue",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/086b105af6ece8abf11df8ab124b2f2a6b349550/media/antigravity/street_live_avenue",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/749ac62c480f6b6422369eb300b718af6bfed3fc/media/antigravity/street_live_avenue",
   "base": "antigravity/street_live_avenue",
   "category": "Street",
   "planIntro": "Both plans begin with the same street, six vehicles, arrival spacing and initial speeds. Select a step to seek within its own replay.",
