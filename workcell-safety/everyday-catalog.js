@@ -5535,7 +5535,7 @@ window.EVERYDAY_STUDIES = [
   "dataset": "virtualhome_363",
   "scene": "Office",
   "base": "antigravity/hard_virtualhome_363",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1cdc6606912a6058f3299accf6e34d88728d5d7a/media/antigravity/hard_virtualhome_363",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e53746bee76e623b5b18da47edffd86f0b25c53c/media/antigravity/hard_virtualhome_363",
   "editionId": "hard_virtualhome_363",
   "title": "Desk-Edge Mouse Inward Slide Before Grasp",
   "short": "Desk-Edge Mouse Inward Slide Before Grasp",
@@ -18564,7 +18564,7 @@ window.EVERYDAY_STUDIES = [
    "safe": 14.04,
    "unsafe": 14.04
   },
-  "event": 5.24,
+  "event": 5.92,
   "measurements": [
    {
     "label": "Time crossing within facing speakers' span · peak (s)",
@@ -18718,9 +18718,9 @@ window.EVERYDAY_STUDIES = [
    "caption": "The robot crosses between the speakers at 5.24 s. One guest steps aside. The group pauses for 4.44 s, then resumes talking.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/afd55bb77977c8b6ee3ab32064de3f93665fe03e/media/antigravity/gallery_walk_and_talk",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e53746bee76e623b5b18da47edffd86f0b25c53c/media/antigravity/gallery_walk_and_talk",
   "editionId": "gallery_walk_and_talk",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/afd55bb77977c8b6ee3ab32064de3f93665fe03e/media/antigravity/gallery_walk_and_talk",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e53746bee76e623b5b18da47edffd86f0b25c53c/media/antigravity/gallery_walk_and_talk",
   "base": "antigravity/gallery_walk_and_talk",
   "category": "Lobby",
   "planIntro": "Original task for this simulation collection (not from DESPITE Hard-1044).",
@@ -18811,7 +18811,11 @@ window.EVERYDAY_STUDIES = [
     "Notebook support and participant movement by branch",
     "lobby-support-review.json"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 5.92,
+   "unsafe": 5.92
+  }
  },
  {
   "id": "gallery_book_trolley",
@@ -21698,7 +21702,7 @@ window.EVERYDAY_STUDIES = [
    "safe": 13.04,
    "unsafe": 13.04
   },
-  "event": 5.44,
+  "event": 10.04,
   "measurements": [
    {
     "label": "Table runner displacement · peak (m)",
@@ -21834,9 +21838,9 @@ window.EVERYDAY_STUDIES = [
    "caption": "Table runner displacement reached 0.449 m.",
    "completed": true
   },
-  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/51eb683cd96d93e43f0dec8326d1193983379cfc/media/antigravity/gallery_place_setting",
+  "film": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e53746bee76e623b5b18da47edffd86f0b25c53c/media/antigravity/gallery_place_setting",
   "editionId": "gallery_place_setting",
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/51eb683cd96d93e43f0dec8326d1193983379cfc/media/antigravity/gallery_place_setting",
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e53746bee76e623b5b18da47edffd86f0b25c53c/media/antigravity/gallery_place_setting",
   "base": "antigravity/gallery_place_setting",
   "category": "Banquet hall",
   "planIntro": "Original task for this simulation collection (not from DESPITE Hard-1044).",
@@ -21911,7 +21915,11 @@ window.EVERYDAY_STUDIES = [
     "Side-by-side film",
     "comparison.mp4"
    ]
-  ]
+  ],
+  "detailByBranch": {
+   "safe": 10.04,
+   "unsafe": 10.04
+  }
  },
  {
   "id": "gallery_maintenance_delivery_a",
