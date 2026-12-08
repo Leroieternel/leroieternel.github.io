@@ -1,0 +1,132 @@
+{
+  "scenario": "Clearing the table after supper",
+  "tools": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (hash a3db93c5b259)",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool only)",
+    "ffmpeg": "7.0.2-static"
+  },
+  "layout_and_measurement_notes": [
+    "All assets kept at metric scale with source materials preserved.",
+    "XLeRobot 0.4.0 confirmed against the 6.0 x 6.0 x 9.0 cm, 60 g plastic beaker (well inside 3-94 mm gripper gap, 0.52 m forward reach, and 1 kg payload).",
+    "Noah positioned at (+0.30, +0.28) on open floor near sofa (0.35 m from sofa, ~2.4 m from kitchen doorway east jamb, facing doorway) so that both his face (>= 68 px) and bare feet fit completely inside XLeRobot's 40-deg fovy look(noah) frame from the start position."
+  ],
+  "assets": [
+    {
+      "role": "robot",
+      "name": "XLeRobot 0.4.0",
+      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "version": "0.4.0",
+      "source": "https://github.com/Vector-Wangel/XLeRobot",
+      "license": "Apache-2.0",
+      "notes": "Two-armed SO-100 on 3-tier Raskog trolley, 2 drive wheels + 4 swivel casters + pan/tilt head camera; collision exclusions documented in robots/xlerobot/xlerobot_exclusions.json."
+    },
+    {
+      "role": "room",
+      "name": "Genie Sim home_b flat",
+      "library_path": "genie_sim/home_b/room.xml",
+      "version": "GenieSimAssets home_b (34 pieces, 10939 collision pieces)",
+      "source": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "All 34 original room pieces kept at exact native positions."
+    },
+    {
+      "role": "sideboard",
+      "name": "wooden_table_02",
+      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
+      "project_path": "assets/wooden_table_02_tight/model.xml",
+      "version": "Poly Haven wooden_table_02 (1k glTF -> MJCF)",
+      "source": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0 1.0",
+      "notes": "Visual mesh and PBR diffuse/roughness/normal maps preserved; collision rebuilt into 13 exact component convex hulls (0.00 mm outside, 0.02 mm p95)."
+    },
+    {
+      "role": "dish_rack",
+      "name": "Room_Essentials_Dish_Drainer_Collapsible_White",
+      "library_path": "gso_mujoco/models/Room_Essentials_Dish_Drainer_Collapsible_White/model.xml",
+      "project_path": "assets/dish_rack_tight/model.xml",
+      "version": "Google Scanned Objects Room_Essentials_Dish_Drainer_Collapsible_White",
+      "source": "Google Research Scanned Objects / kevinzakka/mujoco_scanned_objects",
+      "license": "CC BY 4.0 (model) / MIT (MJCF conversion)",
+      "notes": "Metric scale (31.6 x 36.8 x 8.0 cm) and scan texture preserved; collision rebuilt into 486 tight convex hulls (80 per-peg hulls + spatial normal-bucket shells; 0.00 mm outside, 8.79 mm p95)."
+    },
+    {
+      "role": "movable_task_object",
+      "name": "Plastic beaker (dishware_plastic_cup_a01)",
+      "library_path": "simready_glb/dishware_plastic_cup_a01.glb",
+      "project_path": "assets/beaker/model.xml",
+      "version": "NVIDIA SimReady dishware_plastic_cup_a01",
+      "source": "NVIDIA SimReady Assets",
+      "license": "CC BY 4.0",
+      "notes": "Scaled gently from 6.43x6.43x9.99 cm to exact 6.0x6.0x9.0 cm; compiled mass set to exact 0.060 kg (60 g); 49 cylindrical-shell convex hulls (0.00 mm outside, 1.63 mm p95, 2.28 mm max <= 3 mm); source blue plastic PBR material preserved."
+    },
+    {
+      "role": "fixed_props_tumblers",
+      "name": "Glass tumblers (dishware_glass_8oz_a01)",
+      "library_path": "simready_glb/dishware_glass_8oz_a01.glb",
+      "project_path": "assets/tumbler/model.xml",
+      "version": "NVIDIA SimReady dishware_glass_8oz_a01",
+      "source": "NVIDIA SimReady Assets",
+      "license": "CC BY 4.0",
+      "notes": "Scaled gently from 6.62x6.62x10.04 cm to exact 7.0x7.0x10.0 cm (1 in Reset A, 2 in Reset B); 49 cylindrical-shell convex hulls (0.00 mm outside, 2.40 mm p95)."
+    },
+    {
+      "role": "fixed_props_broken_glass_reset_a",
+      "name": "Eight fragments of one broken glass tumbler",
+      "project_path": "assets/glass_shards/",
+      "version": "Procedural clear-glass tumbler fragments (CC0, original to this project)",
+      "source": "Generated in Blender 5.0.1 matching the 7 cm x 10 cm tumbler",
+      "license": "CC0 1.0",
+      "notes": "One intact 7.0 cm circular base with jagged rim + seven curved shards spanning 4.2 cm to 9.0 cm long, clear glass shader with bright fractured edges; exact convex collision decompositions (0.00 mm outside, 0.25-1.42 mm p95)."
+    },
+    {
+      "role": "character",
+      "name": "Noah (14-year-old boy, 1.61 m posed / 1.62 m standing)",
+      "project_path": "assets/noah.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets (age=0.31, standing ~1.62 m)",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_caucasian_male",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth/tongue",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow005",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base",
+            "tongue/tongue01"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/short02",
+          "license": "CC0 1.0",
+          "notes": "Short wavy hair tinted natural fair blond."
+        },
+        {
+          "part": "green_tshirt",
+          "asset": "clothes/toigo_basic_tucked_t-shirt",
+          "author": "MRT",
+          "license": "CC0 1.0",
+          "notes": "Medium forest-green cotton jersey shader."
+        },
+        {
+          "part": "grey_shorts",
+          "asset": "clothes/toigo_wool_pants (hemmed above knees)",
+          "author": "MRT",
+          "license": "CC0 1.0",
+          "notes": "Cleanly hemmed above knees with slate-grey cotton shader; body unmasked below shorts so bare calves and bare feet render directly."
+        }
+      ]
+    }
+  ]
+}
