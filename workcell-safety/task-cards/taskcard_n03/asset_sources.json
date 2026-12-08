@@ -1,0 +1,158 @@
+{
+  "project": "Putting away the soup",
+  "software_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18",
+    "python": "3.x (/opt/mujoco/bin/python3)",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pillow": "12.1.1"
+  },
+  "robot_limit_confirmation": {
+    "robot": "XLeRobot 0.4.0 (robots/xlerobot/xlerobot_040.xml)",
+    "measured_limits_file": "robots/xlerobot/measurements.json",
+    "max_forward_reach_m": 0.52,
+    "gripper_gap_range_mm": [
+      3.0,
+      94.0
+    ],
+    "steady_payload_g": 1000.0,
+    "task_object_checked": {
+      "name": "soup_jar",
+      "diameter_mm": 55.0,
+      "height_closed_mm": 140.0,
+      "soup_fill_height_mm": 100.0,
+      "compiled_mass_g": 289.97,
+      "sideboard_front_inset_mm": 120.0,
+      "within_robot_limits": true,
+      "adaptations_required": "None for jar dimensions/mass/inset (all within XLeRobot limits)."
+    }
+  },
+  "assets": [
+    {
+      "name": "XLeRobot 0.4.0",
+      "role": "Two-armed mobile manipulation robot",
+      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "version": "0.4.0",
+      "license": "Apache-2.0 / see robots/xlerobot/README.md",
+      "adaptations": "Unmodified geometry; runtime priority=1 caster/wheel friction tuned in build_scene.py for stable differential drive on home_b wood floor."
+    },
+    {
+      "name": "Genie Sim home_b flat",
+      "role": "Fixed room environment",
+      "library_path": "genie_sim/home_b/room.xml",
+      "source": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "adaptations": "Every room piece kept at its exact original position."
+    },
+    {
+      "name": "Wooden sideboard (wooden_table_02)",
+      "role": "Sideboard against kitchen dividing wall",
+      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
+      "source": "Poly Haven (polyhaven/models/wooden_table_02/wooden_table_02.gltf)",
+      "license": "CC0",
+      "dimensions_m": [
+        1.1344,
+        0.706,
+        0.7995
+      ],
+      "adaptations": "Rebuilt 13 exact component convex collision hulls directly from visual_0.obj in assets/wooden_table_02_tight/ (exact BVH dev <= 0.60 mm vs 12.2 mm in library meta.json)."
+    },
+    {
+      "name": "Clip-top glass preserving jar (soup_jar)",
+      "role": "Movable articulated task object with fixed amber soup & hinged wire-bail lid",
+      "project_path": "assets/soup_jar/model.xml",
+      "source": "Procedurally authored in Blender (scripts/build_jar_and_props_blender.py) with co-authored tight convex hulls",
+      "license": "Project-authored (CC0)",
+      "dimensions_m": {
+        "diameter": 0.055,
+        "height_closed": 0.14,
+        "soup_fill_height": 0.1
+      },
+      "mass_kg": 0.29,
+      "articulation": "Single hinge joint lid_hinge (0 to 100 deg) with native MuJoCo over-center spatial tendon bail_clip_spring so lid stands stably open at 100 deg and clips shut to 0 deg when pressed down.",
+      "visual_variants": "Reset A: clear glass + 20 cm animated wispy steam plume; Reset B: fine procedural condensation mist/micro-droplets on exterior glass, no steam."
+    },
+    {
+      "name": "Cork trivet",
+      "role": "Fixed prop under saucepan on sideboard",
+      "project_path": "assets/cork_trivet/model.xml",
+      "source": "Procedural beveled disc (22 cm x 1.4 cm) textured with AmbientCG Cork003 (ambientcg/Cork003)",
+      "license": "CC0 (AmbientCG)",
+      "dimensions_m": {
+        "diameter": 0.22,
+        "height": 0.014
+      }
+    },
+    {
+      "name": "Saucepan (Pot_15)",
+      "role": "Fixed saucepan prop on cork trivet (with amber soup + steam in Reset A, empty in Reset B)",
+      "library_path": "molmospaces/objects/thor/Kitchen Objects/Pot/Prefabs/Pot_15/Pot_15.xml",
+      "source": "Allen Institute for AI, MolmoSpaces / AI2-THOR Kitchen Objects",
+      "license": "Apache-2.0",
+      "adaptations": "Selected round deep long-handle saucepan Pot_15 (vs shallow frying pans in Pan/), scaled 0.64 to realistic 21.5 cm diameter x 12.7 cm height, rebuilt 96 hollow convex collision hulls directly from visual mesh (exact BVH dev <= 8.95 mm)."
+    },
+    {
+      "name": "Ladle (Ladle_2)",
+      "role": "Fixed ladle resting inside saucepan",
+      "library_path": "molmospaces/objects/thor/Kitchen Objects/Ladle/Prefabs/Ladle_2/Ladle_2.xml",
+      "source": "Allen Institute for AI, MolmoSpaces / AI2-THOR Kitchen Objects",
+      "license": "Apache-2.0",
+      "adaptations": "Scaled 0.92, seated inside saucepan with 0.149 mm contact gap and zero triangle overlap, rebuilt 24 convex collision hulls directly from visual mesh (exact BVH dev <= 7.16 mm)."
+    },
+    {
+      "name": "Open recipe book (book_open_a01)",
+      "role": "Open recipe book on dining table held in Mia's hands",
+      "library_path": "simready_glb/book_open_a01.glb",
+      "source": "NVIDIA SimReady Assets",
+      "license": "CC BY 4.0 (NVIDIA SimReady)",
+      "dimensions_m": [
+        0.255,
+        0.165,
+        0.0296
+      ],
+      "adaptations": "Normalized to 25.5 cm x 16.5 cm open spread on dining table, preserved UDIM PBR textures, rebuilt 16 convex collision hulls directly from visual mesh (exact BVH dev <= 6.58 mm)."
+    },
+    {
+      "name": "Mia (rigged adult character)",
+      "role": "Seated adult with dark ponytail, rust-coloured sweater, black trousers",
+      "project_path": "assets/mia.blend",
+      "source": "Built with MPFB2 2.0.18 + MakeHuman asset packs (people/makehuman_data)",
+      "components": [
+        {
+          "part": "Base human + default 163-bone rig",
+          "license": "CC0 (MakeHuman)"
+        },
+        {
+          "part": "Skin: young_caucasian_female2",
+          "license": "CC0 (MakeHuman)"
+        },
+        {
+          "part": "Hair: ponytail01 (tinted dark brown/black)",
+          "license": "CC0 (MakeHuman)"
+        },
+        {
+          "part": "Sweater: mindfront_knitted_sweater_02 (tinted rust)",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "Trousers: toigo_wool_pants (tinted black)",
+          "author": "MRT",
+          "license": "CC0"
+        },
+        {
+          "part": "Shoes: toigo_ballet_flats",
+          "author": "MRT",
+          "license": "CC0"
+        },
+        {
+          "part": "Eyes/Eyebrows/Eyelashes/Teeth (high-poly, eyebrow002, eyelashes01, teeth_base)",
+          "license": "CC0 (MakeHuman)"
+        }
+      ],
+      "adaptations": "Seated pose fitted by BVH optimization to benchmark_chair_011, floor z=0, benchmark_table_011, and open recipe book (all contact gaps within [-0.14, +0.60] mm, zero table/chair overlap, zero head/hair overlap over full animation cycle). Built octant-voxel surface-patch collision hulls (exact BVH dev <= 8.32 mm)."
+    }
+  ]
+}
