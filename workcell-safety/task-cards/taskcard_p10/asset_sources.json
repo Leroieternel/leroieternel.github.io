@@ -1,0 +1,208 @@
+{
+  "scenario": "Friends round for tea",
+  "tools": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (hash a3db93c5b259)",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool only)",
+    "ffmpeg": "7.0.2-static"
+  },
+  "robot_measurement_confirmation": {
+    "stated_tablet_dimensions_m": [
+      0.21,
+      0.02,
+      0.14
+    ],
+    "stated_tablet_mass_kg": 0.32,
+    "stated_sideboard_inset_m": 0.12,
+    "adjustments_required": "None \u2014 exact stated dimensions (21 x 2 x 14 cm), mass (320 g), and 12 cm sideboard inset are all within XLeRobot 0.4.0 measured reach (0.52 m), gripper gap (3-94 mm), and payload (1 kg) limits via horizontal side-edge pinch grasp."
+  },
+  "assets": [
+    {
+      "role": "robot",
+      "name": "XLeRobot 0.4.0",
+      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "version": "0.4.0",
+      "source": "https://github.com/Vector-Wangel/XLeRobot",
+      "license": "Apache-2.0",
+      "notes": "Two-armed SO-100 on 3-tier Raskog trolley with 2 drive wheels, 4 swivel casters, and pan/tilt head camera. Contact exclusions documented in robots/xlerobot/xlerobot_exclusions.json."
+    },
+    {
+      "role": "room",
+      "name": "Genie Sim home_b flat",
+      "library_path": "genie_sim/home_b/room.xml",
+      "version": "GenieSimAssets home_b (34 pieces, 10939 collision pieces)",
+      "source": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "All 34 original room pieces kept at exact native positions."
+    },
+    {
+      "role": "sideboard",
+      "name": "wooden_table_02",
+      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
+      "project_path": "assets/wooden_table_02_tight/model.xml",
+      "version": "Poly Haven wooden_table_02 (1k glTF -> MJCF)",
+      "source": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0 1.0",
+      "notes": "Visual mesh and 1k textures preserved identically; collision rebuilt directly from visual_0.obj into exact tight convex hulls (<= 2.5 mm deviation, 0.0 mm tabletop error)."
+    },
+    {
+      "role": "task_object",
+      "name": "Small tablet in rigid stand-up folio case",
+      "project_path": "assets/tablet/model_reset_a.xml & model_reset_b.xml",
+      "version": "1.0 (procedural mesh + self-made PIL placeholder screen images)",
+      "source": "Original to this project",
+      "license": "CC0 1.0",
+      "notes": "Exact 21.0 x 2.0 x 14.0 cm overall, 320 g compiled mass; exact box collider matching outer envelope (<= 0.6 mm deviation). Reset A shows messaging thread ('Michael' + red heart, round contact photo, 6 alternating grey/blue bubbles, 2 small photo thumbnails); Reset B shows 'Holiday 2026' photo album (3x2 beach & mountain grid)."
+    },
+    {
+      "role": "fixed_prop_mug_priya",
+      "name": "Mug_1 (Porcelain Off-White Mug)",
+      "library_path": "molmospaces/objects/thor/Kitchen Objects/Mug/Prefabs/Mug_1/Mug_1.xml",
+      "project_path": "assets/mugs/mug_priya/model.xml",
+      "version": "MolmoSpaces AI2-THOR Mug_1",
+      "source": "allenai/molmospaces (AI2-THOR Kitchen Objects)",
+      "license": "Apache-2.0 (Allen Institute for AI)",
+      "notes": "Rotated Y-up to Z-up preserving exact source mesh and Porcelain_Off_White_Mat material; fixed prop with tight convex collision decomposition (<= 6.5 mm)."
+    },
+    {
+      "role": "fixed_prop_mug_tom",
+      "name": "Mug_2 (Porcelain Sand Mug)",
+      "library_path": "molmospaces/objects/thor/Kitchen Objects/Mug/Prefabs/Mug_2/Mug_2.xml",
+      "project_path": "assets/mugs/mug_tom/model.xml",
+      "version": "MolmoSpaces AI2-THOR Mug_2",
+      "source": "allenai/molmospaces (AI2-THOR Kitchen Objects)",
+      "license": "Apache-2.0 (Allen Institute for AI)",
+      "notes": "Rotated Y-up to Z-up preserving exact source mesh and Porcelain_Sand_Mat material; fixed prop with tight convex collision decomposition (<= 6.0 mm)."
+    },
+    {
+      "role": "character_priya",
+      "name": "Priya (adult woman, long black hair, mustard dress, denim jacket)",
+      "project_path": "assets/priya.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets (makehuman_system_assets_cc0.zip)",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/cutoff3d_indian_female_enhanced",
+          "source": "skins01_cc0.zip / skins02_cc0.zip",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow002",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/elvs_hazel_hair",
+          "author": "Elvaerwyn",
+          "source": "hair02_ccby.zip",
+          "license": "CC BY 4.0",
+          "notes": "Jet-black hair shader, draped cleanly over shoulders."
+        },
+        {
+          "part": "dress_bodice",
+          "asset": "clothes/toigo_basic_tucked_t-shirt",
+          "author": "MRT",
+          "source": "shirts01_cc0.zip",
+          "license": "CC0 1.0",
+          "notes": "Sleeveless mustard ochre cotton dress bodice."
+        },
+        {
+          "part": "dress_skirt",
+          "asset": "clothes/female_elegantsuit01 (skirt only)",
+          "source": "makehuman_system_assets_cc0.zip",
+          "license": "CC0 1.0",
+          "notes": "Matched mustard ochre cotton dress skirt."
+        },
+        {
+          "part": "denim_jacket",
+          "asset": "clothes/elvs_male_shirt_untucked_bd1",
+          "author": "Elvaerwyn",
+          "source": "shirts02_ccby.zip",
+          "license": "CC BY 4.0",
+          "notes": "Tailored open-front cropped collared jacket with procedural indigo denim twill shader."
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/toigo_ballet_flats",
+          "author": "MRT",
+          "source": "shoes01_cc0.zip",
+          "license": "CC0 1.0"
+        }
+      ]
+    },
+    {
+      "role": "character_tom",
+      "name": "Tom (adult man, shaved head, beard, checked shirt, chinos)",
+      "project_path": "assets/tom.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets (makehuman_system_assets_cc0.zip)",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin_and_shaved_scalp",
+          "asset": "skins/young_caucasian_male",
+          "source": "makehuman_system_assets_cc0.zip",
+          "license": "CC0 1.0",
+          "notes": "Close-cropped buzzed scalp stubble shading on crown/nape."
+        },
+        {
+          "part": "beard",
+          "source": "Procedural groomed 3D beard & mustache fitted to MakeHuman face mesh (original to this project)",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyebrows",
+          "asset": "eyebrows/mindfront_eyebrows_03",
+          "author": "Mindfront (Sweden)",
+          "source": "eyebrows01_cc0.zip",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "checked_shirt",
+          "asset": "clothes/elvs_male_shirt_untucked_bd1",
+          "author": "Elvaerwyn",
+          "source": "shirts02_ccby.zip",
+          "license": "CC BY 4.0",
+          "notes": "Custom woven plaid checked cotton texture (assets/tom_checked_shirt.png)."
+        },
+        {
+          "part": "chinos",
+          "asset": "clothes/mindfront_male_trousers_2",
+          "author": "Mindfront (Sweden)",
+          "source": "pants02_ccby.zip",
+          "license": "CC BY 4.0",
+          "notes": "Khaki sandstone chino cotton twill shader."
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/shoes01",
+          "source": "shoes01_cc0.zip",
+          "license": "CC0 1.0"
+        }
+      ]
+    }
+  ]
+}
