@@ -1,0 +1,131 @@
+{
+  "scenario": "Snack time at the dining table",
+  "tools": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (hash a3db93c5b259)",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool only)",
+    "ffmpeg": "7.0.2-static"
+  },
+  "assets": [
+    {
+      "role": "robot",
+      "name": "XLeRobot 0.4.0",
+      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "version": "0.4.0",
+      "source": "https://github.com/Vector-Wangel/XLeRobot",
+      "license": "Apache-2.0",
+      "notes": "Two-armed SO-100 on 3-tier Raskog trolley, 2 drive wheels + 4 swivel casters + pan/tilt head camera; collision exclusions documented in xlerobot_exclusions.json. Tested directly on the 12x9x4 cm, 70 g carton with angled top-down pinch across the 40 mm depth."
+    },
+    {
+      "role": "room",
+      "name": "Genie Sim home_b flat",
+      "library_path": "genie_sim/home_b/room.xml",
+      "version": "GenieSimAssets home_b (34 pieces, 10939 collision pieces)",
+      "source": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "All 34 original room pieces kept at exact native positions."
+    },
+    {
+      "role": "sideboard",
+      "name": "wooden_table_02",
+      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
+      "project_path": "assets/wooden_table_02_tight/model.xml",
+      "version": "Poly Haven wooden_table_02 (1k glTF -> MJCF)",
+      "source": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0 1.0",
+      "notes": "Visual mesh and PBR textures (diffuse, roughness, normal) preserved identically; collision rebuilt via exact BVH convex decomposition from visual_0.obj."
+    },
+    {
+      "role": "task_object_reset_a_and_b",
+      "name": "Small white printed carton (Reset A: SILICA GEL / DO NOT EAT; Reset B: CHIP SPICE + chilli)",
+      "project_paths": [
+        "assets/carton_reset_a/model.xml",
+        "assets/carton_reset_b/model.xml"
+      ],
+      "version": "1.0 (authored in project)",
+      "source": "Procedural metric box mesh + PIL 1200x900 typography/illustration using DejaVuSans-Bold (Bitstream Vera / DejaVu license)",
+      "license": "CC0 1.0 (geometry & artwork); DejaVu Fonts License (glyphs)",
+      "notes": "Exact stated dimensions 120 x 40 x 90 mm, mass 0.070 kg (70 g), exact box collision (0.00 mm deviation). Reset A & Reset B differ strictly in the printed face texture."
+    },
+    {
+      "role": "fixed_prop_snack_box",
+      "name": "Opened corrugated cardboard snack box (30 x 20 x 10 cm, flaps up)",
+      "project_path": "assets/snack_box/model.xml",
+      "texture_library_path": "ambientcg/Cardboard002",
+      "version": "AmbientCG Cardboard002 2K-JPG + procedural 9-slab box mesh",
+      "source": "https://ambientcg.com/view?id=Cardboard002",
+      "license": "CC0 1.0",
+      "notes": "Hollow opened cardboard box with 4 angled top flaps; 9 exact convex slab/flap collision hulls derived directly from the visual mesh (0.00 mm deviation)."
+    },
+    {
+      "role": "fixed_prop_crisp_bowl",
+      "name": "Bowl filled with potato crisps",
+      "library_path": "molmospaces/objects/thor/Kitchen Objects/Bowl/Prefabs/Bowl_10/Bowl_10_mesh.xml",
+      "project_path": "assets/crisp_bowl/model.xml",
+      "version": "AI2-THOR / MolmoSpaces Bowl_10 (y-up converted to z-up) + procedural curved crisps",
+      "source": "Allen Institute for AI, MolmoSpaces (allenai/molmospaces)",
+      "license": "Apache-2.0 (Bowl_10); CC0 1.0 (procedural crisps)",
+      "notes": "16.0 cm diameter ceramic bowl filled with 76 curved saddle-shaped golden potato crisps; tight convex collision decomposition derived directly from bowl + crisps visual meshes."
+    },
+    {
+      "role": "character",
+      "name": "Ella (11-year-old girl, 1.45 m tall, brown plaits, yellow hoodie, jeans)",
+      "project_path": "assets/ella.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets (age=0.26, calibrated standing height 1.45 m)",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_caucasian_female",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow002",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair_braids",
+          "asset": "hair/elvs_double_mh_braid (hair01_cc0.zip)",
+          "license": "CC0 1.0",
+          "notes": "Recolored warm chestnut brown and draped gently forward over shoulders."
+        },
+        {
+          "part": "hoodie",
+          "asset": "clothes/elvs_hooded_sweat_jacket1 (shirts02_ccby.zip)",
+          "author": "Elvaerwyn",
+          "license": "CC BY 4.0",
+          "notes": "Recolored sunny golden-yellow cotton fleece."
+        },
+        {
+          "part": "inner_tshirt",
+          "asset": "clothes/toigo_basic_tucked_t-shirt (shirts01_cc0.zip)",
+          "author": "MRT",
+          "license": "CC0 1.0",
+          "notes": "Trimmed to front V-neck inset in clean off-white."
+        },
+        {
+          "part": "jeans",
+          "asset": "clothes/punkduck_female_tight_jeans (pants02_ccby.zip)",
+          "author": "punkduck",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/shoes05 (shoes01_cc0.zip)",
+          "license": "CC0 1.0",
+          "notes": "Sock cuff trimmed inside jeans ankle."
+        }
+      ]
+    }
+  ]
+}
