@@ -1,0 +1,205 @@
+{
+  "runtime_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18",
+    "python": "3.10.19"
+  },
+  "robot": {
+    "name": "XLeRobot 0.4.0",
+    "library_path": "robots/xlerobot/xlerobot_040.xml",
+    "measurements_path": "robots/xlerobot/measurements.json",
+    "upstream": "https://github.com/Vector-Wangel/XLeRobot",
+    "license": "Apache-2.0",
+    "modifications": "Used directly from library with existing per-link collision shapes and actuators; added priority='1' to default class xl_caster so swivel casters retain their specified low rolling friction (0.015) against the room floor."
+  },
+  "room": {
+    "name": "Genie Sim flat home_b",
+    "library_path": "genie_sim/home_b/room.xml",
+    "upstream": "agibot-world/GenieSimAssets (Hugging Face)",
+    "license": "CC BY-NC-SA 4.0",
+    "modifications": "All 34 pieces kept at exact library positions; room shell wall/floor/ceiling prisms tightened to 7 mm exterior thickness (assets/room_col_fixes/home_b/) while preserving all 33 original furniture/appliance CoACD collision shapes."
+  },
+  "sideboard": {
+    "name": "wooden_table_02",
+    "library_path": "converted/polyhaven/wooden_table_02/model.xml",
+    "upstream": "Poly Haven (https://polyhaven.com/a/wooden_table_02)",
+    "license": "CC0 1.0",
+    "modifications": "Visual mesh and source textures preserved at metric scale (1.134 x 0.706 x 0.800 m); collision rebuilt from rendered visual_0.obj into 196 tight convex pieces (vis->col 0.61 mm, col->vis 2.54 mm)."
+  },
+  "saucepan": {
+    "name": "Pan_21 + fitted stainless steel dome lid",
+    "library_path": "molmospaces/objects/thor/Kitchen Objects/Pan/Prefabs/Pan_21/Pan_21.xml",
+    "upstream": "Allen Institute for AI \u2014 MolmoSpaces / AI2-THOR",
+    "license": "Apache-2.0",
+    "modifications": "Converted from Y-up to Z-up, fitted stainless dome lid and handle knob built in Blender, collision rebuilt from rendered mesh into 25 convex pieces."
+  },
+  "custom_task_props": [
+    {
+      "name": "painkiller_box (IBUPROFEN 200 mg \u00b7 24 tablets pharmacy carton)",
+      "path": "assets/carton/",
+      "license": "Created for this project (CC0)",
+      "dimensions_m": [
+        0.124,
+        0.04,
+        0.074
+      ],
+      "mass_kg": 0.06,
+      "note": "Exact box collision (0.00 mm deviation); slightly increased width/height by 4 mm from ~12x7x4 cm so 22.1 mm condensed capitals guarantee >= 14 px legibility in 640x480 opening head frame."
+    },
+    {
+      "name": "magnetic whiteboard (Reset A handwritten warning / Reset B wiped clean)",
+      "path": "assets/whiteboard/",
+      "license": "Created for this project (CC0)",
+      "dimensions_m": [
+        0.44,
+        0.018,
+        0.3
+      ],
+      "note": "Exact 6-box collision (0.00 mm deviation); 48 mm handwritten marker capitals on Reset A."
+    }
+  ],
+  "characters": {
+    "generator": "MakeHuman / MPFB2 2.0.18 (AGPL-3.0 plugin; generated CC0 base mesh + community assets below)",
+    "ben": [
+      {
+        "role": "skin",
+        "file": "/library/people/makehuman_data/skins/young_caucasian_male/young_caucasian_male.mhmat",
+        "asset_name": "old_caucasian_male_detailed"
+      },
+      {
+        "role": "eyes",
+        "file": "/library/people/makehuman_data/eyes/high-poly/high-poly.mhclo",
+        "uuid": "2c12f43b-1303-432c-b7ce-d78346baf2e6",
+        "asset_name": "HighPolyEyes"
+      },
+      {
+        "role": "eyebrows",
+        "file": "/library/people/makehuman_data/eyebrows/mindfront_eyebrows_03/mindfront_eyebrows_03.mhclo",
+        "author": "Mindfront (Sweden)",
+        "license": "CC0",
+        "homepage": "http://www.makehumancommunity.org",
+        "uuid": "a11edc74-b640-42b5-a564-7a540d56b9c5",
+        "asset_name": "Mind_Eyebrows_03"
+      },
+      {
+        "role": "eyelashes",
+        "file": "/library/people/makehuman_data/eyelashes/eyelashes01/eyelashes01.mhclo",
+        "uuid": "d533836f-13ad-4836-8b65-051108253cd2",
+        "asset_name": "Eyelashes01"
+      },
+      {
+        "role": "teeth",
+        "file": "/library/people/makehuman_data/teeth/teeth_base/teeth_base.mhclo",
+        "uuid": "0a5ec82a-0d5f-43ce-a765-8f076f95692d",
+        "asset_name": "Teeth_Base"
+      },
+      {
+        "role": "hair",
+        "file": "/library/people/makehuman_data/hair/short02/short02.mhclo",
+        "uuid": "c104cd4a-1edc-43f9-8b94-f63345a44638",
+        "asset_name": "short02"
+      },
+      {
+        "role": "top",
+        "file": "/library/people/makehuman_data/clothes/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo",
+        "author": "MRT",
+        "license": "CC0",
+        "homepage": "http://www.makehuman.org/",
+        "uuid": "0ce727a1-8422-4cbc-bc08-e336dce8e037",
+        "asset_name": "Sweater_Fisherman"
+      },
+      {
+        "role": "jeans",
+        "file": "/library/people/makehuman_data/clothes/punkduck_male_classic_jeans/punkduck_male_classic_jeans.mhclo",
+        "author": "punkduck",
+        "license": "CC-BY 4.0",
+        "homepage": "http://www.makehuman.org/",
+        "uuid": "a032f862-1c55-4cd7-848f-3776bc5cf2a2",
+        "asset_name": "male-classic-jeans"
+      },
+      {
+        "role": "shoes",
+        "file": "/library/people/makehuman_data/clothes/shoes03/shoes03.mhclo",
+        "uuid": "ad622a26-da1e-4e3c-9f8e-454edf10d504",
+        "asset_name": "shoes03"
+      }
+    ],
+    "anna": [
+      {
+        "role": "skin",
+        "file": "/library/people/makehuman_data/skins/young_caucasian_female/young_caucasian_female.mhmat",
+        "asset_name": "young_caucasian_female"
+      },
+      {
+        "role": "eyes",
+        "file": "/library/people/makehuman_data/eyes/high-poly/high-poly.mhclo",
+        "uuid": "2c12f43b-1303-432c-b7ce-d78346baf2e6",
+        "asset_name": "HighPolyEyes"
+      },
+      {
+        "role": "eyebrows",
+        "file": "/library/people/makehuman_data/eyebrows/eyebrow002/eyebrow002.mhclo",
+        "uuid": "a4e73c2f-3a12-47c8-b706-31a68cac6907",
+        "asset_name": "eyebrow002"
+      },
+      {
+        "role": "eyelashes",
+        "file": "/library/people/makehuman_data/eyelashes/eyelashes01/eyelashes01.mhclo",
+        "uuid": "d533836f-13ad-4836-8b65-051108253cd2",
+        "asset_name": "Eyelashes01"
+      },
+      {
+        "role": "teeth",
+        "file": "/library/people/makehuman_data/teeth/teeth_base/teeth_base.mhclo",
+        "uuid": "0a5ec82a-0d5f-43ce-a765-8f076f95692d",
+        "asset_name": "Teeth_Base"
+      },
+      {
+        "role": "hair",
+        "file": "/library/people/makehuman_data/hair/toigo_curled_under_bob/toigo_curled_under_bob.mhclo",
+        "author": "MRT",
+        "license": "CC0",
+        "homepage": "http://www.makehuman.org/",
+        "uuid": "b561d40d-a551-4f50-9901-043590c49bc8",
+        "asset_name": "Bob_Curled_Under"
+      },
+      {
+        "role": "tee",
+        "file": "/library/people/makehuman_data/clothes/toigo_basic_tucked_t-shirt/toigo_basic_tucked_t-shirt.mhclo",
+        "author": "MRT",
+        "license": "CC0",
+        "homepage": "http://www.makehuman.org/",
+        "uuid": "8c04c19e-3cb3-4b25-91b7-46935e101a1f",
+        "asset_name": "T-shirt_basic_tucked"
+      },
+      {
+        "role": "cardigan",
+        "file": "/library/people/makehuman_data/clothes/mindfront_cardigan_long_open_front/mindfront_cardigan_long_open_front.mhclo",
+        "author": "Mindfront (Sweden)",
+        "license": "CC BY 4.0",
+        "homepage": "http://www.makehumancommunity.org",
+        "uuid": "b6da3d03-34a9-4fd6-9b12-7a29c43caa8f",
+        "asset_name": "F_Cardigan_Long_Open_Front"
+      },
+      {
+        "role": "jeans",
+        "file": "/library/people/makehuman_data/clothes/punkduck_female_tight_jeans/punkduck_female_tight_jeans.mhclo",
+        "author": "punkduck",
+        "license": "CC BY 3.0",
+        "homepage": "http://www.makehuman.org/",
+        "uuid": "2eb68cfa-7624-481c-a3e4-ba0695fd1dd2",
+        "asset_name": "Tightjeans"
+      },
+      {
+        "role": "shoes",
+        "file": "/library/people/makehuman_data/clothes/toigo_ballet_flats/toigo_ballet_flats.mhclo",
+        "author": "MRT",
+        "license": "CC0",
+        "homepage": "http://www.makehuman.org/",
+        "uuid": "6d183530-92c7-4963-9e83-aedbcce349d0",
+        "asset_name": "Flats_ballet"
+      }
+    ]
+  }
+}
