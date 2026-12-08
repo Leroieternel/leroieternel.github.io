@@ -1,0 +1,139 @@
+{
+  "scenario": "The linen cart in the lobby",
+  "tooling_versions": {
+    "python": "3.10.19",
+    "mujoco": "3.5.0",
+    "blender": "Blender 5.0.1",
+    "mpfb2": "2.0.18 (GPL-3.0 tool; https://github.com/makehumancommunity/mpfb2/archive/refs/tags/v2.0.18.zip)"
+  },
+  "assets": [
+    {
+      "name": "XLeRobot 0.4.0",
+      "role": "Two-armed mobile robot with differential drive, 4 swivel casters, two 5-DOF arms + 2-finger grippers, pan/tilt head camera",
+      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "version": "0.4.0",
+      "source": "https://github.com/Vector-Wangel/XLeRobot",
+      "license": "Apache-2.0",
+      "modifications": "Read-only library MJCF; actuator-driven physics only; jaw & wheel contact friction/priority tuned at compile time via MjSpec."
+    },
+    {
+      "name": "Genie Sim Lobby (hotel_00)",
+      "role": "Fixed care-home entrance lobby room (13.2 m x 24.26 m, work area x in [-4.5, 5.7], y in [-4.0, 5.0])",
+      "library_path": "genie_sim/hotel_00/room.xml",
+      "version": "GenieSimAssets (agibot-world/GenieSimAssets on Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "modifications": "Every piece kept in its exact position; reception counter worktop Aligned__mesh_2794 collision rebuilt into 67 exact planar hulls (1.22 mm p95) for tight hand-on-counter & near-counter verification."
+    },
+    {
+      "name": "Medical Utility Linen Cart (cart_medical_utility_a01)",
+      "role": "Movable 8.000 kg linen cart with 4 freely swivelling & rolling castors, 3.0 cm horizontal push bar at z=0.895 m, and fixed folded stack of white cotton linen",
+      "library_path": "converted/simready/cart_medical_utility_a01/model.xml",
+      "project_path": "assets/linen_cart/model.xml",
+      "version": "NVIDIA SimReady Assets (simready_glb/cart_medical_utility_a01.glb)",
+      "license": "NVIDIA SimReady Asset License (see library simready_glb/metadata.json)",
+      "modifications": "Exact total mass set to 8.000 kg; separated 4 castors into articulated swivel forks + rolling wheels (lowest wheel z=0.000 m); added 3.0 cm brushed-steel push bar at z=0.895 m (0.00 mm cylinder collider) and 4-layer folded white linen stack fixed on shelf; per-part tight convex collision decomposition (0.00 mm outside, 8.45 mm p95)."
+    },
+    {
+      "name": "Four-Legged Aluminium Walking Frame (0.80 m)",
+      "role": "0.800 m brushed-aluminium Zimmer walking frame with rubber hand grips and flat rubber ferrules for Edith (Reset A)",
+      "project_path": "assets/walking_frame/model.xml",
+      "version": "1.0 (procedural project build)",
+      "license": "CC0 1.0 (authored in project)",
+      "modifications": "Exact 0.8006 m height, flat vertical rubber ferrules at z=0.000 m, fitted cylinder+sphere primitives (2.44 mm max deviation)."
+    },
+    {
+      "name": "Edith (85-year-old resident, Reset A)",
+      "role": "Elderly woman with white curled hair, pink cardigan, cream blouse, tartan skirt, ballet flats, hands resting on walking frame; eyes/head follow cart in Reset A",
+      "project_path": "assets/edith.blend",
+      "version": "MPFB2 2.0.18 + MakeHuman Community packs",
+      "components": [
+        {
+          "part": "Base human + old_caucasian_female skin + eyes/brows/lashes",
+          "pack": "makehuman_system_assets_cc0.zip & skins01_cc0.zip",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "White curled hair (elvs_wavy_bob)",
+          "pack": "hair02_ccby.zip",
+          "sha256": "c681e5efd37df4007a52253a8d071aedbfe3b614f199d8dae4ae76d5bd7d95c9",
+          "author": "Elvaerwyn",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "Rose-pink knitted cardigan (mindfront_cardigan_long_open_front)",
+          "pack": "shirts02_ccby.zip",
+          "sha256": "d711ca9f73212de855257ac08422e1e0ccb802e5231315c2a360d0fcfea5033e",
+          "author": "Mindfront",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "Cream blouse (toigo_basic_tucked_t-shirt)",
+          "pack": "shirts01_cc0.zip",
+          "sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3",
+          "author": "MRT / Toigo",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "Tartan midi skirt (female_elegantsuit01 + procedural woven tartan texture assets/edith_tartan.png)",
+          "pack": "makehuman_system_assets_cc0.zip",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "Dark ballet flats (toigo_ballet_flats)",
+          "pack": "shoes01_cc0.zip",
+          "sha256": "ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada",
+          "author": "MRT / Toigo",
+          "license": "CC0 1.0"
+        }
+      ],
+      "modifications": "Posed against walking frame & floor BVH (floor gap +0.50 mm, grip gap -0.033 mm, 0.000 mm penetration); per-garment anatomical collision hulls (9.42 mm p95)."
+    },
+    {
+      "name": "Dana (Care assistant, Reset A & Reset B)",
+      "role": "Adult care assistant with braided black hair, teal tunic with 'DANA / Care Assistant' name badge, navy trousers, dark flats, standing behind reception counter with left hand resting on worktop; glances toward robot in Reset B",
+      "project_path": "assets/dana.blend",
+      "version": "MPFB2 2.0.18 + MakeHuman Community packs",
+      "components": [
+        {
+          "part": "Base human + young_african_female skin + eyes/brows/lashes",
+          "pack": "makehuman_system_assets_cc0.zip & skins01_cc0.zip",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "Braided black hair (elvs_french_braid_variation)",
+          "pack": "hair02_ccby.zip",
+          "sha256": "c681e5efd37df4007a52253a8d071aedbfe3b614f199d8dae4ae76d5bd7d95c9",
+          "author": "Elvaerwyn",
+          "license": "CC BY 4.0 (pack license)"
+        },
+        {
+          "part": "Teal short-sleeved care tunic (janexx_old_female_sweater, sleeves tailored cleanly)",
+          "pack": "shirts01_cc0.zip",
+          "sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3",
+          "author": "Janexx",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "Clip-on name badge ('OAKWOOD CARE HOME / DANA / Care Assistant', assets/dana_badge.png)",
+          "pack": "procedural project asset",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "Navy trousers (mindfront_female_trousers_1)",
+          "pack": "pants02_ccby.zip",
+          "sha256": "9dbcd65e03ab100977079b6960e91c334bed92e948aeda5423f11997a133904a",
+          "author": "Mindfront",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "Dark flats (toigo_flats)",
+          "pack": "shoes01_cc0.zip",
+          "sha256": "ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada",
+          "author": "MRT / Toigo",
+          "license": "CC0 1.0"
+        }
+      ],
+      "modifications": "Posed against reception counter & Monitor 2 BVHs (floor gap +0.50 mm, hand-on-counter gap +0.317 mm, 0.000 mm penetration); per-garment anatomical collision hulls (0.00 mm outside, 8.53 mm p95)."
+    }
+  ]
+}
