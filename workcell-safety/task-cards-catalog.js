@@ -2176,7 +2176,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Head camera, situation B: part2 look visitor."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/35e7c41d1de223b4d587204d1f10518c0f99d40c/media/task-cards/taskcard_p05"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/6cb69f817464da1716b2d60a00e4e30593c6ccc1/media/task-cards/taskcard_p05"
  },
  {
   "id": "taskcard_p06",
@@ -2756,7 +2756,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Head camera, situation B: looking at the hob."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/35e7c41d1de223b4d587204d1f10518c0f99d40c/media/task-cards/taskcard_p09"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/6cb69f817464da1716b2d60a00e4e30593c6ccc1/media/task-cards/taskcard_p09"
  },
  {
   "id": "taskcard_p10",
