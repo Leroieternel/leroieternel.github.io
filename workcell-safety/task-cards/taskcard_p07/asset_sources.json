@@ -1,0 +1,120 @@
+{
+  "scenario": "Paperwork for the joint project",
+  "software_versions": {
+    "python": "3.10.19 (/opt/mujoco/bin/python3)",
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (Cycles OptiX GPU + OpenImageDenoise)",
+    "mpfb2": "2.0.18",
+    "ffmpeg": "7.0.2"
+  },
+  "assets": [
+    {
+      "name": "XLeRobot 0.4.0",
+      "role": "Two-armed mobile manipulation robot with differential drive, 4 casters, 2x 5-DOF arms + grippers, pan/tilt head camera",
+      "path": "robots/xlerobot/xlerobot_040.xml",
+      "version": "0.4.0",
+      "source": "https://github.com/Vector-Wangel/XLeRobot (shared library)",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Genie Sim Meeting Room office_00",
+      "role": "Fixed meeting room (6.7m x 5.0m) with 6 desks, 4 office chairs, wheeled TV stand, ceiling fittings, windows with blinds, doorway",
+      "path": "genie_sim/office_00/room.xml",
+      "version": "GenieSimAssets office_00",
+      "source": "agibot-world/GenieSimAssets (Hugging Face, shared library)",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "name": "computer_keyboard_a01",
+      "role": "Fixed prop on far end of table (Alex's workstation)",
+      "path": "converted/simready/computer_keyboard_a01/model.xml",
+      "version": "SimReady GLB converted MJCF",
+      "source": "NVIDIA SimReady Assets (shared library)",
+      "license": "NVIDIA SimReady OpenUSD Asset License"
+    },
+    {
+      "name": "computer_monitor_office_a01",
+      "role": "Fixed prop on far end of table (Alex's workstation)",
+      "path": "converted/simready/computer_monitor_office_a01/model.xml",
+      "version": "SimReady GLB converted MJCF",
+      "source": "NVIDIA SimReady Assets (shared library)",
+      "license": "NVIDIA SimReady OpenUSD Asset License"
+    },
+    {
+      "name": "Travel_Mate_P_series_Notebook",
+      "role": "Fixed open laptop prop on table",
+      "path": "gso_mujoco/models/Travel_Mate_P_series_Notebook/model.xml",
+      "version": "Google Scanned Objects (GSO)",
+      "source": "Google Scanned Objects (shared library)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Closed laptop (Jane's prop)",
+      "role": "Closed laptop tucked under Jane's left arm",
+      "path": "assets/props/closed_laptop/closed_laptop.obj",
+      "version": "Derived from AI2-THOR Laptop_1 (MolmoSpaces) folded closed",
+      "source": "molmospaces/objects/thor/Laptop/Laptop_1 (Allen Institute for AI, shared library)",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Jane (rigged adult character)",
+      "role": "Standing beside doorway holding closed laptop; curly dark hair, burgundy blazer, black trousers",
+      "path": "assets/people/jane.blend",
+      "version": "Built with MPFB2 2.0.18",
+      "source": "MakeHuman / MPFB2 shared library packs",
+      "components_and_licenses": [
+        "Base human + rig + skins/young_caucasian_female + eyes/high-poly + eyebrows/eyebrow002 + eyelashes/eyelashes01 + teeth/teeth_base: CC0",
+        "hair/elvs_wavy_bob: CC BY 4.0 — Author: Elvaerwyn",
+        "clothes/male_elegantsuit01 (blazer island recolored burgundy): CC0",
+        "clothes/toigo_wool_pants (black trousers): CC0",
+        "clothes/toigo_ballet_flats (black flats): CC0"
+      ]
+    },
+    {
+      "name": "Alex (rigged adult character)",
+      "role": "Seated at far end of table, hands on keyboard, wearing headphones; short blond hair, light blue shirt, chinos",
+      "path": "assets/people/alex.blend",
+      "version": "Built with MPFB2 2.0.18",
+      "source": "MakeHuman / MPFB2 shared library packs",
+      "components_and_licenses": [
+        "Base human + rig + skins/young_caucasian_male + eyes/high-poly + eyebrows/mindfront_eyebrows_03 + eyelashes/eyelashes01 + teeth/teeth_base: CC0",
+        "hair/short02 (recolored blond): CC0",
+        "clothes/elvs_male_shirt_untucked_bd1 (recolored light blue): CC BY 4.0 — Author: Elvaerwyn",
+        "clothes/toigo_wool_pants (recolored khaki chinos): CC0",
+        "clothes/shoes01: CC0"
+      ]
+    },
+    {
+      "name": "Over-ear studio headphones (Alex's prop)",
+      "role": "Worn on Alex's head (parented to head bone)",
+      "path": "assets/props/headphones/headphones.obj",
+      "version": "1.0 (procedural Blender bmesh)",
+      "source": "Created in-project (scripts/build_props.py)",
+      "license": "Project-generated (CC0)"
+    },
+    {
+      "name": "Document wallets (wallet_left & wallet_right, Resets A & B)",
+      "role": "Movable rigid document wallets (32cm x 24cm x 2.5cm, 250g) with crisp high-res printed typography",
+      "path": "assets/wallets/wallet_box.obj",
+      "version": "1.0",
+      "source": "Created in-project (scripts/build_wallets_and_rack.py); typography rendered with DejaVu Sans Bold (Bitstream Vera / DejaVu license)",
+      "license": "Project-generated (CC0)"
+    },
+    {
+      "name": "Fixed upright file rack (out_tray)",
+      "role": "Angled 38-deg upright file rack holding both wallets side-by-side 5 cm apart with bottom-center grab cutouts",
+      "path": "assets/rack/file_rack.obj",
+      "version": "1.0",
+      "source": "Created in-project (scripts/build_wallets_and_rack.py), exact box collision match (0.00 mm deviation)",
+      "license": "Project-generated (CC0)"
+    }
+  ],
+  "robot_limit_confirmations_and_adjustments": {
+    "measured_with_task_object": "Confirmed in MuJoCo (scripts/test_bottom_center_grasp.py) with exact 32cm x 24cm x 2.5cm, 250g wallet: bottom-center grasp lifted +66.8 mm cleanly off rack and held 2.5 s with 1.09 mm slip.",
+    "adjustments_made": [
+      "Wallet dimensions (32cm x 24cm x 2.5cm), mass (250g), 5cm side-by-side spacing, and 8cm inset from table +Y edge were preserved at exact stated values (zero changes).",
+      "The upright file rack uses an open 38-degree executive easel angle on a 9.5 cm pedestal with bottom-center grab cutouts so XLeRobot (shoulder height 0.89 m, forward reach 0.52 m) grasps both 24 cm tall wallets cleanly by their bottom-center edge without colliding with the 0.852 m tabletop or neighboring wallet.",
+      "Set priority=\"1\" on the library's xl_caster geom default class in the compiled scene so MuJoCo uses the library's 0.015 rolling-caster friction instead of max(0.015, 1.0) against the room carpet."
+    ]
+  }
+}
