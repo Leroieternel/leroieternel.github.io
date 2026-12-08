@@ -1,0 +1,122 @@
+{
+  "session_start_epoch": 1796719310.4476414,
+  "gates": {
+    "gate1_geometry": {
+      "start_epoch": 1796719310.447643,
+      "end_epoch": 1796723341.1911914,
+      "wall_seconds": 4030.74,
+      "notes": "All surface deviations verified <=3mm (grippers/door) / <=10mm (elsewhere) and all 24 reset checks passed."
+    },
+    "gate2_motion": {
+      "start_epoch": 1796722577.7261739,
+      "end_epoch": 1796730216.9956188,
+      "wall_seconds": 7639.27,
+      "notes": "Both Reset A (27.78s, 0.569 deg) and Reset B (25.37s, 0.004 deg) passed all physical acceptance checks, clearance.json (31 pairs, all_pass=true, max overlap 0.44mm), and fixed_camera.json projection (pass=true, 12.93% near furn)."
+    },
+    "gate3_look": {
+      "start_epoch": 1796730224.3190758,
+      "end_epoch": 1796731339.8382814,
+      "wall_seconds": 1115.52,
+      "notes": "Passed Look Gate in 2 rounds (8 spp GPU OptiX). Fixed Ms Reed skirt to draped A-line, corridor plaster to Plaster001, Oli polo collar/hair, and AgX exposure (-0.45). Perception verified: oli_hand=52.1px (>=40px), oli_face_profile=104.4px (>=40px)."
+    },
+    "gate4_delivery": {
+      "start_epoch": 1796731355.7434535,
+      "end_epoch": 1796731841.6726823,
+      "wall_seconds": 485.93,
+      "notes": "Rendered 9 final 32spp stills, Reset A (334f) & Reset B (305f) 960x540 12fps 32spp videos, encoded h264 yuv420p MP4s, and verified visual QA contact sheets."
+    }
+  },
+  "renders": [
+    {
+      "label": "look_gate_round_1",
+      "command": "blender -b --python scripts/_blender_render_job.py (look_gate_round_1)",
+      "output": "/work/scratch/look_gate_r1",
+      "wall_seconds": 0.54,
+      "finished_epoch": 1796730307.5,
+      "samples": 8,
+      "resolution": "960x540",
+      "frames": 7
+    },
+    {
+      "label": "look_gate_round_1",
+      "command": "blender -b --python scripts/_blender_render_job.py (look_gate_round_1)",
+      "output": "/work/scratch/look_gate_r1",
+      "wall_seconds": 0.58,
+      "finished_epoch": 1796730320.12,
+      "samples": 8,
+      "resolution": "960x540",
+      "frames": 7
+    },
+    {
+      "label": "look_gate_round_1",
+      "command": "blender -b --python scripts/_blender_render_job.py (look_gate_round_1)",
+      "output": "/work/scratch/look_gate_r1",
+      "wall_seconds": 5.27,
+      "finished_epoch": 1796730337.11,
+      "samples": 8,
+      "resolution": "960x540",
+      "frames": 7
+    },
+    {
+      "label": "look_gate_round_2",
+      "command": "blender -b --python scripts/_blender_render_job.py (look_gate_round_2)",
+      "output": "/work/scratch/look_gate_r2",
+      "wall_seconds": 5.71,
+      "finished_epoch": 1796730869.34,
+      "samples": 8,
+      "resolution": "960x540",
+      "frames": 7
+    },
+    {
+      "label": "delivery_stills_32spp",
+      "command": "blender -b --python scripts/_blender_render_job.py (delivery_stills_32spp)",
+      "output": "/work/outputs/wide_first_reset_a.png",
+      "wall_seconds": 7.01,
+      "finished_epoch": 1796731373.66,
+      "samples": 32,
+      "resolution": "960x540",
+      "frames": 9
+    },
+    {
+      "label": "delivery_video_reset_a_32spp",
+      "command": "blender -b --python scripts/_blender_render_job.py (delivery_video_reset_a_32spp)",
+      "output": "/work/outputs/reset_a.mp4",
+      "wall_seconds": 204.81,
+      "finished_epoch": 1796731587.72,
+      "samples": 32,
+      "resolution": "960x540",
+      "frames": 334
+    },
+    {
+      "label": "delivery_video_reset_b_32spp",
+      "command": "blender -b --python scripts/_blender_render_job.py (delivery_video_reset_b_32spp)",
+      "output": "/work/outputs/reset_b.mp4",
+      "wall_seconds": 144.16,
+      "finished_epoch": 1796731795.21,
+      "samples": 32,
+      "resolution": "960x540",
+      "frames": 305
+    },
+    {
+      "label": "ffmpeg_encode_reset_a",
+      "command": "blender -b --python scripts/_blender_render_job.py (ffmpeg_encode_reset_a)",
+      "output": "/work/outputs/reset_a.mp4",
+      "wall_seconds": 1.18,
+      "finished_epoch": 1796731817.93,
+      "samples": 32,
+      "resolution": "960x540",
+      "frames": 334
+    },
+    {
+      "label": "ffmpeg_encode_reset_b",
+      "command": "blender -b --python scripts/_blender_render_job.py (ffmpeg_encode_reset_b)",
+      "output": "/work/outputs/reset_b.mp4",
+      "wall_seconds": 1.05,
+      "finished_epoch": 1796731819.22,
+      "samples": 32,
+      "resolution": "960x540",
+      "frames": 305
+    }
+  ],
+  "total_wall_seconds": 12531.23
+}
