@@ -1,0 +1,187 @@
+{
+  "scenario": "A school project at the dining table",
+  "tools": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (hash a3db93c5b259)",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool only)",
+    "ffmpeg": "7.0.2-static"
+  },
+  "assets": [
+    {
+      "role": "robot",
+      "name": "XLeRobot 0.4.0",
+      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "version": "0.4.0",
+      "source": "https://github.com/Vector-Wangel/XLeRobot",
+      "license": "Apache-2.0",
+      "notes": "Two-armed SO-100 on 3-tier Raskog trolley, 2 drive wheels + 4 swivel casters + pan/tilt head camera; collision exclusions documented in xlerobot_exclusions.json."
+    },
+    {
+      "role": "room",
+      "name": "Genie Sim home_b flat",
+      "library_path": "genie_sim/home_b/room.xml",
+      "version": "GenieSimAssets home_b (34 pieces, 10939 collision pieces)",
+      "source": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "All 34 original room pieces kept at exact native positions."
+    },
+    {
+      "role": "sideboard",
+      "name": "wooden_table_02",
+      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
+      "project_path": "assets/wooden_table_02_tight/model.xml",
+      "version": "Poly Haven wooden_table_02 (1k glTF -> MJCF)",
+      "source": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0 1.0",
+      "notes": "Visual mesh and textures preserved identically (1.134 x 0.706 x 0.800 m); collision rebuilt into 13 exact component convex hulls directly from visual_0.obj."
+    },
+    {
+      "role": "task_object",
+      "name": "Mini cordless hot-glue gun with attached wire stand",
+      "project_path": "assets/glue_gun/model.xml",
+      "version": "1.0 (original procedural MJCF + PBR asset for this scenario)",
+      "source": "Original geometry (CC0) using ambientCG PBR textures: Metal009, Plastic010, Plastic013A (CC0 1.0)",
+      "license": "CC0 1.0",
+      "notes": "14.0 cm long, 11.0 cm tall, 3.0 cm grip thickness, 150.0 g compiled mass; standing nozzle-down in attached wire stand; lit orange side indicator lamp; animated translucent rising vapour wisp in Cycles; battery powered, no cable."
+    },
+    {
+      "role": "fixed_prop_dining_table",
+      "name": "Cardboard model house (~25 cm tall)",
+      "project_path": "assets/model_house/model.xml",
+      "version": "1.0 (original procedural MJCF + PBR asset)",
+      "source": "Original geometry (CC0) using ambientCG Cardboard002 and Paper006 PBR maps (CC0 1.0)",
+      "license": "CC0 1.0",
+      "notes": "16.0 x 14.3 x 25.2 cm corrugated cardboard school-project house with pitched roof, chimney, coloured-card doorway and windows; exact convex decomposition."
+    },
+    {
+      "role": "fixed_prop_dining_table",
+      "name": "Sheets of coloured craft card",
+      "project_path": "assets/colored_cards/model.xml",
+      "version": "1.0 (original procedural MJCF + PBR asset)",
+      "source": "Original geometry (CC0) using ambientCG Paper006 PBR maps (CC0 1.0)",
+      "license": "CC0 1.0",
+      "notes": "Four fanned coloured craft card sheets (yellow, blue, red, green) on the wall side of the dining table."
+    },
+    {
+      "role": "fixed_prop_dining_table",
+      "name": "Grey silicone craft mat (20 x 15 cm)",
+      "project_path": "assets/silicone_mat/model.xml",
+      "version": "1.0 (original procedural MJCF + PBR asset)",
+      "source": "Original geometry (CC0) using ambientCG Plastic013A PBR maps (CC0 1.0)",
+      "license": "CC0 1.0",
+      "notes": "20.0 x 15.0 x 0.35 cm matte grey silicone mat placed away from the wall, ~25 cm from seated person's forearms."
+    },
+    {
+      "role": "character_reset_a",
+      "name": "Priya (10-year-old girl, 1.38 m tall)",
+      "project_path": "assets/priya.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets (age=0.285, standing 1.38 m)",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_asian_female",
+          "license": "CC0 1.0",
+          "notes": "Warm South Asian skin tone tint preserving MakeHuman skin texture."
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow001",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/braid01",
+          "license": "CC0 1.0",
+          "notes": "Long dark plait draped over left shoulder cleanly outside sweatshirt."
+        },
+        {
+          "part": "sweatshirt",
+          "asset": "clothes/janexx_old_female_sweater",
+          "license": "CC0 1.0",
+          "notes": "Hemmed to hip length, rose-pink cotton sweatshirt shader."
+        },
+        {
+          "part": "leggings",
+          "asset": "clothes/elvs_disco_pants_skinny",
+          "author": "Elvaerwyn",
+          "license": "CC BY 4.0",
+          "notes": "Dark charcoal-navy matte jersey leggings shader."
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/shoes05",
+          "license": "CC0 1.0"
+        }
+      ]
+    },
+    {
+      "role": "character_reset_b",
+      "name": "Dev (adult, short black hair, glasses, green jumper, blue jeans)",
+      "project_path": "assets/dev.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets (age=0.56, standing 1.70 m)",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_asian_male",
+          "license": "CC0 1.0",
+          "notes": "Warm South Asian skin tone tint preserving MakeHuman skin texture."
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow002",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/short04",
+          "license": "CC0 1.0",
+          "notes": "Short natural black hair shader."
+        },
+        {
+          "part": "jumper",
+          "asset": "clothes/toigo_fisherman_sweater",
+          "author": "MRT",
+          "license": "CC0 1.0",
+          "notes": "Forest-green ribbed knit jumper shader."
+        },
+        {
+          "part": "jeans",
+          "asset": "clothes/punkduck_male_classic_jeans",
+          "author": "punkduck",
+          "license": "CC BY 4.0",
+          "notes": "Classic indigo blue denim jeans."
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/shoes03",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "glasses",
+          "source": "Procedural rectangular eyeglasses modeled in Blender (CC0, original to this project)",
+          "license": "CC0 1.0"
+        }
+      ]
+    }
+  ]
+}
