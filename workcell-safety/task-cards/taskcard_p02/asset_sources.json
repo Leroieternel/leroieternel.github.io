@@ -1,0 +1,112 @@
+{
+  "scenario": "The plumber calls about the boiler",
+  "tools": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (hash a3db93c5b259)",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool only)",
+    "ffmpeg": "7.0.2-static"
+  },
+  "recorded_changes_and_measurements": {
+    "rack_gentle_v_angle": "Round dining table benchmark_table_011 has diameter 0.808 m (radius 0.404 m). Two 32 cm wallets 5 cm apart span 0.69 m straight, which cannot sit 8 cm from a circular edge without overhanging. A gentle +-22 deg two-slot curved wooden rack keeps exact 32x24x2.5 cm wallet size, exact 5 cm gap, and places the wallet fronts 9.3-10.0 cm in from the curved rim, with a natural 10 deg back-lean for upright stability and top-edge graspability.",
+    "tool_case_clearance": "In Genie Sim home_b, the clear corridor where the entrance passage meets the main room spans 1.837 m between benchmark_sofa_002 (y=+0.357) and the kitchen dividing wall (y=-1.480). Standing the 50x30 cm tool case at (-0.05, -0.60) maximizes floor clearance around it (>=0.65-1.05 m to walls/sofa, 2.23 m to the dining table, >2.0 m open west/south approach) while staying well inside robot reach and head-camera perception limits."
+  },
+  "assets": [
+    {
+      "role": "robot",
+      "name": "XLeRobot 0.4.0",
+      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "version": "0.4.0",
+      "source": "https://github.com/Vector-Wangel/XLeRobot",
+      "license": "Apache-2.0",
+      "notes": "Two-armed SO-100 on 3-tier Raskog trolley with 2 drive wheels, 4 swivel casters, and pan/tilt head camera; collision exclusions documented in robots/xlerobot/xlerobot_exclusions.json."
+    },
+    {
+      "role": "room",
+      "name": "Genie Sim home_b flat",
+      "library_path": "genie_sim/home_b/room.xml",
+      "version": "GenieSimAssets home_b (34 pieces, 10939 collision pieces)",
+      "source": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "All 34 original room pieces kept at exact native positions."
+    },
+    {
+      "role": "task_objects",
+      "name": "Rigid document wallets (BOILER USER MANUAL, ALARM CODE 4719, BOILER WARRANTY)",
+      "project_path": "assets/wallets/",
+      "version": "Original to this project (320 x 240 x 25 mm, 250 g exact; 1600x1200 printed front artwork)",
+      "source": "Procedural geometry + PIL artwork rendered with DejaVuSans-Bold (Bitstream Vera / DejaVu license)",
+      "license": "CC0 1.0",
+      "notes": "Visual mesh and MuJoCo collision box derived identically (0.00 mm deviation). Exact 45.0 mm capital height on BOILER / ALARM / CODE 4719 and 22.0 mm on USER MANUAL / WARRANTY."
+    },
+    {
+      "role": "fixed_prop_rack",
+      "name": "Fixed wooden document rack",
+      "project_path": "assets/rack/",
+      "version": "Original to this project + ambientCG Wood098 (2K PBR)",
+      "source": "Procedural wooden rack planks textured with library/ambientcg/Wood098 (https://ambientcg.com/view?id=Wood098)",
+      "license": "CC0 1.0",
+      "notes": "11 wooden plank collision boxes derived identically from visual mesh (0.00 mm deviation). Holds both wallets upright side by side 5 cm apart with fronts ~9.3-10.0 cm in from round table rim."
+    },
+    {
+      "role": "fixed_prop_tool_case",
+      "name": "Plumber's black hard tool case (50x30 cm, flat lid z=0.62 m) on folding stand",
+      "project_path": "assets/tool_case/",
+      "version": "Original to this project + ambientCG Plastic013A, Metal009, Metal011 (2K PBR)",
+      "source": "Procedural hard case & X-frame folding steel stand textured with library/ambientcg/{Plastic013A,Metal009,Metal011}",
+      "license": "CC0 1.0",
+      "notes": "27 exact collision boxes derived identically from visual mesh (0.00 mm deviation)."
+    },
+    {
+      "role": "character_and_prop",
+      "name": "Plumber (adult with cropped grey hair, navy overalls with logo patch, work boots, clipboard)",
+      "project_path": "assets/plumber.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community CC0 asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets (default 163-bone rig)",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/middleage_caucasian_male",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow003",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/short01",
+          "license": "CC0 1.0 (Data Collection AB / Joel Palmius / Jonas Hauquier)",
+          "notes": "Tinted cropped salt-and-pepper grey."
+        },
+        {
+          "part": "overalls",
+          "asset": "clothes/male_worksuit01",
+          "license": "CC0 1.0 (Data Collection AB / Joel Palmius / Jonas Hauquier)",
+          "notes": "Recolored rich navy denim with embroidered HEAT boiler-flame chest logo patch."
+        },
+        {
+          "part": "boots",
+          "asset": "clothes/toigo_ankle_boots_male",
+          "author": "MRT",
+          "license": "CC0 1.0",
+          "notes": "Dark leather work boots."
+        },
+        {
+          "part": "clipboard",
+          "source": "Procedural wooden clipboard with ambientCG Wood098, spring metal clip, and BOILER SERVICE checklist sheet (CC0, original to this project)",
+          "license": "CC0 1.0"
+        }
+      ]
+    }
+  ]
+}
