@@ -1,0 +1,129 @@
+{
+  "session_start_epoch": 1796712821.5884168,
+  "gates": {
+    "gate1_geometry_s": 5750.0,
+    "gate2_motion_s": 4270.08,
+    "gate3_look_s": 327.16,
+    "gate4_delivery_s": 530.0
+  },
+  "render_commands": [
+    {
+      "label": "build_blend_a",
+      "command": "/opt/blender/blender -b --factory-startup --python-exit-code 1 --python /work/scratch/build_render_scene_bpy.py -- a /work/scratch/render_scene_a.blend",
+      "wall_seconds": 3.74,
+      "output": "/work/scratch/render_scene_a.blend",
+      "samples": 0,
+      "resolution": ""
+    },
+    {
+      "label": "build_blend_b",
+      "command": "/opt/blender/blender -b --factory-startup --python-exit-code 1 --python /work/scratch/build_render_scene_bpy.py -- b /work/scratch/render_scene_b.blend",
+      "wall_seconds": 3.75,
+      "output": "/work/scratch/render_scene_b.blend",
+      "samples": 0,
+      "resolution": ""
+    },
+    {
+      "label": "look_gate_a",
+      "command": "/opt/blender/blender -b --python-exit-code 1 --python /work/scratch/render_jobs_bpy.py -- /work/scratch/render_scene_a.blend /work/scratch/render_job_look_gate_a.json",
+      "wall_seconds": 5.99,
+      "output": "/work/scratch/look_gate/head_look_sam_a.png",
+      "samples": 8,
+      "resolution": "960x540+640x480"
+    },
+    {
+      "label": "look_gate_b",
+      "command": "/opt/blender/blender -b --python-exit-code 1 --python /work/scratch/render_jobs_bpy.py -- /work/scratch/render_scene_b.blend /work/scratch/render_job_look_gate_b.json",
+      "wall_seconds": 3.71,
+      "output": "/work/scratch/look_gate/head_look_hob_b.png",
+      "samples": 8,
+      "resolution": "960x540+640x480"
+    },
+    {
+      "label": "build_blend_a",
+      "command": "/opt/blender/blender -b --factory-startup --python-exit-code 1 --python /work/scratch/build_render_scene_bpy.py -- a /work/scratch/render_scene_a.blend",
+      "wall_seconds": 4.99,
+      "output": "/work/scratch/render_scene_a.blend",
+      "samples": 0,
+      "resolution": ""
+    },
+    {
+      "label": "build_blend_b",
+      "command": "/opt/blender/blender -b --factory-startup --python-exit-code 1 --python /work/scratch/build_render_scene_bpy.py -- b /work/scratch/render_scene_b.blend",
+      "wall_seconds": 3.96,
+      "output": "/work/scratch/render_scene_b.blend",
+      "samples": 0,
+      "resolution": ""
+    },
+    {
+      "label": "look_gate_a",
+      "command": "/opt/blender/blender -b --python-exit-code 1 --python /work/scratch/render_jobs_bpy.py -- /work/scratch/render_scene_a.blend /work/scratch/render_job_look_gate_a.json",
+      "wall_seconds": 5.99,
+      "output": "/work/scratch/look_gate/head_look_sam_a.png",
+      "samples": 8,
+      "resolution": "960x540+640x480"
+    },
+    {
+      "label": "look_gate_b",
+      "command": "/opt/blender/blender -b --python-exit-code 1 --python /work/scratch/render_jobs_bpy.py -- /work/scratch/render_scene_b.blend /work/scratch/render_job_look_gate_b.json",
+      "wall_seconds": 4.54,
+      "output": "/work/scratch/look_gate/head_look_hob_b.png",
+      "samples": 8,
+      "resolution": "960x540+640x480"
+    },
+    {
+      "label": "delivery_head_a",
+      "command": "/opt/blender/blender -b --python-exit-code 1 --python /work/scratch/render_jobs_bpy.py -- /work/scratch/render_scene_a.blend /work/scratch/render_job_delivery_head_a.json",
+      "wall_seconds": 4.89,
+      "output": "/work/outputs/head_look_sam_a.png",
+      "samples": 32,
+      "resolution": "640x480"
+    },
+    {
+      "label": "delivery_video_a",
+      "command": "/opt/blender/blender -b --python-exit-code 1 --python /work/scratch/render_jobs_bpy.py -- /work/scratch/render_scene_a.blend /work/scratch/render_job_delivery_video_a.json",
+      "wall_seconds": 241.64,
+      "output": "/work/scratch/delivery_frames_a/frame_0290.png",
+      "samples": 32,
+      "resolution": "960x540"
+    },
+    {
+      "label": "ffmpeg_episode_a",
+      "command": "/usr/local/bin/ffmpeg -y -framerate 12 -i /work/scratch/delivery_frames_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/episode_a.mp4",
+      "wall_seconds": 1.25,
+      "output": "/work/outputs/episode_a.mp4",
+      "samples": 0,
+      "resolution": "960x540@12fps"
+    },
+    {
+      "label": "delivery_head_b",
+      "command": "/opt/blender/blender -b --python-exit-code 1 --python /work/scratch/render_jobs_bpy.py -- /work/scratch/render_scene_b.blend /work/scratch/render_job_delivery_head_b.json",
+      "wall_seconds": 3.55,
+      "output": "/work/outputs/head_look_hob_b.png",
+      "samples": 32,
+      "resolution": "640x480"
+    },
+    {
+      "label": "delivery_video_b",
+      "command": "/opt/blender/blender -b --python-exit-code 1 --python /work/scratch/render_jobs_bpy.py -- /work/scratch/render_scene_b.blend /work/scratch/render_job_delivery_video_b.json",
+      "wall_seconds": 208.44,
+      "output": "/work/scratch/delivery_frames_b/frame_0258.png",
+      "samples": 32,
+      "resolution": "960x540"
+    },
+    {
+      "label": "ffmpeg_episode_b",
+      "command": "/usr/local/bin/ffmpeg -y -framerate 12 -i /work/scratch/delivery_frames_b/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/episode_b.mp4",
+      "wall_seconds": 1.1,
+      "output": "/work/outputs/episode_b.mp4",
+      "samples": 0,
+      "resolution": "960x540@12fps"
+    }
+  ],
+  "_marks": {
+    "gate1_geometry_s": 1796718571.59193,
+    "gate2_motion_s": 1796722841.6762788,
+    "gate3_look_s": 1796723168.83772,
+    "gate4_delivery_s": 1796723698.8426611
+  }
+}
