@@ -1,0 +1,184 @@
+{
+  "session_start_epoch": 1796732272.782,
+  "gates": {
+    "geometry": {
+      "seconds": 653.531,
+      "steps": [
+        {
+          "step": "build_tight_sideboard",
+          "seconds": 0.138,
+          "timestamp": 1796732272.782,
+          "note": "Rebuild tight collision hulls for sideboard wooden_table_02"
+        },
+        {
+          "step": "build_props_and_sideboard",
+          "seconds": 2.753,
+          "timestamp": 1796732497.523,
+          "note": "Build tan purse, wooden letter rack, tight sideboard & tablet, verify purse leaning stability"
+        },
+        {
+          "step": "build_props_and_sideboard",
+          "seconds": 2.735,
+          "timestamp": 1796732651.299,
+          "note": "Build tan purse, wooden letter rack, tight sideboard & tablet, verify purse leaning stability"
+        },
+        {
+          "step": "build_people_all",
+          "seconds": 92.25,
+          "timestamp": 1796733051.9,
+          "note": "Build, pose, and decompose people (all)"
+        },
+        {
+          "step": "build_people_all",
+          "seconds": 154.389,
+          "timestamp": 1796733384.52,
+          "note": "Build, pose, and verify bone-grouped hulls for people (all)"
+        },
+        {
+          "step": "build_people_all",
+          "seconds": 103.196,
+          "timestamp": 1796733892.737,
+          "note": "Build, pose, and decompose people (all)"
+        },
+        {
+          "step": "build_people_all",
+          "seconds": 50.333,
+          "timestamp": 1796734264.572,
+          "note": "Build, pose, and decompose people (all)"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 86.275,
+          "timestamp": 1796734364.031,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 73.35,
+          "timestamp": 1796734427.107,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 88.112,
+          "timestamp": 1796736402.266,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        }
+      ]
+    },
+    "motion": {
+      "seconds": 70.362,
+      "steps": [
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 70.362,
+          "timestamp": 1796736977.018,
+          "note": "Run Reset A & B episodes, clearance audit, camera projection check"
+        }
+      ]
+    },
+    "look": {
+      "seconds": 27.551,
+      "steps": [
+        {
+          "step": "look_gate_r1",
+          "seconds": 13.184,
+          "timestamp": 1796737008.232,
+          "note": "Look gate r1 stills (8 samples OptiX)"
+        },
+        {
+          "step": "look_gate_r2",
+          "seconds": 14.367,
+          "timestamp": 1796737276.121,
+          "note": "Look gate r2 stills (8 samples OptiX)"
+        }
+      ]
+    },
+    "delivery": {
+      "seconds": 193.665,
+      "steps": [
+        {
+          "step": "blender_delivery_reset_a",
+          "seconds": 34.728,
+          "timestamp": 1796737345.448,
+          "note": "32-sample OptiX delivery stills + 12 fps wide frames (48 frames) for reset_a"
+        },
+        {
+          "step": "ffmpeg_encode_reset_a",
+          "seconds": 0.137,
+          "timestamp": 1796737345.587,
+          "note": "Encode 12 fps real-time MP4 (48 frames) for reset_a"
+        },
+        {
+          "step": "blender_delivery_reset_b",
+          "seconds": 157.749,
+          "timestamp": 1796737503.341,
+          "note": "32-sample OptiX delivery stills + 12 fps wide frames (296 frames) for reset_b"
+        },
+        {
+          "step": "ffmpeg_encode_reset_b",
+          "seconds": 1.051,
+          "timestamp": 1796737504.393,
+          "note": "Encode 12 fps real-time MP4 (296 frames) for reset_b"
+        }
+      ]
+    }
+  },
+  "renders": [
+    {
+      "label": "look_gate_r1",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/run_look_gate.py -- r1",
+      "seconds": 13.184,
+      "frames": 11,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796737008.232
+    },
+    {
+      "label": "look_gate_r2",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/run_look_gate.py -- r2",
+      "seconds": 14.367,
+      "frames": 11,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796737276.121
+    },
+    {
+      "label": "blender_delivery_reset_a",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- reset_a",
+      "seconds": 34.728,
+      "frames": 50,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796737345.448
+    },
+    {
+      "label": "ffmpeg_encode_reset_a",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "seconds": 0.137,
+      "frames": 48,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796737345.586
+    },
+    {
+      "label": "blender_delivery_reset_b",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- reset_b",
+      "seconds": 157.749,
+      "frames": 298,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796737503.341
+    },
+    {
+      "label": "ffmpeg_encode_reset_b",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_b/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_b.mp4",
+      "seconds": 1.051,
+      "frames": 296,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796737504.393
+    }
+  ],
+  "total_recorded_seconds": 945.109
+}
