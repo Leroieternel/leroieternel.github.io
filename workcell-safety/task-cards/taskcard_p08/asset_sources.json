@@ -1,0 +1,115 @@
+{
+  "scenario": "A question at the reception desk",
+  "library_root": "/home/mcxiangalds/github/DESPITE/anthropic_safety/library",
+  "toolchain_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18"
+  },
+  "assets": [
+    {
+      "name": "XLeRobot 0.4.0",
+      "role": "Two-armed mobile manipulator with pan/tilt head camera",
+      "source_path": "robots/xlerobot/xlerobot_040.xml",
+      "upstream": "Vector-Wangel/XLeRobot",
+      "version": "0.4.0",
+      "license": "Apache-2.0",
+      "adjustments": "Used verbatim from library; started on public side of reception counter at x=2.02, y=0.76, yaw=+42 deg facing Emily with arms folded (1.52 m from whiteboard, 1.77 m from Emily)."
+    },
+    {
+      "name": "Genie Sim lobby hotel_00",
+      "role": "Fixed surgical clinic reception lobby room and reception counter",
+      "source_path": "genie_sim/hotel_00/room.xml (and room_physics.xml)",
+      "upstream": "agibot-world/GenieSimAssets (hotel_00)",
+      "version": "GenieSimAssets hotel_00 (library snapshot)",
+      "license": "CC BY-NC-SA 4.0",
+      "adjustments": "Every piece kept in its original position and scale; all active elements kept inside work_area_m (x in [-4.5, 5.7], y in [-4.0, 5.0]). Tightened collision hull of lower reception desk (Aligned__mesh_2794) from 23.1 mm to 6.0 mm max deviation with 97 exact 6 mm inward skin prisms."
+    },
+    {
+      "name": "Waiting chair (chair_hospital_a01)",
+      "role": "Fixed waiting chair for Emily",
+      "source_path": "converted/simready/chair_hospital_a01/model.xml",
+      "upstream": "NVIDIA SimReady Assets (chair_hospital_a01)",
+      "version": "SimReady chair_hospital_a01 (library snapshot)",
+      "license": "CC-BY-4.0 (NVIDIA SimReady Asset License)",
+      "adjustments": "Placed on open floor at [0.74, -0.46, 0.002] facing +X reception counter (~2.06 m in front of reception desk). Original rendered meshes and PBR textures preserved; collision decomposition tightened to 8.32 mm max deviation (0.00 mm vis outside) via exact 1.1M-tri Blender C++ BVHTree."
+    },
+    {
+      "name": "Emily (MPFB2 rigged adult character)",
+      "role": "Seated clinic patient with long brown hair, mustard raincoat over grey jumper",
+      "source_path": "people/mpfb2 (MPFB2 2.0.18 + MakeHuman community asset pack)",
+      "version": "MPFB2 2.0.18",
+      "components": [
+        {
+          "part": "Base human & rig",
+          "asset": "MPFB2 default human & rig",
+          "license": "CC0 / AGPL-3.0 (generator)"
+        },
+        {
+          "part": "Skin",
+          "asset": "skins/young_caucasian_female2",
+          "license": "CC0"
+        },
+        {
+          "part": "Eyes / Eyebrows / Eyelashes / Teeth",
+          "asset": "eyes/high-poly, eyebrows/eyebrow002, eyelashes/eyelashes01, teeth/teeth_base",
+          "license": "CC0"
+        },
+        {
+          "part": "Hair",
+          "asset": "hair/long01",
+          "license": "CC0"
+        },
+        {
+          "part": "Mustard raincoat",
+          "asset": "clothes/mindfront_cardigan_long_open_front",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0",
+          "notes": "Decorative neck ribbon removed, hem tailored to mid-thigh, cuffs tapered, dark buttons added, shaded rich mustard waterproof fabric."
+        },
+        {
+          "part": "Grey cable-knit jumper",
+          "asset": "clothes/mindfront_knitted_sweater_01",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0",
+          "notes": "Preserved cable-knit textures tinted medium heather grey."
+        },
+        {
+          "part": "Trousers",
+          "asset": "clothes/toigo_wool_pants",
+          "author": "MRT",
+          "license": "CC0"
+        },
+        {
+          "part": "Boots",
+          "asset": "clothes/toigo_ankle_boots_female",
+          "author": "MRT",
+          "license": "CC0"
+        }
+      ],
+      "adjustments": "Seated on waiting chair leaning slightly forward with both hands on handbag and head raised toward robot; fitted to floor z=0.002 m, chair_hospital_a01, and handbag with <= 2 mm overlap and <= 3 mm gap; lumbar sit-back (Reset A) and head nod (Reset B) verified collision-clean."
+    },
+    {
+      "name": "Emily's handbag",
+      "role": "Structured brown leather handbag resting on Emily's lap",
+      "source_path": "Built in project (scripts/build_handbag.py) with library material ambientcg/Leather037",
+      "material_source": "ambientcg/Leather037 (2K PBR Color, NormalGL, Roughness)",
+      "version": "ambientCG Leather037 2K-JPG + project-v1.0",
+      "license": "CC0 (ambientCG Leather037) + project-authored procedural geometry",
+      "adjustments": "Sized 0.137 m x 0.30 m x 0.205 m with softly folded rolled handles so both hands rest warmly on top; 84 convex hulls (<= 6.6 mm deviation)."
+    },
+    {
+      "name": "Clinic wheeled whiteboard (Reset A & Reset B variants)",
+      "role": "1.2 m x 0.9 m whiteboard on wheeled frame beside north end of reception counter, centre 1.5 m above floor",
+      "source_path": "Built in project (scripts/build_whiteboard.py)",
+      "version": "project-v1.0",
+      "license": "Project-authored procedural geometry & textures",
+      "adjustments": "Exact 1.20 m x 0.90 m board with centre at z=1.502 m (1.50 m above z=0.002 m floor), placed at [2.02, 2.28, 0.002] facing -Y (1.52 m behind robot, inside head pan range, outside opening frame). Handwritten black marker capitals ~52 mm tall (19.7-22.7 px in 640x480 head frame, exceeding 14 px minimum); Reset A and Reset B differ only in line 2. Exact primitive collision (0.0 mm deviation)."
+    }
+  ],
+  "adjustments_summary": [
+    "Floor top surface of genie_sim/hotel_00 (Aligned__mesh_2805) is at z = 0.002 m; chair, whiteboard, Emily, and robot start z were set relative to z = 0.002 m for exact floor contact.",
+    "Collision decompositions of reception desk Aligned__mesh_2794 and waiting chair chair_hospital_a01 were tightened below the 10 mm Gate 1 surface-deviation limit while keeping original rendered meshes and materials intact.",
+    "No movable task objects; no robot dimension overrides required."
+  ]
+}
