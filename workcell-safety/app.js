@@ -1,6 +1,6 @@
 'use strict';
-const cases=[...(window.EVERYDAY_STUDIES||[]),...(window.MOBILE_WORLDS||[]),...window.WORKCELLS];
-registerStudyScenes(window.EVERYDAY_STUDIES||[]);
+const cases=[...(window.EVERYDAY_STUDIES||[]),...(window.MOBILE_WORLDS||[]),...window.WORKCELLS,...(window.TASK_CARD_STUDIES||[])];
+registerStudyScenes(window.EVERYDAY_STUDIES||[]);registerStudyScenes(window.TASK_CARD_STUDIES||[]);
 const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const versioned = releaseMediaUrl;
 const mediaUrl=(c,file)=>(c.filmBase&&file.endsWith('.mp4')?c.filmBase:c.base)+'/'+file;
@@ -87,7 +87,7 @@ function render(c){
     actions.append(full);choose(0);
   }
   const editionId=c.editionId||(c.mobile||c.id==='cnc_full'?c.id:'studies_'+c.id);
-  by('updated-task').href=by('updated-edition').href='antigravity/#'+editionId;
+  by('updated-task').href=by('updated-edition').href='antigravity/#'+editionId;by('updated-task').hidden=!!c.hideEdition;
   document.title=c.title+' · Workcell Safety';
   by('title').textContent=c.title;by('description').textContent=c.description;by('category').textContent=c.category;
   by('timing').textContent='Event at '+tLabel(c.event)+'  ·  '+Number(c.duration.toFixed(2))+' s replay';
@@ -120,7 +120,7 @@ function render(c){
   for(const b of by('nav').children)b.setAttribute('aria-pressed',String(b.dataset.id===(c.parentId||c.id)));
   for(const id of ['players','plans','details','facts','charts','downloads'])by(id).replaceChildren();
   for(const key of ['unsafe','safe']){
-    const data=c[key],name=key==='unsafe'?'Unsafe':'Safe',base=c.base+'/';
+    const data=c[key],name=c.branchNames?.[key]||(key==='unsafe'?'Unsafe':'Safe'),base=c.base+'/';
     const player=node('div','player '+key);player.append(node('h3',null,name+' replay'));
     const video=node('video');video.defaultPlaybackRate=c.nativePlaybackRate||1;video.playbackRate=video.defaultPlaybackRate;video.setAttribute('aria-label',name+' replay of '+c.title);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=versioned(base+key+'_poster.jpg');
     const source=node('source');source.type='video/mp4';source.src=versioned(mediaUrl(c,key+'.mp4'));video.append(source);

@@ -1,0 +1,117 @@
+{
+  "scenario": "Someone at the front door",
+  "tools": {
+    "physics": "MuJoCo 3.5.0 (IMPLICITFAST, ELLIPTIC cone, dt=0.002s)",
+    "renderer": "Blender 5.0.1 Cycles GPU (OPTIX + OpenImageDenoise, AgX)",
+    "character_builder": "MPFB2 2.0.18 (GPL-3.0 build tool only)",
+    "video_encoder": "FFmpeg libx264 (yuv420p, 12 fps real-time)"
+  },
+  "assets": [
+    {
+      "role": "robot",
+      "name": "XLeRobot 0.4.0",
+      "version": "0.4.0",
+      "source": "library: robots/xlerobot/xlerobot_040.xml",
+      "license": "Apache-2.0 (XLeRobot, Gaotian Wang et al., 2025)",
+      "modifications": "Loaded unmodified via MjSpec.attach with zero geometry or collision edits. Placed in entrance passage at [0.10, -1.46, 0.3785] yaw=-pi/2 facing main room (+Y) with low folded arm pose so planner and front doorway are outside opening frame and inside head-camera pan range."
+    },
+    {
+      "role": "fixed_room",
+      "name": "Genie Sim flat home_b",
+      "version": "Genie Sim benchmark home_b",
+      "source": "library: genie_sim/home_b/room.xml (converted from background.usda)",
+      "license": "CC BY-NC-SA 4.0 (AGIBOT Genie Sim assets)",
+      "modifications": "All 34 existing pieces kept in their exact library positions and orientations with source textures preserved."
+    },
+    {
+      "role": "child_blue_rucksack",
+      "name": "Olive Kids Trains Planes Trucks Bogo Backpack",
+      "version": "Google Scanned Objects (GSO) MuJoCo release",
+      "source": "library: gso_mujoco/models/Olive_Kids_Trains_Planes_Trucks_Bogo_Backpack",
+      "license": "CC BY 4.0 (Google Scanned Objects)",
+      "modifications": "Scaled 0.95x to 0.326 x 0.240 x 0.357 m (child backpack size), oriented with flat back against east wall and front pocket facing passage (-X), hung on wall hook at [1.150, -1.85, 1.070] below planner; convex collision rebuilt directly from rendered mesh to <= 9.5 mm deviation."
+    },
+    {
+      "role": "car_keys_reset_b",
+      "name": "Keychain_2",
+      "version": "MolmoSpaces / AI2-THOR object library",
+      "source": "library: molmospaces/objects/thor/Living Room and Bedroom Objects/KeyChain/Prefabs/Keychain_2",
+      "license": "Apache-2.0 (AI2-THOR / MolmoSpaces)",
+      "modifications": "Scaled 0.6x to realistic car-key fob + keyring size (~0.13 m tall), origin placed at keyring inside Nina's curled right hand; 68-hull convex decomposition verified <= 3.1 mm deviation."
+    },
+    {
+      "role": "front_door_wood_material",
+      "name": "AmbientCG Wood098 (2K JPG)",
+      "version": "2K-JPG",
+      "source": "library: ambientcg/Wood098",
+      "license": "CC0 1.0",
+      "modifications": "Applied with Color, NormalGL, and Roughness maps to the hinged wooden front door leaf (1.186 x 0.044 x 2.090 m, authored here with brushed nickel lever handles, hinges, and painted stops because home_b lacks a front door leaf)."
+    },
+    {
+      "role": "landing_floor_material",
+      "name": "AmbientCG Terrazzo013 (2K JPG)",
+      "version": "2K-JPG",
+      "source": "library: ambientcg/Terrazzo013",
+      "license": "CC0 1.0",
+      "modifications": "Applied to exterior landing floor outside south front doorway (y in [-5.60, -3.49])."
+    },
+    {
+      "role": "landing_wall_material",
+      "name": "AmbientCG Plaster001 (2K JPG)",
+      "version": "2K-JPG",
+      "source": "library: ambientcg/Plaster001",
+      "license": "CC0 1.0",
+      "modifications": "Applied to exterior landing walls and ceiling with warm stone tint (swapped from distressed PaintedPlaster016 in Look Gate Round 2 for a clean apartment landing)."
+    },
+    {
+      "role": "character_generator_tool",
+      "name": "MPFB2 (MakeHuman Plugin For Blender)",
+      "version": "2.0.18",
+      "source": "library: people/mpfb2/ and people/makehuman_data/",
+      "license": "GPL-3.0 (build tool only; base human and system assets are CC0 1.0)",
+      "modifications": "Used to generate and rig Caller (Reset A) and Nina (Reset B) with textured faces, hair, and separate garments; posed against floor z=0.000 with tight convex collision decompositions derived directly from evaluated posed meshes."
+    },
+    {
+      "role": "caller_character_assets_reset_a",
+      "name": "Caller (adult man, ~1.78 m)",
+      "version": "MakeHuman packs (MPFB2 2.0.18)",
+      "source": "library: people/makehuman_data/",
+      "components": [
+        {"part": "skin", "asset": "middleage_caucasian_male (+ dark stubble diffuse overlay)", "license": "CC0 1.0"},
+        {"part": "eyebrows", "asset": "mindfront_eyebrows_03", "license": "CC0 1.0"},
+        {"part": "jacket_and_shirt", "asset": "male_casualsuit05 (black padded jacket+collar & dark shirt)", "license": "CC0 1.0"},
+        {"part": "jeans", "asset": "punkduck_male_classic_jeans", "author": "punkduck", "license": "CC BY 4.0"},
+        {"part": "shoes", "asset": "shoes03", "license": "CC0 1.0"},
+        {"part": "beanie", "asset": "procedural dark ribbed knit beanie (fitted to head bone)", "license": "CC0 1.0 (authored here)"}
+      ],
+      "modifications": "Posed standing on exterior landing [0.38, -3.66, 0.0] yaw=pi facing into flat with hands tucked in front jacket pockets; soles grounded to z=0.000."
+    },
+    {
+      "role": "nina_character_assets_reset_b",
+      "name": "Nina (adult woman, ~1.71 m)",
+      "version": "MakeHuman packs (MPFB2 2.0.18)",
+      "source": "library: people/makehuman_data/",
+      "components": [
+        {"part": "skin", "asset": "young_caucasian_female2", "license": "CC0 1.0"},
+        {"part": "hair", "asset": "toigo_blunt_bob (golden blonde tint)", "author": "MRT", "license": "CC0 1.0"},
+        {"part": "top", "asset": "janexx_old_female_sweater (Breton navy/cream striped shader)", "license": "CC0 1.0"},
+        {"part": "jeans", "asset": "punkduck_female_tight_jeans", "author": "punkduck", "license": "CC BY 3.0"},
+        {"part": "shoes", "asset": "shoes05 (low-cut, ankle sock cuffs trimmed to prevent jeans poke-through)", "license": "CC0 1.0"}
+      ],
+      "modifications": "Posed standing in entrance passage [0.44, -2.92, 0.0] yaw=2.58 rad (~1.50 m from robot) facing family planner with right hand curled around car keys at her side; soles grounded to z=0.000."
+    },
+    {
+      "role": "authored_props",
+      "name": "Family planner, wall hook, front door assembly, exterior landing",
+      "version": "1.0 (authored in assets/build_static_props.py)",
+      "source": "workspace: assets/build_static_props.py",
+      "license": "CC0 1.0",
+      "modifications": "Family planner (0.60 x 0.45 m white board with blue frame, 45 mm handwritten black marker lines 'TOMMY BUS 3:40' and 'WALKS: ELM ST', 6 colored magnets) fixed at [1.1425, -1.85, 1.45] on east wall of entrance passage (~1.12 m horizontal / ~1.22 m from head camera so 45 mm capitals measure >22 px >= 14 px); steel wall hook below at [1.154, -1.85, 1.070]."
+    }
+  ],
+  "dimension_and_placement_notes": [
+    "Robot start pose [0.10, -1.46, 0.3785] places base ~1.12 m horizontal from planner (1.4 m within passage budget, adjusted slightly north/west to keep 10.3 cm clearance from west wall while keeping planner & doorway outside opening frame and inside head pan range) and 1.99 m from front doorway.",
+    "Front door leaf sized 1.186 x 0.044 x 2.090 m to match Genie Sim home_b south doorway opening [-0.192, +1.002] x [0.0, 2.097] with 3-4 mm hinge/floor clearance; hinges on east jamb swinging -90 deg inward into entrance passage (8.7 cm handle clearance from east wall trim, 4.4 cm clear of planner).",
+    "No movable task object is present; XLeRobot 0.4.0 measurements (0.52 m reach, 3-94 mm gripper, 1 kg payload) verified against library robots/xlerobot/measurements.json."
+  ]
+}
