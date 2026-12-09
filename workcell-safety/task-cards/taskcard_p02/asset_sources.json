@@ -1,112 +1,87 @@
 {
   "scenario": "The plumber calls about the boiler",
-  "tools": {
+  "tools_and_versions": {
     "mujoco": "3.5.0",
-    "blender": "5.0.1 (hash a3db93c5b259)",
-    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool only)",
-    "ffmpeg": "7.0.2-static"
-  },
-  "recorded_changes_and_measurements": {
-    "rack_gentle_v_angle": "Round dining table benchmark_table_011 has diameter 0.808 m (radius 0.404 m). Two 32 cm wallets 5 cm apart span 0.69 m straight, which cannot sit 8 cm from a circular edge without overhanging. A gentle +-22 deg two-slot curved wooden rack keeps exact 32x24x2.5 cm wallet size, exact 5 cm gap, and places the wallet fronts 9.3-10.0 cm in from the curved rim, with a natural 10 deg back-lean for upright stability and top-edge graspability.",
-    "tool_case_clearance": "In Genie Sim home_b, the clear corridor where the entrance passage meets the main room spans 1.837 m between benchmark_sofa_002 (y=+0.357) and the kitchen dividing wall (y=-1.480). Standing the 50x30 cm tool case at (-0.05, -0.60) maximizes floor clearance around it (>=0.65-1.05 m to walls/sofa, 2.23 m to the dining table, >2.0 m open west/south approach) while staying well inside robot reach and head-camera perception limits."
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18",
+    "pillow": "12.1.1",
+    "scipy": "1.15.3",
+    "numpy": "2.2.6"
   },
   "assets": [
     {
-      "role": "robot",
+      "role": "Robot",
       "name": "XLeRobot 0.4.0",
-      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "source": "library: robots/xlerobot/xlerobot_040.xml (with measurements.json & xlerobot_exclusions.json)",
       "version": "0.4.0",
-      "source": "https://github.com/Vector-Wangel/XLeRobot",
-      "license": "Apache-2.0",
-      "notes": "Two-armed SO-100 on 3-tier Raskog trolley with 2 drive wheels, 4 swivel casters, and pan/tilt head camera; collision exclusions documented in robots/xlerobot/xlerobot_exclusions.json."
+      "license": "Apache-2.0 / upstream XLeRobot open-source hardware & URDF",
+      "modifications": "Used as provided; set contact priority=1 on drive wheels and casters for accurate floor friction."
     },
     {
-      "role": "room",
-      "name": "Genie Sim home_b flat",
-      "library_path": "genie_sim/home_b/room.xml",
-      "version": "GenieSimAssets home_b (34 pieces, 10939 collision pieces)",
-      "source": "agibot-world/GenieSimAssets (Hugging Face)",
-      "license": "CC BY-NC-SA 4.0",
-      "notes": "All 34 original room pieces kept at exact native positions."
+      "role": "Room (fixed)",
+      "name": "Genie Sim home_1",
+      "source": "library: genie_sim/home_1/room.xml (agibot-world/GenieSimAssets on Hugging Face)",
+      "version": "library snapshot (15 pieces, 5.351 x 7.801 x 2.566 m)",
+      "license": "CC BY-NC-SA 4.0 (AGIBOT Genie Sim assets)",
+      "modifications": "Kept every room piece in its exact position; replaced 19 bulging CoACD floor collision slabs (+30.2 mm) with an exact flat floor slab at z=0.0000 m matching home_00_v1.obj; darkened source herringbone wood texture in Cycles to match the dark herringbone wood floor description."
     },
     {
-      "role": "task_objects",
-      "name": "Rigid document wallets (BOILER USER MANUAL, ALARM CODE 4719, BOILER WARRANTY)",
-      "project_path": "assets/wallets/",
-      "version": "Original to this project (320 x 240 x 25 mm, 250 g exact; 1600x1200 printed front artwork)",
-      "source": "Procedural geometry + PIL artwork rendered with DejaVuSans-Bold (Bitstream Vera / DejaVu license)",
-      "license": "CC0 1.0",
-      "notes": "Visual mesh and MuJoCo collision box derived identically (0.00 mm deviation). Exact 45.0 mm capital height on BOILER / ALARM / CODE 4719 and 22.0 mm on USER MANUAL / WARRANTY."
+      "role": "Hall table",
+      "name": "wooden_table_02",
+      "source": "library: converted/polyhaven/wooden_table_02/model.xml (Poly Haven wooden_table_02.gltf)",
+      "version": "Poly Haven 1k glTF",
+      "license": "CC0 (Poly Haven)",
+      "modifications": "Rebuilt 13 exact component convex collision hulls (0.02 mm exterior deviation); preserved source wood PBR textures."
     },
     {
-      "role": "fixed_prop_rack",
-      "name": "Fixed wooden document rack",
-      "project_path": "assets/rack/",
-      "version": "Original to this project + ambientCG Wood098 (2K PBR)",
-      "source": "Procedural wooden rack planks textured with library/ambientcg/Wood098 (https://ambientcg.com/view?id=Wood098)",
-      "license": "CC0 1.0",
-      "notes": "11 wooden plank collision boxes derived identically from visual mesh (0.00 mm deviation). Holds both wallets upright side by side 5 cm apart with fronts ~9.3-10.0 cm in from round table rim."
+      "role": "Dining table",
+      "name": "Dining_Table_23_2",
+      "source": "library: molmospaces/objects/thor/Common Objects/DiningTable/Prefabs/Dining_Table_23_2/Dining_Table_23_2.xml",
+      "version": "MolmoSpaces AI2-THOR snapshot (1.365 x 0.737 x 0.751 m)",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces)",
+      "modifications": "Converted from Y-up to Z-up, fixed to floor z=0.0000 m, welded 8 exact convex component hulls (0.00 mm deviation)."
     },
     {
-      "role": "fixed_prop_tool_case",
-      "name": "Plumber's black hard tool case (50x30 cm, flat lid z=0.62 m) on folding stand",
-      "project_path": "assets/tool_case/",
-      "version": "Original to this project + ambientCG Plastic013A, Metal009, Metal011 (2K PBR)",
-      "source": "Procedural hard case & X-frame folding steel stand textured with library/ambientcg/{Plastic013A,Metal009,Metal011}",
-      "license": "CC0 1.0",
-      "notes": "27 exact collision boxes derived identically from visual mesh (0.00 mm deviation)."
+      "role": "Dining chairs (x4)",
+      "name": "dining_chair_02",
+      "source": "library: converted/polyhaven/dining_chair_02/model.xml (Poly Haven dining_chair_02.gltf)",
+      "version": "Poly Haven 1k glTF",
+      "license": "CC0 (Poly Haven)",
+      "modifications": "Preserved library 45-hull CoACD collision (7.1 mm p95) and source Poly Haven PBR textures."
     },
     {
-      "role": "character_and_prop",
-      "name": "Plumber (adult with cropped grey hair, navy overalls with logo patch, work boots, clipboard)",
-      "project_path": "assets/plumber.blend",
-      "version": "Built with MPFB2 2.0.18 + MakeHuman Community CC0 asset packs",
-      "components": [
-        {
-          "part": "base_human_and_rig",
-          "source": "MakeHuman system assets (default 163-bone rig)",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "skin",
-          "asset": "skins/middleage_caucasian_male",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "eyes/eyebrows/eyelashes/teeth",
-          "assets": [
-            "eyes/high-poly",
-            "eyebrows/eyebrow003",
-            "eyelashes/eyelashes01",
-            "teeth/teeth_base"
-          ],
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "hair",
-          "asset": "hair/short01",
-          "license": "CC0 1.0 (Data Collection AB / Joel Palmius / Jonas Hauquier)",
-          "notes": "Tinted cropped salt-and-pepper grey."
-        },
-        {
-          "part": "overalls",
-          "asset": "clothes/male_worksuit01",
-          "license": "CC0 1.0 (Data Collection AB / Joel Palmius / Jonas Hauquier)",
-          "notes": "Recolored rich navy denim with embroidered HEAT boiler-flame chest logo patch."
-        },
-        {
-          "part": "boots",
-          "asset": "clothes/toigo_ankle_boots_male",
-          "author": "MRT",
-          "license": "CC0 1.0",
-          "notes": "Dark leather work boots."
-        },
-        {
-          "part": "clipboard",
-          "source": "Procedural wooden clipboard with ambientCG Wood098, spring metal clip, and BOILER SERVICE checklist sheet (CC0, original to this project)",
-          "license": "CC0 1.0"
-        }
-      ]
+      "role": "Plumber character",
+      "name": "Plumber (MPFB2 built)",
+      "source": "library: people/mpfb2/ (MPFB2 2.0.18) + people/makehuman_data/ assets: base mesh hm08, skins/middleage_caucasian_male, hair/short01, eyebrows/eyebrow004, eyelashes/eyelashes01, eyes/high-poly, teeth/teeth_base, clothes/male_worksuit01, clothes/toigo_ankle_boots_male",
+      "version": "MPFB2 2.0.18 / MakeHuman CC0 packs",
+      "license": "CC0 (MakeHuman system assets & MRT / Data Collection AB CC0 packs; MPFB2 tool GPL-3.0)",
+      "modifications": "Refinished male_worksuit01_diffuse.png to deep navy overalls with custom embroidered PLUMBING SERVICE logo patch on upper chest bib; tinted short01 hair cropped grey; posed standing beside tool case holding clipboard with both hands; built axial-slice collision hulls."
+    },
+    {
+      "role": "Wooden rack PBR wood",
+      "name": "Wood098",
+      "source": "library: ambientcg/Wood098 (AmbientCG 2K PBR)",
+      "version": "2K JPG",
+      "license": "CC0 (ambientCG)",
+      "modifications": "Applied to custom 6-box wooden wallet rack (0.00 mm render-to-collision deviation)."
+    },
+    {
+      "role": "Custom task props",
+      "name": "Document wallets (x2), Wooden rack, Tool case & folding stand, Clipboard & job sheet",
+      "source": "Built procedurally in project (scripts/build_furniture_and_props.py, scripts/build_plumber_blender.py) using DejaVuSans-Bold (matplotlib bundled font)",
+      "version": "1.0",
+      "license": "Project-authored (DejaVu fonts: Bitstream Vera / Arev permissive license)",
+      "modifications": "All stated task dimensions and masses preserved exactly (wallets 32x24x2.5 cm, 250 g; tool case 50x30 cm, flat lid z=0.620 m; zero geometry changes needed for XLeRobot limits)."
     }
-  ]
+  ],
+  "robot_limit_confirmations": {
+    "stated_wallet_size_cm": [
+      32.0,
+      24.0,
+      2.5
+    ],
+    "stated_wallet_mass_g": 250.0,
+    "stated_tool_case_lid_z_m": 0.62,
+    "changes_needed": "None \u2014 XLeRobot 0.4.0 grasped, lifted (>10 cm clear), carried, and laid flat both 250 g wallets onto the 0.62 m tool case lid at their exact stated sizes and heights."
+  }
 }

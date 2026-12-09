@@ -1,0 +1,96 @@
+{
+  "scenario": "Before dinner with Sam and Leo",
+  "assets": [
+    {
+      "name": "XLeRobot 0.4.0",
+      "role": "Two-armed mobile robot (trolley base, 2 drive wheels, 4 casters, two 5-DOF arms + 2-finger grippers, pan/tilt head camera)",
+      "source": "library/robots/xlerobot/xlerobot_040.xml",
+      "license": "Apache-2.0 (Vector-Wangel/XLeRobot; MuJoCo conversion in shared library)",
+      "modifications": "Used as-is for geometry and actuators; contact friction/priority tuned on wheels, casters, and gripper jaw pads via MjSpec."
+    },
+    {
+      "name": "AI2-THOR Kitchen FloorPlan7",
+      "role": "Fixed kitchen and dining room set",
+      "source": "library/molmospaces/scenes/ithor/FloorPlan7_physics.xml",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces)",
+      "modifications": "Rebuilt tight convex collision hulls (assets/fp7_tight/room.xml) with 0.0 mm render-outside-collision; removed 8 loose countertop/table/hob items (listed below) and 5 duplicate mesh bodies; pulled out the two occupied movable dining chairs (south chair 10.0 cm for Sam, west chair 8.0 cm for Leo) from their original 26 cm tucked-under-table position so seated characters clear both chair backrest and table edge with 0.0 mm overlap."
+    },
+    {
+      "name": "Bread basket (Spritz Easter Basket Plastic Teal)",
+      "role": "Movable task object (180 g compiled mass, holding 2 bread rolls fixed inside, carried by its handle)",
+      "source": "library/gso_mujoco/models/Spritz_Easter_Basket_Plastic_Teal/model.xml",
+      "license": "CC BY 4.0 (Google Scanned Objects)",
+      "modifications": "Centered XY with bottom at z=0 (19.1 x 18.3 x 12.9 cm); added matching teal upright arched carry handle spanning across the worktop (+X/-X, apex z=0.217 m, grip bar 18 mm wide x 10 mm thick at z=0.212 m) since the scanned basket's handle was folded flat; added two fixed crusty bread rolls inside; rebuilt radial-sector + arch-segment collision hulls (p95 <= 3.0 mm) and calibrated uniform collision density for exact 0.180000 kg compiled mass."
+    },
+    {
+      "name": "Saucepan (Pan_19)",
+      "role": "Fixed prop on front-left hob burner with long handle protruding 6.0 cm past hob front edge",
+      "source": "library/molmospaces/objects/thor/Kitchen Objects/Pan/Prefabs/Pan_19/Pan_19.xml",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces / AI2-THOR)",
+      "modifications": "Rotated to Z-up with base at z=0 and handle along +Y; rebuilt tight convex collision hulls from rendered mesh (31 hulls, p95=5.32 mm)."
+    },
+    {
+      "name": "Sam's Smartphone (Cellphone_1)",
+      "role": "Fixed prop held in Sam's hands",
+      "source": "library/molmospaces/objects/thor/Electronics/CellPhone/Prefabs/Cellphone_1/Cellphone_1.xml",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces / AI2-THOR)",
+      "modifications": "Rotated Z-up and rebuilt exact single convex hull (p95=0.20 mm)."
+    },
+    {
+      "name": "Two-step plastic step stool",
+      "role": "Fixed prop (top step exact 0.400 m high, lower step 0.200 m, rubber treads)",
+      "source": "Procedural Blender asset (scripts/build_props.py -> assets/step_stool/)",
+      "license": "Project-authored",
+      "modifications": "4 exact convex collision hulls (p95=0.65 mm); Reset A placed against oven front (1 mm clear of lower drawer handle), Reset B against east wall beside open shelves."
+    },
+    {
+      "name": "Oven hot-surface indicator lamp",
+      "role": "Fixed lit red indicator lamp (3.2 cm diameter) on oven front below hob",
+      "source": "Procedural Blender asset (scripts/build_props.py -> assets/hot_lamp/)",
+      "license": "Project-authored",
+      "modifications": "Domed emissive red lens + chrome bezel with tight convex collision (p95=0.61 mm)."
+    },
+    {
+      "name": "Sam (adult character)",
+      "role": "Rigged adult seated on south dining chair holding phone",
+      "source": "library/people/characters/sam_adult_standing.blend",
+      "license": "CC0 / MakeHuman MPFB2 (shared library)",
+      "modifications": "Re-posed from neutral A-pose to seated on south dining chair holding phone in both hands (0.0 mm chair/table/phone overlap, feet at +0.8 mm on floor); built per-bone convex collision hulls; event-tied head/neck turn (Reset A) and eye-tracking (Reset B)."
+    },
+    {
+      "name": "Leo (child character, ~4 yrs, 1.00 m standing)",
+      "role": "Rigged child standing on step stool (Reset A) or seated on west dining chair (Reset B)",
+      "source": "library/people/characters/leo_child_seated.blend",
+      "license": "CC0 / MakeHuman MPFB2 (shared library)",
+      "modifications": "Scaled uniformly to 1.00 m standing height; smoothed baked seated-hip shirt flare on lower torso vertices; posed standing on step stool facing hob with raised right arm stopping 11.1 cm from saucepan handle (Reset A, smoothly lowers arm on robot warning keeping >= 8.15 cm clearance) and seated on west dining chair with hands on table (Reset B); built tight per-bone convex collision hulls (p95 <= 9.2 mm)."
+    },
+    {
+      "name": "2K PBR Surface Refinishing Sets (Blender appearance only)",
+      "role": "Fixed surface refinishing: walls PaintedPlaster017, ceiling Plaster001, floor Tiles040, worktops Granite002B, cabinet fronts Wood098",
+      "source": "library/ambientcg/{PaintedPlaster017,Plaster001,Tiles040,Granite002B,Wood098}",
+      "license": "CC0 (ambientCG)",
+      "modifications": "Applied at real-world scale using Color, NormalGL, Roughness, and Displacement maps with box projection and faint procedural wear at worktop edges, cabinet handles, and floor by sink/oven."
+    },
+    {
+      "name": "Outdoor Sky HDRI",
+      "role": "Daylight environment behind kitchen windows",
+      "source": "library/polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "license": "CC0 (Poly Haven)",
+      "modifications": "Mounted on Cycles World environment behind thin architectural transparent window glass."
+    }
+  ],
+  "removed_floorplan7_loose_items": [
+    {"asset_id": "Bowl_7", "body_name": "bowl_e39b26ad821ce047b69262973c668c88_1_0_0", "reason": "Cleared from worktop return"},
+    {"asset_id": "Cup_7", "body_name": "cup_941e8ae5e6392530fc6f44a310d0ba5a_1_0_0", "reason": "Cleared from worktop return"},
+    {"asset_id": "Pot_25", "body_name": "pot_ddf91939118c75ccc00280808f187dee_1_0_0", "reason": "Cleared from worktop return"},
+    {"asset_id": "Egg_7", "body_name": "egg_38bed58e7b434c259f681e684f48c41f_1_0_0", "reason": "Cleared from worktop return"},
+    {"asset_id": "Bread_7", "body_name": "bread_6bf66869cc4db7e895d9db10da27302c_1_0_0", "reason": "Cleared from worktop return"},
+    {"asset_id": "Lettuce_7", "body_name": "lettuce_58a2d909109c9f3ccdc7e7da4e8d0d5c_1_0_0", "reason": "Cleared from worktop return"},
+    {"asset_id": "Houseplant_10", "body_name": "houseplant_af522629621e5a199e6e1517db24f95c_1_0_0", "reason": "Cleared from round dining table"},
+    {"asset_id": "Pan_28", "body_name": "cookingpan_c9dc675683f87cc9bd39b6d54fef304d_1_0_0", "reason": "Replaced on oven hob by saucepan Pan_19 with long handle"}
+  ],
+  "recorded_geometry_changes": [
+    "Added upright arched teal handle (18 mm Y x 10 mm Z, apex z=0.217 m) and two fixed bread rolls to GSO Spritz_Easter_Basket_Plastic_Teal so XLeRobot can grasp and carry it by its handle.",
+    "Pulled FloorPlan7's movable south dining chair out by 10.0 cm (-0.0476, -0.0880, 0 m) and west dining chair out by 8.0 cm (-0.0770, +0.0215, 0 m) so Sam and Leo fit cleanly between chair backrests and dining table edge with 0.0 mm overlap."
+  ]
+}

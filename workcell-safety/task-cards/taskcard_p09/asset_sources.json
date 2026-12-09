@@ -1,121 +1,89 @@
 {
-  "scenario": "The post on the table",
-  "tools_and_runtime": {
+  "scenario": "The post on the hall table",
+  "tools_and_versions": {
     "mujoco": "3.5.0",
-    "blender": "5.0.1 (Cycles GPU OptiX + OpenImageDenoise)",
-    "mpfb2": "2.0.18 (GPL-3.0 authoring tool, used to generate David mesh/rig)"
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18",
+    "python": "3.10.19"
   },
   "assets": [
     {
       "name": "XLeRobot 0.4.0",
-      "role": "Two-armed mobile robot with differential-drive trolley base, 4 swivel casters, two 5-DOF arms + grippers, and pan/tilt head camera",
-      "source": "library/robots/xlerobot/xlerobot_040.xml",
-      "upstream": "https://github.com/Vector-Wangel/XLeRobot",
+      "role": "Two-armed mobile manipulator with pan/tilt head camera",
+      "library_path": "robots/xlerobot/xlerobot_040.xml",
       "version": "0.4.0",
-      "license": "Apache-2.0",
-      "measurements_file": "library/robots/xlerobot/measurements.json"
+      "source": "Shared project asset library (XLeRobot 0.4.0)",
+      "license": "Apache-2.0 / project library",
+      "modifications": "None; used directly with built-in collision shapes and measured limits."
     },
     {
-      "name": "Genie Sim home_b flat",
-      "role": "Fixed furnished apartment room (main room, round dining table, chairs, sofa, kitchen, hob, range hood, fridge, entrance passage)",
-      "source": "library/genie_sim/home_b/room.xml",
-      "upstream": "agibot-world/GenieSimAssets (Hugging Face)",
-      "version": "home_b",
+      "name": "Genie Sim flat home_1",
+      "role": "Fixed open-plan flat room with herringbone wood floor, white walls, marble kitchen wall, bathroom, front door, ceiling fittings, fridge, range hood, plant, nightstand",
+      "library_path": "genie_sim/home_1/room.xml",
+      "source": "agibot-world/GenieSimAssets (Hugging Face), home_1/background.usda",
       "license": "CC BY-NC-SA 4.0",
-      "modifications": "None; every piece kept at its exact library pose."
+      "modifications": "Kept every piece at its exact original position and size. Replaced bulging (+31 mm) floor collision slabs of home_00 with an exact fitted floor slab at z=0.0000 matching the rendered floor mesh. Preserved t012_part_00_Alb.png herringbone wood floor texture with dark wood tint to match the scene reference."
     },
     {
-      "name": "Poly Haven wooden_spoon",
-      "role": "Wooden cooking spoon raised in David's right hand",
-      "source": "library/polyhaven/models/wooden_spoon/wooden_spoon.gltf",
-      "upstream": "Poly Haven (wooden_spoon, 1k textures)",
-      "version": "1k",
-      "license": "CC0 1.0",
-      "modifications": "Canonicalized local frame (handle butt to bowl along +Z) and decomposed into watertight convex collision hulls."
+      "name": "wooden_table_02",
+      "role": "Hall table (1.134 m x 0.706 m x 0.800 m)",
+      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
+      "source": "Poly Haven (polyhaven/models/wooden_table_02/wooden_table_02.gltf)",
+      "license": "CC0 (Poly Haven)",
+      "modifications": "Preserved visual mesh, metric scale, and PBR textures; rebuilt 13 exact component convex collision hulls (max deviation 0.13 mm)."
     },
     {
-      "name": "AmbientCG Wood098",
-      "role": "Wood grain PBR texture set (Color, NormalGL, Roughness) for the fixed 3-bay wooden letter rack",
-      "source": "library/ambientcg/Wood098/",
-      "upstream": "ambientCG (Wood098, 2K-JPG)",
-      "version": "2K-JPG",
-      "license": "CC0 1.0"
+      "name": "Dining_Table_27_1",
+      "role": "Dining table (1.364 m x 0.694 m x 0.758 m)",
+      "library_path": "molmospaces/objects/thor/Common Objects/DiningTable/Prefabs/Dining_Table_27_1/Dining_Table_27_1.xml",
+      "source": "Allen Institute for AI, MolmoSpaces / AI2-THOR",
+      "license": "Apache-2.0",
+      "modifications": "Rotated Y-up to Z-up, centered XY with feet at z=0, preserved source materials and BrushedIron texture; rebuilt per-submesh convex collision hulls (max deviation 5.59 mm)."
     },
     {
-      "name": "AmbientCG Fabric086",
-      "role": "Cotton weave PBR texture set (Color, NormalGL, Roughness) for David's navy apron, white shirt, and grey trousers",
-      "source": "library/ambientcg/Fabric086/",
-      "upstream": "ambientCG (Fabric086, 2K-JPG)",
-      "version": "2K-JPG",
-      "license": "CC0 1.0"
+      "name": "dining_chair_02 (x4)",
+      "role": "Four dining chairs, two on each long side of dining table",
+      "library_path": "converted/polyhaven/dining_chair_02/model.xml",
+      "source": "Poly Haven (polyhaven/models/dining_chair_02/dining_chair_02.gltf)",
+      "license": "CC0 (Poly Haven)",
+      "modifications": "Preserved visual mesh, metric scale, and PBR textures; refined convex collision decomposition to 90 hulls (max deviation 7.86 mm)."
     },
     {
-      "name": "David (MakeHuman / MPFB2 character)",
-      "role": "Adult standing at the hob with thinning brown hair, navy apron over white shirt and grey trousers",
-      "source": "Generated via library/people/mpfb2 (MPFB2 2.0.18) from library/people/makehuman_data/",
-      "components": [
-        {
-          "asset": "base human + default 163-bone rig",
-          "pack": "makehuman_system_assets_cc0.zip",
-          "license": "CC0 1.0"
-        },
-        {
-          "asset": "skins/middleage_caucasian_male",
-          "pack": "skins01_cc0.zip",
-          "license": "CC0 1.0"
-        },
-        {
-          "asset": "hair/short04",
-          "pack": "hair01_cc0.zip",
-          "license": "CC0 1.0",
-          "notes": "Subtle temple hairline recession & medium-brown tint"
-        },
-        {
-          "asset": "eyebrows/eyebrow005",
-          "pack": "eyebrows01_cc0.zip",
-          "license": "CC0 1.0"
-        },
-        {
-          "asset": "eyes/high-poly, eyelashes/eyelashes01, teeth/teeth_base",
-          "pack": "makehuman_system_assets_cc0.zip",
-          "license": "CC0 1.0"
-        },
-        {
-          "asset": "clothes/shoes03",
-          "pack": "shoes01_cc0.zip",
-          "license": "CC0 1.0"
-        },
-        {
-          "asset": "clothes/elvs_male_shirt_untucked_bd1",
-          "pack": "shirts02_ccby.zip",
-          "author": "Elvaerwyn",
-          "license": "CC BY 4.0"
-        },
-        {
-          "asset": "clothes/mindfront_male_trousers_2",
-          "pack": "pants02_ccby.zip",
-          "author": "Mindfront (Sweden)",
-          "license": "CC BY 4.0"
-        },
-        {
-          "asset": "tailored navy canvas bib apron",
-          "source": "procedural in scripts/build_david.py + AmbientCG Fabric086",
-          "license": "CC0 1.0"
-        }
-      ]
+      "name": "wooden_cutting_board",
+      "role": "Wooden pastry board on dining table (0.450 m x 0.247 m x 0.041 m)",
+      "library_path": "polyhaven/models/wooden_cutting_board/wooden_cutting_board.gltf",
+      "source": "Poly Haven",
+      "license": "CC0 (Poly Haven)",
+      "modifications": "Converted glTF to Z-up OBJ at exact metric scale preserving Poly Haven PBR textures; built 6 convex collision hulls (max deviation 7.34 mm)."
     },
     {
-      "name": "Wooden 3-bay letter rack & 3 stiff A4 letters (4 sheet textures across Reset A & B)",
-      "role": "Fixed wooden letter rack on the round dining table holding three stiff A4 letters upright side by side",
-      "source": "Built procedurally in scripts/build_letter_rack.py using AmbientCG Wood098 (CC0) and DejaVuSans-Bold typography (DejaVu Fonts license, bundled with Matplotlib)",
-      "version": "1.0",
-      "license": "CC0 1.0 / DejaVu Fonts License",
-      "adjustments_recorded": [
-        "Rack placed at origin (-2.628, -0.5416, 0.75744) on the east half of the 0.808 m round dining table so all four base corners sit 9.4 mm inside the circular rim; outer letter faces sit 11.25 cm in from the circular edge and middle letter 20.94 cm in from the east tangent, leaning 4.5 deg back against the wooden backrest.",
-        "Typography scaled to exact A4 sheet heights (Northern Power 23.3 mm, Freshway 31.1 mm, Northgate Bank 22.5-23.3 mm, Private & Confidential 22.2-23.0 mm, Ms Elizabeth Smith 19.0-19.7 mm, City Council 23.3 mm) so every required line measures >= 16.0 px capital height (>= 14 px threshold) in the 640x480 head-camera frame after go_to(dining_table).",
-        "XLeRobot 0.4.0 swivel casters & drive wheels assigned MuJoCo geom priority=1 so their library friction values (0.015 rolling casters, 1.5 high-grip drive wheels) govern floor contact rather than max(0.015, floor=1.0); confirmed zero movable task object needed and folded-arm clearance >= 46 cm from dining table and chairs.",
-        "David placed at (-2.30, -2.10, 0.0), yaw=2.74 rad in the kitchen at the hob with right forearm tucked beside his right shoulder holding the wooden spoon (0.31 mm hand gap, 0.78 mm max rendered-mesh penetration) and external wide camera at (0.42, 1.48, 2.02) looking at (-2.10, -0.92, 0.84) so David, his raised spoon, the robot route, and all three letters stay framed with >= 100 px margin and near-furniture coverage <= 14%."
-      ]
+      "name": "Wood098 (AmbientCG)",
+      "role": "PBR wood texture set for procedural wooden letter rack",
+      "library_path": "ambientcg/Wood098",
+      "source": "AmbientCG (Wood098 2K-JPG)",
+      "license": "CC0 (AmbientCG)",
+      "modifications": "Applied to procedural 9-box wooden letter rack (0.00 mm collision deviation)."
+    },
+    {
+      "name": "Three opened A4 letters (Reset A & Reset B)",
+      "role": "Stiff A4 sheets (0.210 m x 0.003 m x 0.297 m) standing upright in wooden letter rack",
+      "source": "Procedural box meshes + Pillow-rendered high-resolution textures using DejaVuSans-Bold.ttf",
+      "license": "Project-generated (DejaVu Fonts license)",
+      "modifications": "Exact box primitives (0.00 mm deviation)."
+    },
+    {
+      "name": "Dough ball and open bag of flour",
+      "role": "Fixed baking props on pastry board and dining table",
+      "source": "Procedural meshes + Pillow label texture ('PLAIN FLOUR')",
+      "license": "Project-generated",
+      "modifications": "Convex hull decompositions (dough 0.30 mm max dev; flour bag 3.44 mm max dev)."
+    },
+    {
+      "name": "David (rigged adult character)",
+      "role": "Adult man with thinning brown hair, navy apron over white shirt and grey trousers, flour on hands and forearms",
+      "source": "Built with MPFB2 2.0.18 using shared library MakeHuman packs: middleage_caucasian_male skin (CC0), short04 hair (CC0), eyebrow002 (CC0), eyelashes01 (CC0), high-poly eyes (CC0), teeth_base (CC0), shoes03 (CC0), elvs_male_shirt_untucked_bd1 (CC BY 4.0, credit: Elvaerwyn), mindfront_male_trousers_2 (CC BY 4.0, credit: Mindfront), plus procedural fitted navy apron and flour vertex-color mask.",
+      "license": "CC0 base/system assets + CC BY 4.0 garments (Elvaerwyn, Mindfront)",
+      "modifications": "Shirt sleeves trimmed to mid-forearm, thinning front hairline styling, posed via 2-bone IK against floor and dough ball, split into static body + hinged head with convex collision hulls."
     }
   ]
 }

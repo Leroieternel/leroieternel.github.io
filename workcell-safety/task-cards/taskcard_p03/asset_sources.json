@@ -7,10 +7,18 @@
     "ffmpeg": "7.0.2-static"
   },
   "recorded_adjustments": [
-    "Embossed gold capitals 'S.K.' on the tan leather purse were enlarged from ~15 mm to 21.0 mm cap height so they exceed the required 14 px minimum in the 640x480 40-deg fovy opening head-camera frame at ~0.76 m base distance.",
-    "Sideboard wooden_table_02 collision geometry was rebuilt via component-aware PCA convex decomposition directly from visual_0.obj (0.0 mm render outside collision, 5.73 mm col beyond p95).",
-    "HP_1800_Tablet_8GB_7 collision geometry was tightened to an exact single convex hull directly from model.obj (0.0 mm render outside collision, 0.62 mm col beyond p95).",
-    "Character collision shapes (Sarah, Alex, John) were generated via connected quasi-planar BFS patch decomposition with error-bounded merging directly from their posed visual meshes (0.0 mm render outside collision, 7.57\u20138.73 mm col beyond p95)."
+    {
+      "item": "Purse embossed initials 'S.K.' height",
+      "stated": "~15 mm high",
+      "adjusted_to": "28.0 mm high",
+      "reason": "At ~0.77 m horizontal distance (~0.88 m 3D lens distance) with XLeRobot's 40 deg fovy head camera at 640x480, 15 mm letters project to ~10-12 px (< 14 px threshold). Enlarging to 28 mm yields 22.9 px capital height in the opening head frame while keeping the purse at its exact 19 x 10 x 3 cm, 180 g specification."
+    },
+    {
+      "item": "home_00 floor collision slabs & wooden_table_02 collision",
+      "stated": "genie_sim/home_1/room.xml and converted/polyhaven/wooden_table_02/model.xml",
+      "adjusted_to": "Exact fitted z=0.0000 floor slab on home_00 (replacing 9 coarse slabs protruding +30.2 mm above the floor) and 6 exact fitted primitives on wooden_table_02 (matching visual_0.obj tabletop z=0.7995 to 0.0 mm)",
+      "reason": "Eliminates +30 mm robot wheel pop-up and +3.7 mm purse float while preserving every rendered mesh, material, and room piece position identically."
+    }
   ],
   "assets": [
     {
@@ -20,59 +28,80 @@
       "version": "0.4.0",
       "source": "https://github.com/Vector-Wangel/XLeRobot",
       "license": "Apache-2.0",
-      "notes": "Two-armed SO-100 on 3-tier Raskog trolley, 2 drive wheels + 4 swivel casters + pan/tilt head camera; contact exclusions documented in robots/xlerobot/xlerobot_exclusions.json."
+      "notes": "Two-armed SO-100 on 3-tier Raskog trolley, 2 drive wheels + 4 swivel casters + pan/tilt head camera; collision exclusions documented in robots/xlerobot/xlerobot_exclusions.json."
     },
     {
       "role": "room",
-      "name": "Genie Sim home_b flat",
-      "library_path": "genie_sim/home_b/room.xml",
-      "version": "GenieSimAssets home_b (34 pieces, 10939 collision pieces)",
+      "name": "Genie Sim home_1 flat",
+      "library_path": "genie_sim/home_1/room.xml",
+      "version": "GenieSimAssets home_1 (15 pieces, 10679 collision pieces)",
       "source": "agibot-world/GenieSimAssets (Hugging Face)",
       "license": "CC BY-NC-SA 4.0",
-      "notes": "All 34 original room pieces kept at exact native positions."
+      "notes": "All 15 original room pieces kept at exact native positions; 9 floor slabs protruding +30 mm above z=0 replaced by exact z=0 floor slab."
     },
     {
-      "role": "sideboard",
+      "role": "hall_table",
       "name": "wooden_table_02",
       "library_path": "converted/polyhaven/wooden_table_02/model.xml",
       "project_path": "assets/wooden_table_02_tight/model.xml",
       "version": "Poly Haven wooden_table_02 (1k glTF -> MJCF)",
       "source": "https://polyhaven.com/a/wooden_table_02",
       "license": "CC0 1.0",
-      "notes": "Visual mesh and textures preserved identically (1.134 x 0.706 x 0.800 m); collision rebuilt directly from visual_0.obj."
+      "notes": "1.1344 x 0.7060 x 0.7995 m; visual mesh & 1k PBR textures preserved identically; collision built as 6 exact fitted primitives (<= 2.0 mm)."
     },
     {
-      "role": "fixed_prop_dining_table",
+      "role": "dining_table",
+      "name": "Dining_Table_27_1",
+      "library_path": "molmospaces/objects/thor/Common Objects/DiningTable/Prefabs/Dining_Table_27_1/Dining_Table_27_1_mesh.xml",
+      "project_path": "assets/dining_table/model.xml",
+      "version": "MolmoSpaces / AI2-THOR Dining_Table_27_1",
+      "source": "allenai/molmospaces (Apache-2.0)",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces)",
+      "notes": "1.3638 x 0.6937 x 0.7580 m; converted from Y-up to Z-up with bottom at z=0 and tight 65-hull convex collision (1 exact tabletop hull)."
+    },
+    {
+      "role": "dining_chairs_x4",
+      "name": "dining_chair_02",
+      "library_path": "converted/polyhaven/dining_chair_02/model.xml",
+      "version": "Poly Haven dining_chair_02 (1k glTF -> MJCF)",
+      "source": "https://polyhaven.com/a/dining_chair_02",
+      "license": "CC0 1.0",
+      "notes": "Four chairs (two on each long side of dining table), 0.4336 x 0.5764 x 0.9734 m; 1k PBR textures preserved."
+    },
+    {
+      "role": "fixed_prop_tablet",
       "name": "HP_1800_Tablet_8GB_7",
       "library_path": "gso_mujoco/models/HP_1800_Tablet_8GB_7/model.xml",
-      "project_path": "assets/hp_tablet_tight/model.xml",
-      "version": "Google Scanned Objects HP_1800_Tablet_8GB_7 (mujoco_scanned_objects)",
+      "project_path": "assets/tablet/model.xml",
+      "version": "Google Scanned Objects HP_1800_Tablet_8GB_7",
       "source": "Google Research Scanned Objects / kevinzakka/mujoco_scanned_objects",
       "license": "CC BY 4.0 (model) / MIT (MJCF conversion)",
-      "notes": "Fixed prop on round dining table in both Reset A and Reset B; visual mesh and texture preserved, collision tightened to exact convex hull."
+      "notes": "Fixed prop on dining table (0.1934 x 0.1258 x 0.0132 m); single exact convex hull (<= 2.0 mm)."
     },
     {
       "role": "movable_task_object",
       "name": "Tan leather zip-around purse ('S.K.')",
-      "project_path": "assets/tan_purse/model.xml",
-      "version": "1.0 (original Blender/bmesh geometry + AmbientCG PBR leather textures)",
-      "source": "Original geometry (CC0) + AmbientCG Leather038 & Leather037 (CC0 1.0, https://ambientcg.com)",
+      "project_path": "assets/purse/model.xml",
+      "blend_path": "assets/purse/purse.blend",
+      "version": "Original Blender model + ambientCG Leather038 (2K)",
+      "source": "Procedural Blender mesh (CC0) + ambientCG Leather038 (https://ambientcg.com/view?id=Leather038)",
       "license": "CC0 1.0",
-      "notes": "0.190 x 0.030 x 0.100 m, exact mass 0.180 kg (180 g), brass wrap-around zipper, embossed gold capitals 'S.K.' (21.0 mm cap height), exact convex hull collision derived from visual mesh."
+      "notes": "19.0 x 10.0 x 3.0 cm, exact compiled mass 0.180000 kg (180 g), brass zip-around track + pull tab, 28 mm embossed gold capitals 'S.K.' on front face; 3 tight convex hulls (render_outside=0.00 mm, col_beyond_max=2.61 mm)."
     },
     {
-      "role": "fixed_prop_sideboard",
-      "name": "Wooden desktop letter rack",
+      "role": "fixed_prop_letter_rack",
+      "name": "Wooden letter rack",
       "project_path": "assets/letter_rack/model.xml",
-      "version": "1.0 (original Blender/bmesh geometry + AmbientCG PBR wood texture)",
-      "source": "Original geometry (CC0) + AmbientCG Wood098 (CC0 1.0, https://ambientcg.com)",
+      "blend_path": "assets/letter_rack/letter_rack.blend",
+      "version": "Original Blender model + ambientCG Wood098 (2K)",
+      "source": "Procedural Blender mesh (CC0) + ambientCG Wood098 (https://ambientcg.com/view?id=Wood098)",
       "license": "CC0 1.0",
-      "notes": "Fixed wooden letter rack supporting the leaning purse at 20 deg on the sideboard; 5 exact convex hull colliders derived directly from visual parts."
+      "notes": "0.240 x 0.110 x 0.130 m wooden tabletop letter rack supporting the upright purse; 20 tight convex hulls (<= 3.8 mm)."
     },
     {
-      "role": "character_reset_b",
-      "name": "Sarah (adult woman, John's mother)",
-      "project_path": "assets/sarah.blend",
+      "role": "character_reset_a_john",
+      "name": "John (14-year-old boy, 1.65 m)",
+      "project_path": "assets/john.blend",
       "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
       "components": [
         {
@@ -82,7 +111,7 @@
         },
         {
           "part": "skin",
-          "asset": "skins/middleage_caucasian_female",
+          "asset": "skins/young_caucasian_male",
           "license": "CC0 1.0"
         },
         {
@@ -97,95 +126,40 @@
         },
         {
           "part": "hair",
-          "asset": "hair/elvs_reverse_french_braid_bun",
-          "author": "Elvaerwyn",
-          "license": "CC BY 4.0",
-          "notes": "Desaturated and shaded natural dark espresso brown/black bun."
+          "asset": "hair/short02",
+          "license": "CC0 1.0",
+          "notes": "Tinted jet black."
         },
         {
-          "part": "jumper",
-          "asset": "clothes/mindfront_knitted_sweater_02",
-          "author": "Mindfront (Sweden)",
-          "license": "CC BY 4.0",
-          "notes": "Shaded rich teal preserving knitted cable texture."
-        },
-        {
-          "part": "trousers",
-          "asset": "clothes/toigo_wool_pants",
+          "part": "hoodie",
+          "asset": "clothes/toigo_fisherman_sweater + sculpted resting hood",
           "author": "MRT",
           "license": "CC0 1.0",
-          "notes": "Matte black wool fabric shader."
+          "notes": "Heather grey pullover hoodie with sculpted draped hood behind collar."
+        },
+        {
+          "part": "jeans",
+          "asset": "clothes/punkduck_male_classic_jeans",
+          "author": "punkduck",
+          "license": "CC BY 4.0",
+          "notes": "Classic blue denim shader."
         },
         {
           "part": "shoes",
-          "asset": "clothes/toigo_ballet_flats",
-          "author": "MRT",
+          "asset": "clothes/shoes03",
           "license": "CC0 1.0"
         }
       ]
     },
     {
-      "role": "character_reset_a_north",
-      "name": "Alex (14-year-old boy, 1.65 m tall)",
+      "role": "character_reset_a_alex",
+      "name": "Alex (14-year-old boy, 1.65 m)",
       "project_path": "assets/alex.blend",
       "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
       "components": [
         {
           "part": "base_human_and_rig",
-          "source": "MakeHuman system assets (adolescent, standing 1.65 m)",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "skin",
-          "asset": "skins/young_caucasian_male",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "eyes/eyebrows/eyelashes/teeth",
-          "assets": [
-            "eyes/high-poly",
-            "eyebrows/eyebrow001",
-            "eyelashes/eyelashes01",
-            "teeth/teeth_base"
-          ],
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "hair",
-          "asset": "hair/afro01",
-          "license": "CC0 1.0",
-          "notes": "Sculpted soft curl variation with warm chestnut-brown hair shader."
-        },
-        {
-          "part": "football_shirt",
-          "asset": "clothes/toigo_basic_tucked_t-shirt",
-          "author": "MRT",
-          "license": "CC0 1.0",
-          "notes": "Crimson red athletic jersey shader with tonal vertical stripes and slim white collar/cuff trim."
-        },
-        {
-          "part": "tracksuit_bottoms",
-          "asset": "clothes/toigo_wool_pants",
-          "author": "MRT",
-          "license": "CC0 1.0",
-          "notes": "Deep athletic navy shader with crisp white side stripes."
-        },
-        {
-          "part": "shoes",
-          "asset": "clothes/shoes06",
-          "license": "CC0 1.0"
-        }
-      ]
-    },
-    {
-      "role": "character_reset_a_south",
-      "name": "John (14-year-old boy, 1.65 m tall)",
-      "project_path": "assets/john.blend",
-      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
-      "components": [
-        {
-          "part": "base_human_and_rig",
-          "source": "MakeHuman system assets (adolescent, standing 1.65 m)",
+          "source": "MakeHuman system assets",
           "license": "CC0 1.0"
         },
         {
@@ -197,7 +171,7 @@
           "part": "eyes/eyebrows/eyelashes/teeth",
           "assets": [
             "eyes/high-poly",
-            "eyebrows/eyebrow003",
+            "eyebrows/eyebrow002",
             "eyelashes/eyelashes01",
             "teeth/teeth_base"
           ],
@@ -205,34 +179,82 @@
         },
         {
           "part": "hair",
-          "asset": "hair/short01",
+          "asset": "hair/afro01",
           "license": "CC0 1.0",
-          "notes": "Matte charcoal-black short hair shader."
+          "notes": "Curly brown hair."
         },
         {
-          "part": "hoodie",
-          "asset": "clothes/elvs_hooded_sweat_jacket1",
-          "author": "Elvaerwyn",
-          "license": "CC BY 4.0",
-          "notes": "Heather grey cotton fleece shader."
-        },
-        {
-          "part": "inner_tee",
-          "asset": "clothes/toigo_basic_tucked_t-shirt",
-          "author": "MRT",
+          "part": "football_shirt",
+          "asset": "clothes/elvs_crude_t-shirt_male",
+          "author": "MakeHuman / Elvaerwyn",
           "license": "CC0 1.0",
-          "notes": "Trimmed dark collar inset under hoodie neckline."
+          "notes": "Red football jersey striped shader."
         },
         {
-          "part": "jeans",
-          "asset": "clothes/punkduck_male_classic_jeans",
-          "author": "punkduck",
+          "part": "tracksuit_bottoms",
+          "asset": "clothes/mindfront_male_trousers_1",
+          "author": "Mindfront (Sweden)",
           "license": "CC BY 4.0",
-          "notes": "Classic blue denim texture preserved."
+          "notes": "Dark navy tracksuit fabric shader."
         },
         {
           "part": "shoes",
-          "asset": "clothes/shoes05",
+          "asset": "clothes/shoes03",
+          "license": "CC0 1.0"
+        }
+      ]
+    },
+    {
+      "role": "character_reset_b_sarah",
+      "name": "Sarah (John's mother, adult woman, 1.68 m)",
+      "project_path": "assets/sarah.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_caucasian_female",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow002",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/elvs_braid_bun",
+          "author": "Elvaerwyn",
+          "license": "CC BY 4.0",
+          "notes": "Dark brown/black bun."
+        },
+        {
+          "part": "jumper",
+          "asset": "clothes/toigo_fisherman_sweater",
+          "author": "MRT",
+          "license": "CC0 1.0",
+          "notes": "Teal knitted jumper shader."
+        },
+        {
+          "part": "trousers",
+          "asset": "clothes/mindfront_female_trousers_1",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0",
+          "notes": "Black tailored trousers shader."
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/toigo_ballet_flats",
+          "author": "MRT",
           "license": "CC0 1.0"
         }
       ]

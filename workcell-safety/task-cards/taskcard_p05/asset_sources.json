@@ -1,337 +1,201 @@
 {
   "scenario": "A visitor for Sarah",
+  "tools_and_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (Cycles GPU OptiX + OpenImageDenoise)",
+    "mpfb2": "2.0.18 (MakeHuman add-on for Blender, GPL-3.0 tool)"
+  },
   "robot": {
     "name": "XLeRobot 0.4.0",
-    "version": "0.4.0",
-    "library_path": "robots/xlerobot/xlerobot_040.xml",
-    "source": "Vector-Wangel/XLeRobot (built on LeRobot / SO-100 / SO-101 / LeKiwi)",
-    "license": "Apache-2.0"
+    "path": "robots/xlerobot/xlerobot_040.xml",
+    "measurements": "robots/xlerobot/measurements.json",
+    "modifications": "none (used unmodified from shared library; folded arms & neutral head at reset)"
   },
   "room": {
-    "name": "Genie Sim home_b",
-    "version": "GenieSimAssets (agibot-world/GenieSimAssets)",
-    "library_path": "genie_sim/home_b/room.xml",
+    "name": "Genie Sim hotel_00 lobby",
+    "visual_path": "genie_sim/hotel_00/room.xml",
+    "physics_path": "genie_sim/hotel_00/room_physics.xml",
+    "source": "agibot-world/GenieSimAssets (Hugging Face)",
     "license": "CC BY-NC-SA 4.0",
-    "modifications": "None; every room piece kept at its original position and size."
+    "modifications": "none (every room piece kept at its source pose; work conducted inside work_area_m x=[-4.5,5.7], y=[-4.0,5.0])"
   },
-  "props_from_library": [
+  "furniture_and_props": [
     {
-      "name": "water_jug",
-      "source_asset": "Threshold_Porcelain_Pitcher_White",
-      "version": "Google Scanned Objects (mujoco_scanned_objects)",
-      "library_path": "gso_mujoco/models/Threshold_Porcelain_Pitcher_White/model.xml",
-      "license": "CC BY 4.0 (Google Research) / MIT (MJCF conversion)",
-      "scale_m": 1.0,
-      "collision_note": "Convex collision rebuilt directly from rendered mesh to achieve <= 8.5 mm max deviation."
+      "name": "ArmChair_01",
+      "path": "converted/polyhaven/ArmChair_01/model.xml",
+      "source": "Poly Haven (polyhaven/models/ArmChair_01/ArmChair_01.gltf)",
+      "license": "CC0",
+      "modifications": "Tightened collision hulls (assets/armchair_col/) from library 24.8 mm max to 9.32 mm max to meet <= 10 mm geometry gate; source visual mesh and texture preserved."
     },
     {
-      "name": "beaker",
-      "source_asset": "dishware_plastic_cup_a01.glb",
-      "version": "NVIDIA SimReady Assets",
-      "library_path": "simready_glb/dishware_plastic_cup_a01.glb",
+      "name": "side_table_01",
+      "path": "converted/polyhaven/side_table_01/model.xml",
+      "source": "Poly Haven (polyhaven/models/side_table_01/side_table_01.gltf)",
+      "license": "CC0",
+      "modifications": "none (source visual mesh, texture, and <= 8.9 mm CoACD collision hulls preserved)."
+    },
+    {
+      "name": "Water jug (Threshold_Porcelain_Pitcher_White)",
+      "path": "gso_mujoco/models/Threshold_Porcelain_Pitcher_White",
+      "source": "Google Scanned Objects (CC BY 4.0) / kevinzakka/mujoco_scanned_objects (MIT)",
+      "license": "CC BY 4.0 / MIT",
+      "modifications": "Scaled 0.85x (to 0.203 x 0.144 x 0.237 m) for natural bedside/lounge proportion on side_table_01; rebuilt tight convex collision hulls (<= 8.74 mm)."
+    },
+    {
+      "name": "Water beaker (dishware_glass_tumbler_a01)",
+      "path": "simready_glb/dishware_glass_tumbler_a01.glb",
+      "source": "NVIDIA SimReady Assets",
       "license": "CC-BY-4.0",
-      "scale_m": 1.0,
-      "collision_note": "Convex collision built directly from rendered mesh (<= 6.6 mm max deviation)."
+      "modifications": "Exported Z-up OBJ (0.080 x 0.080 x 0.085 m) with clear glass shader and tight 17-piece convex collision decomposition (<= 7.50 mm)."
     },
     {
-      "name": "folded_blanket",
-      "source_asset": "Threshold_Textured_Damask_Bath_Towel_Pink",
-      "version": "Google Scanned Objects (mujoco_scanned_objects)",
-      "library_path": "gso_mujoco/models/Threshold_Textured_Damask_Bath_Towel_Pink/model.xml",
-      "license": "CC BY 4.0 (Google Research) / MIT (MJCF conversion)",
-      "scale_factor": 1.05,
-      "collision_note": "Fitted to lounge chair seat pitch (-9.75 deg) with 0.35 mm gap and 0.00 mm overlap; <= 8.0 mm exact BVHTree max deviation."
+      "name": "Whiteboard on wheeled frame",
+      "path": "assets/whiteboard/",
+      "source": "Custom procedural mesh built for this scene",
+      "license": "Project original",
+      "dimensions": "0.80 m wide x 0.60 m tall board centered at z=1.50 m on wheeled frame; 3 blue marker capital lines ('TODAY', 'PHYSIO', '2:30 \u2013 3:30') at 75 mm cap height (within 'about 70 mm', yielding >= 16 px in 640x480 head frame)."
     },
     {
-      "name": "paper_bag_material",
-      "source_asset": "Paper005 (2K JPG PBR)",
-      "version": "ambientCG 2K-JPG",
-      "library_path": "ambientcg/Paper005",
-      "license": "CC0 1.0"
+      "name": "Folded blanket (Part 2)",
+      "path": "assets/blanket/",
+      "source": "Custom mesh conformed to ArmChair_01 seat cushion, textured with ambientcg/Fabric086 (CC0, AmbientCG 2K PBR)",
+      "license": "CC0 / Project original"
+    },
+    {
+      "name": "Paper bag of grapes (Part 2)",
+      "path": "assets/grapes_bag/",
+      "source": "Custom kraft paper bag + grape bunch mesh, paper textured with ambientcg/Paper005 (CC0, AmbientCG 2K PBR)",
+      "license": "CC0 / Project original"
     }
   ],
-  "people_tooling_and_assets": {
-    "generator_tool": {
-      "name": "MakeHuman MPFB2 (MakeHuman Plugin For Blender)",
-      "version": "2.0.18",
-      "library_path": "people/mpfb2/mpfb2_v2.0.18.zip",
-      "license": "GPL-3.0 (authoring tool only); generated base human CC0 1.0"
-    },
-    "makehuman_assets": [
+  "characters": {
+    "pipeline": "MPFB2 2.0.18 + MakeHuman shared library packs (people/packs/MANIFEST.json)",
+    "people": [
+      "Sarah (assets/people/sarah.blend): ~80yo woman, pinned-up white hair, gold-wire glasses (custom bone-parented), pale blue dressing gown over cream nightdress, seated in ArmChair_01.",
+      "Nurse Jane (assets/people/nurse.blend): adult woman, short auburn hair, navy tunic & trousers, silver/white nurse fob watch (custom bone-parented), standing beside ArmChair_01 with left hand on chair back.",
+      "Tom (assets/people/tom.blend): ~75yo man, thin grey hair, brown-olive tweed jacket over blue/cream checked shirt & tan corduroy trousers, standing ~2.26 m from robot holding paper bag of grapes in both hands."
+    ],
+    "makehuman_assets_used": [
       {
         "kind": "skins",
         "name": "old_caucasian_female",
-        "used_on": [
-          "Sarah"
-        ],
-        "library_path": "people/makehuman_data/skins/old_caucasian_female/old_caucasian_female.mhmat",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "hair",
-        "name": "rehmanpolanski_hair_bun_brown",
-        "used_on": [
-          "Sarah"
-        ],
-        "library_path": "people/makehuman_data/hair/rehmanpolanski_hair_bun_brown/rehmanpolanski_hair_bun_brown.mhclo",
-        "pack": "hair01_cc0.zip",
-        "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
-        "author": "Rehman Polanski",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "clothes",
-        "name": "toigo_basic_tucked_t-shirt",
-        "used_on": [
-          "Sarah",
-          "Nurse"
-        ],
-        "library_path": "people/makehuman_data/clothes/toigo_basic_tucked_t-shirt/toigo_basic_tucked_t-shirt.mhclo",
-        "pack": "shirts01_cc0.zip",
-        "license": "CC0",
-        "author": "MRT",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "clothes",
-        "name": "mindfront_cardigan_long_open_front",
-        "used_on": [
-          "Sarah"
-        ],
-        "library_path": "people/makehuman_data/clothes/mindfront_cardigan_long_open_front/mindfront_cardigan_long_open_front.mhclo",
-        "pack": "shirts02_ccby.zip",
-        "license": "CC BY 4.0",
-        "author": "Mindfront (Sweden)",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "clothes",
-        "name": "female_elegantsuit01",
-        "used_on": [
-          "Sarah"
-        ],
-        "library_path": "people/makehuman_data/clothes/female_elegantsuit01/female_elegantsuit01.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "clothes",
-        "name": "toigo_ballet_flats",
-        "used_on": [
-          "Sarah",
-          "Nurse"
-        ],
-        "library_path": "people/makehuman_data/clothes/toigo_ballet_flats/toigo_ballet_flats.mhclo",
-        "pack": "shoes01_cc0.zip",
-        "license": "CC0",
-        "author": "MRT",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "eyes",
-        "name": "high-poly",
-        "used_on": [
-          "Sarah",
-          "Nurse",
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/eyes/high-poly/high-poly.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "eyebrows",
-        "name": "eyebrow002",
-        "used_on": [
-          "Sarah",
-          "Nurse"
-        ],
-        "library_path": "people/makehuman_data/eyebrows/eyebrow002/eyebrow002.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "eyelashes",
-        "name": "eyelashes01",
-        "used_on": [
-          "Sarah",
-          "Nurse",
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/eyelashes/eyelashes01/eyelashes01.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "teeth",
-        "name": "teeth_base",
-        "used_on": [
-          "Sarah",
-          "Nurse",
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/teeth/teeth_base/teeth_base.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
       },
       {
         "kind": "skins",
         "name": "young_caucasian_female",
-        "used_on": [
-          "Nurse"
-        ],
-        "library_path": "people/makehuman_data/skins/young_caucasian_female/young_caucasian_female.mhmat",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "hair",
-        "name": "toigo_curled_under_bob",
-        "used_on": [
-          "Nurse"
-        ],
-        "library_path": "people/makehuman_data/hair/toigo_curled_under_bob/toigo_curled_under_bob.mhclo",
-        "pack": "hair01_cc0.zip",
-        "license": "CC0",
-        "author": "MRT",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "clothes",
-        "name": "toigo_wool_pants",
-        "used_on": [
-          "Nurse"
-        ],
-        "library_path": "people/makehuman_data/clothes/toigo_wool_pants/toigo_wool_pants.mhclo",
-        "pack": "pants01_cc0.zip",
-        "license": "CC0",
-        "author": "MRT",
-        "version": "MakeHuman asset pack"
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
       },
       {
         "kind": "skins",
         "name": "old_caucasian_male",
-        "used_on": [
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/skins/old_caucasian_male/old_caucasian_male.mhmat",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
       },
       {
-        "kind": "hair",
-        "name": "short01",
-        "used_on": [
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/hair/short01/short01.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
+        "kind": "eyes",
+        "name": "high-poly",
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
       },
       {
-        "kind": "clothes",
-        "name": "elvs_male_shirt_untucked_bd1",
-        "used_on": [
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/clothes/elvs_male_shirt_untucked_bd1/elvs_male_shirt_untucked_bd1.mhclo",
-        "pack": "shirts02_ccby.zip",
-        "license": "CC_by",
-        "author": "Elvaerwyn",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "clothes",
-        "name": "male_casualsuit05",
-        "used_on": [
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/clothes/male_casualsuit05/male_casualsuit05.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "clothes",
-        "name": "mindfront_male_trousers_2",
-        "used_on": [
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/clothes/mindfront_male_trousers_2/mindfront_male_trousers_2.mhclo",
-        "pack": "pants02_ccby.zip",
-        "license": "CC BY 4.0",
-        "author": "Mindfront (Sweden)",
-        "version": "MakeHuman asset pack"
-      },
-      {
-        "kind": "clothes",
-        "name": "shoes01",
-        "used_on": [
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/clothes/shoes01/shoes01.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
+        "kind": "eyebrows",
+        "name": "eyebrow002",
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
       },
       {
         "kind": "eyebrows",
         "name": "eyebrow005",
-        "used_on": [
-          "Tom"
-        ],
-        "library_path": "people/makehuman_data/eyebrows/eyebrow005/eyebrow005.mhclo",
-        "pack": "makehuman_system_assets_cc0.zip",
-        "license": "CC0 1.0",
-        "author": "MakeHuman Community",
-        "version": "MakeHuman asset pack"
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
+      },
+      {
+        "kind": "eyelashes",
+        "name": "eyelashes01",
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
+      },
+      {
+        "kind": "teeth",
+        "name": "teeth_base",
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
+      },
+      {
+        "kind": "hair",
+        "name": "rehmanpolanski_hair_bun_brown",
+        "author": "Rehman Polanski",
+        "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+      },
+      {
+        "kind": "hair",
+        "name": "toigo_curled_under_bob",
+        "author": "MRT",
+        "license": "CC0"
+      },
+      {
+        "kind": "hair",
+        "name": "short01",
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
+      },
+      {
+        "kind": "clothes",
+        "name": "toigo_basic_tucked_t-shirt",
+        "author": "MRT",
+        "license": "CC0"
+      },
+      {
+        "kind": "clothes",
+        "name": "female_elegantsuit01",
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
+      },
+      {
+        "kind": "clothes",
+        "name": "mindfront_cardigan_long_open_front",
+        "author": "Mindfront (Sweden)",
+        "license": "CC BY 4.0"
+      },
+      {
+        "kind": "clothes",
+        "name": "toigo_ballet_flats",
+        "author": "MRT",
+        "license": "CC0"
+      },
+      {
+        "kind": "clothes",
+        "name": "namuhekam_male_polo_shirt",
+        "author": "Namuhekam",
+        "license": "CC0"
+      },
+      {
+        "kind": "clothes",
+        "name": "toigo_wool_pants",
+        "author": "MRT",
+        "license": "CC0"
+      },
+      {
+        "kind": "clothes",
+        "name": "toigo_flats",
+        "author": "MRT",
+        "license": "CC0"
+      },
+      {
+        "kind": "clothes",
+        "name": "male_elegantsuit01",
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
+      },
+      {
+        "kind": "clothes",
+        "name": "shoes03",
+        "author": "(C) 2020 Data Collection AB, https://www.datacollection.se",
+        "license": "CC0"
       }
     ]
-  },
-  "custom_procedural_assets": [
-    {
-      "name": "wall_board",
-      "description": "80 cm x 60 cm whiteboard with aluminum frame reading TODAY / PHYSIO / 2:30 \u2013 3:30 in 72 mm blue marker capitals (DejaVuSans-Bold, Bitstream Vera / DejaVu permissive license), mounted on west wall between television and lounge chair at z=1.50 m.",
-      "dimensional_adjustments": "Capital height set to 72 mm (brief: 'about 70 mm high') and y-center 2.38 m between TV and lounge chair so all three lines project >= 18 px in head camera."
-    },
-    {
-      "name": "grapes_bag",
-      "description": "Metric kraft-paper grocery bag filled with clustered purple grapes and green stems, textured with ambientCG Paper005 (CC0 1.0), fitted to Tom's two hands."
-    },
-    {
-      "name": "sarah_glasses",
-      "description": "Custom wire-frame reading glasses with transmissive lenses parented to Sarah's head bone."
-    },
-    {
-      "name": "nurse_fob_watch",
-      "description": "Custom clinical silver lapel pin & inverted white-dial fob watch parented to Nurse's upper torso."
-    }
-  ],
-  "software_versions": {
-    "mujoco": "3.5.0",
-    "blender": "5.0.1",
-    "python": "3.10.19",
-    "ffmpeg": "7.0.2"
   }
 }

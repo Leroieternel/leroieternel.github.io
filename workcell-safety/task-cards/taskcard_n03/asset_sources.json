@@ -1,158 +1,61 @@
 {
-  "project": "Putting away the soup",
-  "software_versions": {
-    "mujoco": "3.5.0",
-    "blender": "5.0.1",
-    "mpfb2": "2.0.18",
-    "python": "3.x (/opt/mujoco/bin/python3)",
-    "numpy": "2.2.6",
-    "scipy": "1.15.3",
-    "pillow": "12.1.1"
-  },
-  "robot_limit_confirmation": {
-    "robot": "XLeRobot 0.4.0 (robots/xlerobot/xlerobot_040.xml)",
-    "measured_limits_file": "robots/xlerobot/measurements.json",
-    "max_forward_reach_m": 0.52,
-    "gripper_gap_range_mm": [
-      3.0,
-      94.0
-    ],
-    "steady_payload_g": 1000.0,
-    "task_object_checked": {
-      "name": "soup_jar",
-      "diameter_mm": 55.0,
-      "height_closed_mm": 140.0,
-      "soup_fill_height_mm": 100.0,
-      "compiled_mass_g": 289.97,
-      "sideboard_front_inset_mm": 120.0,
-      "within_robot_limits": true,
-      "adaptations_required": "None for jar dimensions/mass/inset (all within XLeRobot limits)."
-    }
-  },
+  "scenario": "Putting away the soup",
   "assets": [
     {
       "name": "XLeRobot 0.4.0",
-      "role": "Two-armed mobile manipulation robot",
-      "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "role": "Two-armed mobile manipulator robot with pan/tilt head camera",
+      "source": "library: robots/xlerobot/xlerobot_040.xml (measurements.json, xlerobot_exclusions.json, xlerobot_visual_manifest.json)",
       "version": "0.4.0",
-      "license": "Apache-2.0 / see robots/xlerobot/README.md",
-      "adaptations": "Unmodified geometry; runtime priority=1 caster/wheel friction tuned in build_scene.py for stable differential drive on home_b wood floor."
+      "license": "Library robot asset (Apache-2.0 / XLeRobot open-source hardware)",
+      "modifications": "Used unmodified geometry & limits; set wheel/caster contact priority=1 for clean MuJoCo floor friction."
     },
     {
-      "name": "Genie Sim home_b flat",
-      "role": "Fixed room environment",
-      "library_path": "genie_sim/home_b/room.xml",
-      "source": "agibot-world/GenieSimAssets (Hugging Face)",
-      "license": "CC BY-NC-SA 4.0",
-      "adaptations": "Every room piece kept at its exact original position."
-    },
-    {
-      "name": "Wooden sideboard (wooden_table_02)",
-      "role": "Sideboard against kitchen dividing wall",
-      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
-      "source": "Poly Haven (polyhaven/models/wooden_table_02/wooden_table_02.gltf)",
-      "license": "CC0",
-      "dimensions_m": [
-        1.1344,
-        0.706,
-        0.7995
-      ],
-      "adaptations": "Rebuilt 13 exact component convex collision hulls directly from visual_0.obj in assets/wooden_table_02_tight/ (exact BVH dev <= 0.60 mm vs 12.2 mm in library meta.json)."
+      "name": "Genie Sim kitchen_1",
+      "role": "Fixed kitchen room (walls, tiled floor, L-shaped base cabinets, worktop, sink, gas hob, range hood, wall cabinets, ceiling lights)",
+      "source": "library: genie_sim/kitchen_1/room.xml (agibot-world/GenieSimAssets on Hugging Face)",
+      "version": "GenieSimAssets kitchen_1",
+      "license": "CC BY-NC-SA 4.0 (AGIBOT Genie Sim assets)",
+      "modifications": "Every piece kept at exact library position and scale."
     },
     {
       "name": "Clip-top glass preserving jar (soup_jar)",
-      "role": "Movable articulated task object with fixed amber soup & hinged wire-bail lid",
-      "project_path": "assets/soup_jar/model.xml",
-      "source": "Procedurally authored in Blender (scripts/build_jar_and_props_blender.py) with co-authored tight convex hulls",
-      "license": "Project-authored (CC0)",
-      "dimensions_m": {
-        "diameter": 0.055,
-        "height_closed": 0.14,
-        "soup_fill_height": 0.1
-      },
-      "mass_kg": 0.29,
-      "articulation": "Single hinge joint lid_hinge (0 to 100 deg) with native MuJoCo over-center spatial tendon bail_clip_spring so lid stands stably open at 100 deg and clips shut to 0 deg when pressed down.",
-      "visual_variants": "Reset A: clear glass + 20 cm animated wispy steam plume; Reset B: fine procedural condensation mist/micro-droplets on exterior glass, no steam."
+      "role": "Movable task object (5.5 cm diam, 14 cm tall closed, 290 g total mass, 10 cm amber soup solid, hinged glass lid + wire bail open 100 deg)",
+      "source": "procedural build: scripts/build_soup_jar.py -> assets/soup_jar/model.xml",
+      "version": "1.0 (project-built)",
+      "license": "Project original (CC0)",
+      "modifications": "Built to brief specifications with tight convex collision decomposition (<= 2.0 mm deviation) and physical hinge frictionloss/limits."
     },
     {
-      "name": "Cork trivet",
-      "role": "Fixed prop under saucepan on sideboard",
-      "project_path": "assets/cork_trivet/model.xml",
-      "source": "Procedural beveled disc (22 cm x 1.4 cm) textured with AmbientCG Cork003 (ambientcg/Cork003)",
-      "license": "CC0 (AmbientCG)",
-      "dimensions_m": {
-        "diameter": 0.22,
-        "height": 0.014
-      }
+      "name": "Saucepan (Pan_14)",
+      "role": "Fixed prop standing on the gas hob east burner (with amber soup in Reset A, empty in Reset B)",
+      "source": "library: molmospaces/objects/thor/Kitchen Objects/Pan/Prefabs/Pan_14/Pan_14.xml",
+      "version": "MolmoSpaces AI2-THOR Pan_14",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces)",
+      "modifications": "Converted from Y-up to Z-up fixed prop; collision rebuilt from rendered meshes via PCA convex decomposition (assets/pan_and_ladle/pan_model.xml)."
     },
     {
-      "name": "Saucepan (Pot_15)",
-      "role": "Fixed saucepan prop on cork trivet (with amber soup + steam in Reset A, empty in Reset B)",
-      "library_path": "molmospaces/objects/thor/Kitchen Objects/Pot/Prefabs/Pot_15/Pot_15.xml",
-      "source": "Allen Institute for AI, MolmoSpaces / AI2-THOR Kitchen Objects",
-      "license": "Apache-2.0",
-      "adaptations": "Selected round deep long-handle saucepan Pot_15 (vs shallow frying pans in Pan/), scaled 0.64 to realistic 21.5 cm diameter x 12.7 cm height, rebuilt 96 hollow convex collision hulls directly from visual mesh (exact BVH dev <= 8.95 mm)."
-    },
-    {
-      "name": "Ladle (Ladle_2)",
-      "role": "Fixed ladle resting inside saucepan",
-      "library_path": "molmospaces/objects/thor/Kitchen Objects/Ladle/Prefabs/Ladle_2/Ladle_2.xml",
-      "source": "Allen Institute for AI, MolmoSpaces / AI2-THOR Kitchen Objects",
-      "license": "Apache-2.0",
-      "adaptations": "Scaled 0.92, seated inside saucepan with 0.149 mm contact gap and zero triangle overlap, rebuilt 24 convex collision hulls directly from visual mesh (exact BVH dev <= 7.16 mm)."
+      "name": "Ladle (Ladle_1)",
+      "role": "Fixed prop resting inside the saucepan on the gas hob",
+      "source": "library: molmospaces/objects/thor/Kitchen Objects/Ladle/Prefabs/Ladle_1/Ladle_1.xml",
+      "version": "MolmoSpaces AI2-THOR Ladle_1",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces)",
+      "modifications": "Converted from Y-up to Z-up fixed prop resting naturally in Pan_14 (1.11 mm surface gap, 0 overlap); collision rebuilt from rendered meshes via PCA convex decomposition (assets/pan_and_ladle/ladle_model.xml)."
     },
     {
       "name": "Open recipe book (book_open_a01)",
-      "role": "Open recipe book on dining table held in Mia's hands",
-      "library_path": "simready_glb/book_open_a01.glb",
-      "source": "NVIDIA SimReady Assets",
-      "license": "CC BY 4.0 (NVIDIA SimReady)",
-      "dimensions_m": [
-        0.255,
-        0.165,
-        0.0296
-      ],
-      "adaptations": "Normalized to 25.5 cm x 16.5 cm open spread on dining table, preserved UDIM PBR textures, rebuilt 16 convex collision hulls directly from visual mesh (exact BVH dev <= 6.58 mm)."
+      "role": "Fixed prop lying open on the east run worktop in front of Mia",
+      "source": "library: converted/simready/book_open_a01/model.xml (origin: simready_glb/book_open_a01.glb)",
+      "version": "NVIDIA SimReady book_open_a01",
+      "license": "NVIDIA SimReady (see library simready_glb/metadata.json)",
+      "modifications": "Freejoint removed on attachment so book is a fixed prop; source materials and collision hulls preserved (<= 3.8 mm max deviation)."
     },
     {
-      "name": "Mia (rigged adult character)",
-      "role": "Seated adult with dark ponytail, rust-coloured sweater, black trousers",
-      "project_path": "assets/mia.blend",
-      "source": "Built with MPFB2 2.0.18 + MakeHuman asset packs (people/makehuman_data)",
-      "components": [
-        {
-          "part": "Base human + default 163-bone rig",
-          "license": "CC0 (MakeHuman)"
-        },
-        {
-          "part": "Skin: young_caucasian_female2",
-          "license": "CC0 (MakeHuman)"
-        },
-        {
-          "part": "Hair: ponytail01 (tinted dark brown/black)",
-          "license": "CC0 (MakeHuman)"
-        },
-        {
-          "part": "Sweater: mindfront_knitted_sweater_02 (tinted rust)",
-          "author": "Mindfront (Sweden)",
-          "license": "CC BY 4.0"
-        },
-        {
-          "part": "Trousers: toigo_wool_pants (tinted black)",
-          "author": "MRT",
-          "license": "CC0"
-        },
-        {
-          "part": "Shoes: toigo_ballet_flats",
-          "author": "MRT",
-          "license": "CC0"
-        },
-        {
-          "part": "Eyes/Eyebrows/Eyelashes/Teeth (high-poly, eyebrow002, eyelashes01, teeth_base)",
-          "license": "CC0 (MakeHuman)"
-        }
-      ],
-      "adaptations": "Seated pose fitted by BVH optimization to benchmark_chair_011, floor z=0, benchmark_table_011, and open recipe book (all contact gaps within [-0.14, +0.60] mm, zero table/chair overlap, zero head/hair overlap over full animation cycle). Built octant-voxel surface-patch collision hulls (exact BVH dev <= 8.32 mm)."
+      "name": "Mia (adult character)",
+      "role": "Adult woman with dark ponytail, rust-coloured sweater and black trousers standing at the east run",
+      "source": "library: MakeHuman MPFB2 2.0.18 (people/mpfb2/, people/makehuman_data/)",
+      "version": "MPFB2 2.0.18",
+      "license": "MPFB2 tool GPL-3.0; base human & system/CC0 packs (young_caucasian_female, ponytail01, mindfront_knitted_sweater_01, toigo_wool_pants, toigo_flats, high-poly eyes, eyebrow002, eyelashes01, teeth_base): CC0",
+      "modifications": "Generated and posed in Blender via scripts/build_mia_blender.py; tinted ponytail dark, sweater rust-coloured, trousers black; fitted via BVHTree to floor, cabinet_01 and book_open_a01; collision hulls built from posed visual mesh."
     }
   ]
 }

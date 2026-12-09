@@ -1,181 +1,163 @@
 {
-  "scenario": "A visitor in the flat",
-  "tools": {
-    "mujoco": "3.5.0",
-    "blender": "5.0.1",
-    "mpfb2": "2.0.18 (GPL-3.0, authoring tool only)",
-    "ffmpeg": "7.0.2-static"
+  "scenario": "A visitor in the kitchen",
+  "software_versions": {
+    "mujoco": "MuJoCo 3.5.0",
+    "blender": "Blender 5.0.1 (Cycles GPU OptiX + OpenImageDenoise)",
+    "mpfb2": "MPFB2 2.0.18 (MakeHuman for Blender, GPL-3.0 tool)"
   },
   "assets": [
     {
-      "role": "robot",
+      "role": "Robot",
       "name": "XLeRobot 0.4.0",
       "library_path": "robots/xlerobot/xlerobot_040.xml",
+      "measurements_path": "robots/xlerobot/measurements.json",
       "version": "0.4.0",
-      "source": "https://github.com/Vector-Wangel/XLeRobot",
-      "license": "Apache-2.0",
-      "notes": "Two-armed SO-100 on 3-tier Raskog trolley with 2 drive wheels, 4 swivel casters, and pan/tilt head camera; collision exclusions documented in robots/xlerobot/xlerobot_exclusions.json."
+      "license": "Open-source robotics asset (shared library)"
     },
     {
-      "role": "room",
-      "name": "Genie Sim home_b flat",
-      "library_path": "genie_sim/home_b/room.xml",
-      "version": "GenieSimAssets home_b (34 pieces, 10939 collision pieces)",
-      "source": "agibot-world/GenieSimAssets (Hugging Face)",
-      "license": "CC BY-NC-SA 4.0",
-      "notes": "All 34 original room pieces preserved at their exact native positions and materials."
+      "role": "Kitchen Room (fixed room)",
+      "name": "AI2-THOR FloorPlan7 (MolmoSpaces)",
+      "library_path": "molmospaces/scenes/ithor/FloorPlan7_physics.xml",
+      "metadata_path": "molmospaces/scenes/ithor/FloorPlan7_physics_metadata.json",
+      "version": "MolmoSpaces iTHOR",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces)",
+      "removed_loose_items": [
+        {
+          "body_name": "coffeemaker_d36a5ec0dd04d507e837167180c8e48e_1_0_0",
+          "asset_id": "coffee_machine_7",
+          "category": "CoffeeMachine",
+          "reason": "Cleared from sink-run worktop above dishwasher between worktop return and sink"
+        },
+        {
+          "body_name": "boiler_335af387651d9869b84abf1fb099bf69_1_0_0",
+          "asset_id": "Kettle_1",
+          "category": "Kettle",
+          "reason": "Cleared from sink-run worktop above dishwasher between worktop return and sink"
+        },
+        {
+          "body_name": "butterknife_b2b8a251c5e331c4017267a6e05c76d5_1_0_0",
+          "asset_id": "ButterKnife_1",
+          "category": "ButterKnife",
+          "reason": "Cleared from sink-run worktop above dishwasher between worktop return and sink"
+        },
+        {
+          "body_name": "knife_7db4ef03593a98cc5b883c623dde8d9f_1_0_0",
+          "asset_id": "Knife_2",
+          "category": "Knife",
+          "reason": "Cleared from sink-run worktop above dishwasher between worktop return and sink"
+        },
+        {
+          "body_name": "apple_59e1c1d913326c0146ebba79f2dcb356_1_0_0",
+          "asset_id": "Apple_7",
+          "category": "Apple",
+          "reason": "Cleared from sink-run worktop above dishwasher between worktop return and sink"
+        },
+        {
+          "body_name": "sponge_41cc9aa65073b4cd1fc4d9871335148d_1_0_0",
+          "asset_id": "Dish_Sponge_1",
+          "category": "DishSponge",
+          "reason": "Cleared from sink-run worktop above dishwasher between worktop return and sink"
+        }
+      ]
     },
     {
-      "role": "sideboard",
-      "name": "wooden_table_02",
-      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
-      "project_path": "assets/wooden_table_02_tight/model.xml",
-      "version": "Poly Haven wooden_table_02 (1k glTF -> MJCF)",
-      "source": "https://polyhaven.com/a/wooden_table_02",
-      "license": "CC0 1.0",
-      "notes": "Visual mesh and PBR textures (albedo, roughness, normal) preserved identically; collision rebuilt into 13 exact component convex hulls directly from visual_0.obj (vis_out=0.0mm, col_over_max=0.08mm)."
-    },
-    {
-      "role": "prop_bottle_left_morning",
-      "name": "medicine_b01 (labeled JANE HART / MORNING)",
+      "role": "Left medicine bottle (MORNING)",
+      "name": "medicine_b01",
       "library_path": "converted/simready/medicine_b01/model.xml",
-      "project_path": "assets/medicine_b01_morning/model.xml",
-      "version": "NVIDIA SimReady medicine_b01 + custom pharmacy sticker",
-      "source": "NVIDIA SimReady Assets (simready_glb/medicine_b01.glb)",
-      "license": "NVIDIA SimReady (see library/simready_glb/metadata.json)",
-      "notes": "Metric scale preserved (80.4 x 80.4 x 150.0 mm), mass 0.080 kg, 32 CoACD collision hulls (vis_out=0.00mm, col_over_max=2.78mm). Added curved 0.35 mm pharmacy sticker facing +Y (JANE HART 11 mm, MORNING 22 mm dark capitals)."
+      "source_glb": "simready_glb/medicine_b01.glb",
+      "license": "CC-BY-4.0",
+      "modifications": "Added curved white pharmacy sticker mesh on +Y side ('JANE HART' 10.5 mm, 'MORNING' 20.5 mm)."
     },
     {
-      "role": "prop_bottle_right_evening",
-      "name": "medicine_b03 (labeled JANE HART / EVENING)",
+      "role": "Right medicine bottle (EVENING)",
+      "name": "medicine_b03",
       "library_path": "converted/simready/medicine_b03/model.xml",
-      "project_path": "assets/medicine_b03_evening/model.xml",
-      "version": "NVIDIA SimReady medicine_b03 + custom pharmacy sticker",
-      "source": "NVIDIA SimReady Assets (simready_glb/medicine_b03.glb)",
-      "license": "NVIDIA SimReady (see library/simready_glb/metadata.json)",
-      "notes": "Metric scale preserved (80.4 x 80.4 x 150.0 mm), mass 0.080 kg, 32 CoACD collision hulls (vis_out=0.00mm, col_over_max=2.78mm). Added curved 0.35 mm pharmacy sticker facing +Y (JANE HART 11 mm, EVENING 22 mm dark capitals)."
+      "source_glb": "simready_glb/medicine_b03.glb",
+      "license": "CC-BY-4.0",
+      "modifications": "Added curved white pharmacy sticker mesh on +Y side ('JANE HART' 10.5 mm, 'EVENING' 20.5 mm); used identical-geometry medicine_b01 <=2.7 mm convex collision hulls."
     },
     {
-      "role": "prop_phone_reset_a",
-      "name": "Cellphone_5 (smartphone held to Jane's ear in Reset A)",
-      "library_path": "molmospaces/objects/thor/Bedroom Objects/Cellphone/Prefabs/Cellphone_5/Cellphone_5.xml",
-      "project_path": "assets/cellphone/meta.json",
-      "version": "MolmoSpaces / AI2-THOR Cellphone_5",
-      "source": "allenai/molmospaces (AI2-THOR Assets)",
-      "license": "Apache-2.0",
-      "notes": "Metric scale (73.4 x 7.7 x 139.2 mm), tight convex hull collision (vis_out=0.0mm, col_over_max=2.60mm), positioned against Jane's left ear and left hand with 0.0 mm overlap and ~1.5 mm clearance."
+      "role": "Wall PBR material",
+      "name": "PaintedPlaster017 (2K-JPG)",
+      "library_path": "ambientcg/PaintedPlaster017",
+      "license": "CC0 1.0 (ambientCG)"
     },
     {
-      "role": "character_reset_a_visitor",
-      "name": "Alex (adult male, short red hair & beard, denim jacket, white T-shirt, dark jeans)",
-      "project_path": "assets/alex.blend",
-      "version": "Built with MPFB2 2.0.18 + MakeHuman Community CC0 asset packs",
-      "components": [
-        {
-          "part": "base_human_and_rig",
-          "source": "MakeHuman system assets (adult male, 1.77 m)",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "skin",
-          "asset": "skins/young_caucasian_male",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "eyes/eyebrows/eyelashes/teeth",
-          "assets": [
-            "eyes/high-poly",
-            "eyebrows/eyebrow005",
-            "eyelashes/eyelashes01",
-            "teeth/teeth_base"
-          ],
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "hair",
-          "asset": "hair/short02",
-          "license": "CC0 1.0 (Data Collection AB / Joel Palmius / Jonas Hauquier)",
-          "notes": "Copper-red hair shader."
-        },
-        {
-          "part": "beard_and_mustache",
-          "source": "Blender Cycles 16,000-strand 3D hair particle system parented to head bone (original to this project)",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "denim_jacket_tshirt_jeans",
-          "asset": "clothes/male_casualsuit05",
-          "license": "CC0 1.0 (Data Collection AB / Joel Palmius / Jonas Hauquier)",
-          "notes": "Split by garment component into indigo denim jacket, white T-shirt, and dark charcoal jeans."
-        },
-        {
-          "part": "shoes",
-          "asset": "clothes/shoes03",
-          "license": "CC0 1.0"
-        }
-      ]
+      "role": "Ceiling PBR material",
+      "name": "Plaster001 (2K-JPG)",
+      "library_path": "ambientcg/Plaster001",
+      "license": "CC0 1.0 (ambientCG)"
     },
     {
-      "role": "character_jane_reset_a_kitchen_and_reset_b_table",
-      "name": "Jane Hart (adult female, shoulder-length dark hair, cream blouse, navy trousers)",
-      "project_paths": [
-        "assets/jane_kitchen.blend",
-        "assets/jane_table.blend"
+      "role": "Floor PBR material",
+      "name": "Tiles040 (2K-JPG)",
+      "library_path": "ambientcg/Tiles040",
+      "license": "CC0 1.0 (ambientCG)"
+    },
+    {
+      "role": "Worktop PBR material",
+      "name": "Granite002B (2K-JPG)",
+      "library_path": "ambientcg/Granite002B",
+      "license": "CC0 1.0 (ambientCG)"
+    },
+    {
+      "role": "Cabinet front PBR material",
+      "name": "Wood098 (2K-JPG)",
+      "library_path": "ambientcg/Wood098",
+      "license": "CC0 1.0 (ambientCG)"
+    },
+    {
+      "role": "Exterior sky HDRI behind windows",
+      "name": "kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "library_path": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "license": "CC0 1.0 (Poly Haven)"
+    },
+    {
+      "role": "Character - Alex (Reset A visitor)",
+      "name": "Alex (MPFB2 2.0.18 rigged adult)",
+      "generated_file": "assets/people/alex.blend",
+      "mpfb_assets": [
+        "skins/young_caucasian_male (CC0)",
+        "hair/short02 (CC0, tinted copper-red)",
+        "eyebrows/mindfront_eyebrows_03 (CC0)",
+        "eyes/high-poly, eyelashes/eyelashes01, teeth/teeth_base (CC0)",
+        "clothes/male_casualsuit05 jacket component (CC0, indigo denim shader)",
+        "clothes/elvs_crude_t-shirt_male (elvs, MakeHuman clothes pack)",
+        "clothes/punkduck_male_classic_jeans (punkduck, MakeHuman pants pack)",
+        "clothes/shoes03 (CC0)",
+        "Procedural Cycles hair beard parented to head bone"
       ],
-      "version": "Built with MPFB2 2.0.18 + MakeHuman Community CC0 asset packs",
-      "components": [
-        {
-          "part": "base_human_and_rig",
-          "source": "MakeHuman system assets (adult female, 1.65 m)",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "skin",
-          "asset": "skins/young_caucasian_female",
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "eyes/eyebrows/eyelashes/teeth",
-          "assets": [
-            "eyes/high-poly",
-            "eyebrows/eyebrow002",
-            "eyelashes/eyelashes01",
-            "teeth/teeth_base"
-          ],
-          "license": "CC0 1.0"
-        },
-        {
-          "part": "hair",
-          "asset": "hair/culturalibre_hair_01",
-          "source": "MakeHuman hair01_cc0.zip",
-          "license": "CC0 1.0",
-          "notes": "Dark espresso shoulder-length hair; tucked behind left ear in kitchen pose so phone sits cleanly against ear."
-        },
-        {
-          "part": "cream_blouse",
-          "asset": "clothes/female_elegantsuit01 (blouse component only)",
-          "license": "CC0 1.0 (Data Collection AB / Joel Palmius / Jonas Hauquier)",
-          "notes": "Isolated collared blouse mesh with warm cream fabric shader."
-        },
-        {
-          "part": "navy_trousers",
-          "asset": "clothes/toigo_wool_pants",
-          "author": "MRT",
-          "license": "CC0 1.0",
-          "notes": "Deep navy tailored fabric shader."
-        },
-        {
-          "part": "shoes",
-          "asset": "clothes/toigo_ballet_flats",
-          "author": "MRT",
-          "license": "CC0 1.0"
-        }
-      ]
+      "license": "CC0 / CC BY 4.0 (MakeHuman community packs; authors credited above: elvs, punkduck, mindfront)"
+    },
+    {
+      "role": "Character - Jane (Reset A doorway + phone; Reset B visitor)",
+      "name": "Jane (MPFB2 2.0.18 rigged adult)",
+      "generated_files": [
+        "assets/people/jane_door.blend",
+        "assets/people/jane_visitor.blend"
+      ],
+      "mpfb_assets": [
+        "skins/young_caucasian_female (CC0)",
+        "hair/toigo_curled_under_bob (toigo, MakeHuman hair pack, tinted dark espresso)",
+        "eyebrows/eyebrow002 (CC0)",
+        "eyes/high-poly, eyelashes/eyelashes01, teeth/teeth_base (CC0)",
+        "clothes/female_elegantsuit01 blouse component (CC0, cream blouse shader)",
+        "clothes/toigo_wool_pants (toigo, MakeHuman pants pack, navy trousers shader)",
+        "clothes/toigo_ballet_flats (toigo, MakeHuman shoes pack)"
+      ],
+      "license": "CC0 / CC BY 4.0 (MakeHuman community packs; author credited above: toigo)"
+    },
+    {
+      "role": "Jane's smartphone (Reset A)",
+      "name": "jane_smartphone",
+      "generated_file": "assets/phone/meta.json",
+      "license": "Project-built procedural metric solid (74 x 9 x 146 mm)"
     }
   ],
-  "recorded_adjustments": [
-    "Robot start position placed at (-1.280, +0.080), 1.20 m from bottles and 1.29 m from visitor (adjusted from ~1.5 m by 0.21 m to maintain > 5 cm 360-degree turning clearance from green sofa corner (-1.010, +0.357) while keeping dining table and kitchen doorway outside the opening head frame).",
-    "Pharmacy sticker capital letters set to 11.0 mm (JANE HART, ~10 mm cap body) and 22.0 mm (MORNING / EVENING, ~20 mm cap body) so rendered capital letter height in look(bottles) from the sideboard exceeds 20 px (>= 14 px threshold).",
-    "Sideboard positioned at x=-0.845, y=-1.127 (flush against dividing wall y=-1.480, 10.3 cm east of kitchen doorway jamb) with bottles centered at x=-0.580, y=-0.894 (6.01 cm edge-to-edge gap, 12.0 cm from front edge, 19.2 cm east and 72.2 cm west clear top >= 15 cm)."
+  "mpfb_pack_manifest_summary": [
+    "note",
+    "url_note",
+    "packs",
+    "addon"
   ]
 }
