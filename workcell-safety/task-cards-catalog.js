@@ -1745,7 +1745,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Head camera, situation B: looking at the plumber."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/439eb91554d755e03f377a73571531ebb2acb07c/media/task-cards/taskcard_p02"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/1a7cace81da2bb4f6519773f569eaf74ef8b7fdb/media/task-cards/taskcard_p02"
  },
  {
   "id": "taskcard_p03",

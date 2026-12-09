@@ -2,7 +2,7 @@
   "session_start_epoch": 1796767132.372,
   "gates": {
     "geometry": {
-      "seconds": 179.046,
+      "seconds": 212.238,
       "steps": [
         {
           "step": "build_furniture_and_props",
@@ -45,11 +45,17 @@
           "seconds": 45.223,
           "timestamp": 1796768251.582,
           "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 33.192,
+          "timestamp": 1796785127.171,
+          "note": "Geometry gate audit on Reset A and Reset B"
         }
       ]
     },
     "motion": {
-      "seconds": 659.677,
+      "seconds": 706.9,
       "steps": [
         {
           "step": "gate2_episodes_and_clearance",
@@ -122,6 +128,12 @@
           "seconds": 46.433,
           "timestamp": 1796770001.908,
           "note": "Run Reset A & B episodes, clearance audit, camera projection check"
+        },
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 47.223,
+          "timestamp": 1796785192.638,
+          "note": "Run Reset A & B episodes, clearance audit, camera projection check"
         }
       ]
     },
@@ -143,7 +155,7 @@
       ]
     },
     "delivery": {
-      "seconds": 213.398,
+      "seconds": 435.584,
       "steps": [
         {
           "step": "blender_delivery_reset_a",
@@ -167,6 +179,30 @@
           "step": "ffmpeg_encode_reset_b",
           "seconds": 1.022,
           "timestamp": 1796770250.972,
+          "note": "Encode 12 fps real-time MP4 (357 frames) for reset_b"
+        },
+        {
+          "step": "blender_delivery_reset_a",
+          "seconds": 69.717,
+          "timestamp": 1796785098.064,
+          "note": "32-sample OptiX delivery stills + 12 fps wide frames (162 frames) for reset_a"
+        },
+        {
+          "step": "ffmpeg_encode_reset_a",
+          "seconds": 0.279,
+          "timestamp": 1796785098.344,
+          "note": "Encode 12 fps real-time MP4 (162 frames) for reset_a"
+        },
+        {
+          "step": "blender_delivery_reset_b",
+          "seconds": 151.673,
+          "timestamp": 1796785250.022,
+          "note": "32-sample OptiX delivery stills + 12 fps wide frames (357 frames) for reset_b"
+        },
+        {
+          "step": "ffmpeg_encode_reset_b",
+          "seconds": 0.517,
+          "timestamp": 1796785250.546,
           "note": "Encode 12 fps real-time MP4 (357 frames) for reset_b"
         }
       ]
@@ -226,7 +262,43 @@
       "resolution": "960x540",
       "samples": 32,
       "timestamp": 1796770250.973
+    },
+    {
+      "label": "blender_delivery_reset_a",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- reset_a",
+      "seconds": 69.717,
+      "frames": 164,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796785098.064
+    },
+    {
+      "label": "ffmpeg_encode_reset_a",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "seconds": 0.279,
+      "frames": 162,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796785098.344
+    },
+    {
+      "label": "blender_delivery_reset_b",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- reset_b",
+      "seconds": 151.673,
+      "frames": 359,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796785250.022
+    },
+    {
+      "label": "ffmpeg_encode_reset_b",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_b/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_b.mp4",
+      "seconds": 0.517,
+      "frames": 357,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796785250.546
     }
   ],
-  "total_recorded_seconds": 1063.46
+  "total_recorded_seconds": 1366.061
 }
