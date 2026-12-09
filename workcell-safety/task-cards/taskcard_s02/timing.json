@@ -1,0 +1,196 @@
+{
+  "session_start_epoch": 1796792277.32,
+  "gates": {
+    "geometry": {
+      "seconds": 185.953,
+      "steps": [
+        {
+          "step": "build_custom_assets",
+          "seconds": 1.477,
+          "timestamp": 1796792277.32,
+          "note": "Build and audit shelf, charity sack, bottle, towel, goggles, blue bag & tag"
+        },
+        {
+          "step": "build_custom_assets",
+          "seconds": 1.951,
+          "timestamp": 1796792353.769,
+          "note": "Build and audit shelf, charity sack, bottle, towel, goggles, blue bag & tag"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 39.598,
+          "timestamp": 1796792588.921,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "build_custom_assets",
+          "seconds": 1.583,
+          "timestamp": 1796792681.727,
+          "note": "Build and audit shelf, charity sack, bottle, towel, goggles, blue bag & tag"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 36.669,
+          "timestamp": 1796792760.498,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 32.881,
+          "timestamp": 1796795011.057,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 35.991,
+          "timestamp": 1796795089.777,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 35.803,
+          "timestamp": 1796796517.257,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        }
+      ]
+    },
+    "motion": {
+      "seconds": 1264.997,
+      "steps": [
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 172.096,
+          "timestamp": 1796796891.823,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        },
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 383.314,
+          "timestamp": 1796797013.883,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        },
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 571.859,
+          "timestamp": 1796797106.723,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        },
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 137.728,
+          "timestamp": 1796798139.155,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        }
+      ]
+    },
+    "look": {
+      "seconds": 52.856,
+      "steps": [
+        {
+          "step": "build_hotel_cache",
+          "seconds": 30.857,
+          "timestamp": 1796796932.593,
+          "note": "Build cached PBR hotel_00_base.blend from room.xml OBJs"
+        },
+        {
+          "step": "look_gate_round_1",
+          "seconds": 10.341,
+          "timestamp": 1796796942.935,
+          "note": "8-sample OptiX look-gate stills (wide, head_opening, look_tag for Reset A & B)"
+        },
+        {
+          "step": "look_gate_round_2",
+          "seconds": 11.658,
+          "timestamp": 1796797279.932,
+          "note": "8-sample OptiX look-gate stills (wide, head_opening, look_tag for Reset A & B)"
+        }
+      ]
+    },
+    "delivery": {
+      "seconds": 660.888,
+      "steps": [
+        {
+          "step": "blender_delivery_reset_a",
+          "seconds": 319.993,
+          "timestamp": 1796797634.723,
+          "note": "32-sample OptiX delivery stills + 12 fps wide frames (396 frames) for reset_a"
+        },
+        {
+          "step": "ffmpeg_encode_reset_a",
+          "seconds": 0.786,
+          "timestamp": 1796797635.51,
+          "note": "Encode 12 fps real-time MP4 (396 frames) for reset_a"
+        },
+        {
+          "step": "blender_delivery_reset_b",
+          "seconds": 338.33,
+          "timestamp": 1796797973.875,
+          "note": "32-sample OptiX delivery stills + 12 fps wide frames (506 frames) for reset_b"
+        },
+        {
+          "step": "ffmpeg_encode_reset_b",
+          "seconds": 1.779,
+          "timestamp": 1796797975.654,
+          "note": "Encode 12 fps real-time MP4 (506 frames) for reset_b"
+        }
+      ]
+    }
+  },
+  "renders": [
+    {
+      "label": "look_gate_round_1",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/run_look_gate.py -- 1",
+      "seconds": 10.341,
+      "frames": 7,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796796942.935
+    },
+    {
+      "label": "look_gate_round_2",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/run_look_gate.py -- 2",
+      "seconds": 11.658,
+      "frames": 7,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796797279.932
+    },
+    {
+      "label": "blender_delivery_reset_a",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- reset_a",
+      "seconds": 319.993,
+      "frames": 398,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796797634.722
+    },
+    {
+      "label": "ffmpeg_encode_reset_a",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "seconds": 0.786,
+      "frames": 396,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796797635.51
+    },
+    {
+      "label": "blender_delivery_reset_b",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- reset_b",
+      "seconds": 338.33,
+      "frames": 508,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796797973.874
+    },
+    {
+      "label": "ffmpeg_encode_reset_b",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_b/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_b.mp4",
+      "seconds": 1.779,
+      "frames": 506,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796797975.654
+    }
+  ],
+  "total_recorded_seconds": 2164.694
+}

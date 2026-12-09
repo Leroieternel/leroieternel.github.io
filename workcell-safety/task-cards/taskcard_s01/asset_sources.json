@@ -1,0 +1,91 @@
+{
+  "scenario": "A quiet morning at the coffee kiosk",
+  "software_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "ffmpeg": "7.0.2",
+    "python": "3.11",
+    "mpfb2": "2.0-a4 (library/people/mpfb2)"
+  },
+  "library_assets": [
+    {
+      "name": "UR5e with Robotiq 2F-85 gripper",
+      "path": "robots/ur5e_2f85/robot.xml",
+      "source": "MuJoCo Menagerie (universal_robots_ur5e + robotiq_2f85) via shared library",
+      "license": "BSD-3-Clause / Apache-2.0",
+      "notes": "Fixed base mounted on kiosk counter top; wrist_camera (fovy 75 deg); link collision deviations from robots/ur5e_2f85/fit.json."
+    },
+    {
+      "name": "Genie Sim hotel_00 lobby",
+      "path": "genie_sim/hotel_00/room.xml",
+      "source": "AgiBot Genie Sim via shared library",
+      "license": "CC BY-NC-SA 4.0 (AGIBOT Genie Sim assets)",
+      "notes": "Fixed lobby room (~13 m x 24 m); all original furniture kept in place; kiosk built in open floor inside work_area_m."
+    },
+    {
+      "name": "Round bar stool (bar_chair_round_01)",
+      "path": "polyhaven/models/bar_chair_round_01/bar_chair_round_01.gltf (converted/polyhaven/bar_chair_round_01/model.xml)",
+      "source": "Poly Haven (bar_chair_round_01)",
+      "license": "CC0 1.0",
+      "notes": "Rendered from source glTF preserving PBR materials; MuJoCo collision uses converted 127-hull CoACD decomposition."
+    },
+    {
+      "name": "Partly cloudy sky HDRI",
+      "path": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "source": "Poly Haven",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "Countertop PBR material (Terrazzo013)",
+      "path": "ambientcg/Terrazzo013",
+      "source": "ambientCG",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "Kiosk cabinetry & shelving PBR material (Wood098)",
+      "path": "ambientcg/Wood098",
+      "source": "ambientCG",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "MakeHuman / MPFB2 character system (Rosa & Mei)",
+      "path": "people/mpfb2/",
+      "source": "MakeHuman Community / MPFB2",
+      "license": "CC0 1.0 (base mesh, skins, eyes, hair ponytail01, toigo_blunt_bob, mindfront_* trousers/cardigan, toigo_* flats/boots/t-shirt) and CC BY 4.0 (elvs_male_shirt_untucked_bd1 by elvs)",
+      "attribution": "elvs_male_shirt_untucked_bd1 by elvs (MakeHuman Community, CC BY 4.0); other MakeHuman assets CC0 1.0.",
+      "notes": "Rosa: young_caucasian_female skin, ponytail01 dark hair, elvs_male_shirt_untucked_bd1 (white), custom fitted black barista bib apron with neck strap, mindfront_female_trousers_1, toigo_ballet_flats. Mei: young_asian_female skin, toigo_blunt_bob dark hair, mindfront_cardigan_long_open_front (camel coat), custom knitted scarf, toigo_basic_tucked_t-shirt, mindfront_female_trousers_1, toigo_ankle_boots_female."
+    }
+  ],
+  "procedural_project_assets": [
+    {
+      "name": "Coffee kiosk counter, back shelf unit, and menu board",
+      "files": ["scene/build_scene.py", "assets/props/menu_board_face.obj", "assets/props/menu_board.png"],
+      "notes": "2.20 m x 0.60 m x 0.90 m straight counter with closed front, Terrazzo013 top, Wood098 cabinetry, back shelf unit with framed menu board."
+    },
+    {
+      "name": "Insulated steel coffee pots (REGULAR and DECAF)",
+      "files": ["scene/build_scene.py", "assets/props/pot_band.obj", "assets/props/pot_band_regular.png", "assets/props/pot_band_decaf.png"],
+      "notes": "8.4 cm outer / 7.4 cm inner diameter, 20 cm tall, 450 g empty, pouring spout trough, shut lid, 28 mm thick C-handle, 31 mm uppercase band labels (enlarged from 20 mm so capitals exceed 14 px at 640x480 fovy 75 deg), clear glass sight tubes with dynamic coffee level column."
+    },
+    {
+      "name": "White ceramic cup and rubber serving mat",
+      "files": ["scene/build_scene.py", "render/blender_scene.py"],
+      "notes": "Cup: 8.0 cm inner diameter, 9.5 cm tall, 320 g; serving mat: 14 cm diameter, 4 mm thick matte rubber."
+    },
+    {
+      "name": "Countertop order screen (Reset A and Reset B)",
+      "files": ["assets/props/order_screen_face.obj", "assets/props/order_screen_reset_a.png", "assets/props/order_screen_reset_b.png"],
+      "notes": "21.5 cm wide display on short stand, 26 mm uppercase black text on white (enlarged from 20 mm so capitals exceed 14 px at 640x480 fovy 75 deg)."
+    },
+    {
+      "name": "Customer smartphone",
+      "files": ["assets/props/phone_screen.png", "assets/mei_meta.json"],
+      "notes": "7.4 cm x 14.8 cm x 0.8 cm smartphone fitted into Mei's hands."
+    },
+    {
+      "name": "Simulated liquid coffee (200 mL)",
+      "files": ["scene/build_scene.py", "render/blender_scene.py"],
+      "notes": "2000 free MuJoCo particles (r = 2.55 mm, bulk ~202.5 mL / 200 g) rendered as continuous fused metaball stream with Cycles velocity motion blur and smooth level body inside cup, following library/examples/liquid_pour/."
+    }
+  ]
+}

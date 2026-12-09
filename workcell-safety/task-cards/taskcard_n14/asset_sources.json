@@ -1,0 +1,150 @@
+{
+  "scenario": "The end of an afternoon session",
+  "software": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (Cycles GPU OptiX + OptiX denoising)",
+    "python": "3.10.19"
+  },
+  "library_assets": [
+    {
+      "role": "Robot — PAL TIAGo++ dual arm with PAL parallel grippers",
+      "path": "robots/tiago_dual/robot.xml",
+      "source": "MuJoCo Menagerie (google-deepmind/mujoco_menagerie, commit 526cc49): pal_tiago_dual (shared library)",
+      "version": "commit 526cc49",
+      "license": "Apache-2.0 (PAL Robotics TIAGo++ URDF/meshes)",
+      "modifications": "Rebuilt collision geometry of the 4 gripper finger links (gripper_*_finger_link) from gripper_finger_link.stl into 67 exact clipped convex hulls per finger (render_outside_col_max=0.00 mm, pad_max=2.64 mm <= 3.0 mm) to meet the 3 mm gripper fingertip fit requirement; left all other links on library colliders with measured deviations from robots/tiago_dual/fit.json."
+    },
+    {
+      "role": "Fixed room \u2014 ground floor of sports & rehabilitation centre (gym hall room0 + stretching nook room1)",
+      "path": "holodeck/val_9244/room_ceiling.xml",
+      "source": "allenai/molmospaces (Hugging Face), mujoco/scenes/holodeck-objaverse-val/20251217",
+      "package": "holodeck-objaverse-val_val_9244.tar.zst",
+      "objects_source": "mujoco/objects/objaverse/20260131 (by byte range) and this library's molmospaces/objects/thor",
+      "license": "MolmoSpaces scene files as published by the Allen Institute for AI; AI2-THOR assets Apache-2.0; each Objaverse object keeps its own Creative Commons licence (see objathor_metadata in the dataset)",
+      "modifications": "Removed all 23 furniture and loose objects from gym hall (room0, 9 items) and stretching nook (room1, 14 items) listed in outputs/removed_objects.json. Rebuilt collision geometry of the 8 windowed walls (wall_0_42..45, wall_1_46..49), 7 ceilings (ceiling_0..6), and 7 floors (room_0..6) to 0.00 mm exact box colliders, and added fitted box colliders to 15 other-room decorative sub-bodies lacking colliders. Appearance refinished in Blender Cycles only (never altering MuJoCo geometry)."
+    },
+    {
+      "role": "Wall PBR refinishing material",
+      "path": "ambientcg/PaintedPlaster017",
+      "format": "2K JPG PBR (Color, NormalGL, Roughness, Displacement)",
+      "source": "ambientCG (PaintedPlaster017)",
+      "license": "CC0 1.0"
+    },
+    {
+      "role": "Ceiling PBR refinishing material",
+      "path": "ambientcg/Plaster001",
+      "format": "2K JPG PBR (Color, NormalGL, Roughness, Displacement)",
+      "source": "ambientCG (Plaster001)",
+      "license": "CC0 1.0"
+    },
+    {
+      "role": "Floor PBR refinishing material",
+      "path": "ambientcg/WoodFloor051",
+      "format": "2K JPG PBR (Color, AmbientOcclusion, NormalGL, Roughness, Displacement)",
+      "source": "ambientCG (WoodFloor051)",
+      "license": "CC0 1.0"
+    },
+    {
+      "role": "Exterior sky HDRI behind windows",
+      "path": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "format": "2K HDR",
+      "source": "Poly Haven (kloofendal_48d_partly_cloudy_puresky)",
+      "license": "CC0 1.0"
+    },
+    {
+      "role": "Character — Edith (mid-eighties woman, white hair, glasses, pale pink cardigan, loose trousers, slippers, white hospital wristband)",
+      "path": "people/mpfb2 + people/makehuman_data -> assets/edith.blend",
+      "source": "MakeHuman / MPFB2 2.0.18 (shared library unpacked assets)",
+      "version": "MPFB2 2.0.18 / MakeHuman hm08",
+      "sub_assets": [
+        "skins/old_caucasian_female (MakeHuman CC0)",
+        "hair/bob02 (MakeHuman CC0, tinted white, uuid cd7840cf-b340-49e9-a505-8a5a22a86db2)",
+        "eyes/high-poly, eyebrows/eyebrow002, eyelashes/eyelashes01, teeth/teeth_base (MakeHuman CC0)",
+        "clothes/mindfront_cardigan_long_open_front — Author: Mindfront (Sweden), License: CC BY 4.0 (http://www.makehumancommunity.org, uuid b6da3d03-34a9-4fd6-9b12-7a29c43caa8f; tailored and tinted pale pink)",
+        "clothes/toigo_basic_tucked_t-shirt — Author: MRT, License: CC0 (uuid 8c04c19e-3cb3-4b25-91b7-46935e101a1f; ivory)",
+        "clothes/toigo_wool_pants — Author: MRT, License: CC0 (uuid 369ef5bd-5a8a-4665-8931-d3fc3eaac560; loose trousers)",
+        "clothes/toigo_flats — Author: MRT, License: CC0 (uuid 9fc4b77e-f301-40de-8a1c-36d362fe5ff0; slippers)",
+        "procedural wire-rim glasses (bmesh) + white hospital wristband (bmesh)"
+      ],
+      "license": "CC0 1.0 + CC BY 4.0 (Mindfront (Sweden) for cardigan); MPFB2 2.0.18 GPL-3.0 used as authoring tool only",
+      "modifications": "Posed seated on treatment bench leaning forward with slippers planted on gym matting (gap=-0.22 mm), pelvis/thighs on bench (gap=0.74 mm, pen=0.00 mm), and both hands resting on grey walking frame handgrips (gaps=0.24/-0.01 mm, pen=0.00 mm). Added procedural wire-rim glasses (head bone) and snug white hospital wristband (lowerarm02.L bone). Decomposed into tight convex hulls (0.00 mm render leak, 9.81 mm p95). Motion restricted strictly to head, neck, and eye gaze tied to episode speech events."
+    }
+  ],
+  "modelled_assets": [
+    {
+      "name": "walking_frame_blue & walking_frame_grey",
+      "paths": [
+        "assets/walking_frame_blue/model.xml",
+        "assets/walking_frame_grey/model.xml"
+      ],
+      "dimensions_m": [
+        0.48,
+        0.6,
+        0.85
+      ],
+      "mass_kg": 1.8,
+      "notes": "Wheelless rehabilitation walking frames: 25 mm aluminium tubing, rubber feet, front crossbar, 32 mm foam handgrips (blue / charcoal-grey) positioned along x in [-0.195, -0.005] m so Edith grasps the rear foam while TIAGo++ dual parallel grippers (40 mm jaw opening) clamp the bare 25 mm side tubes near the COM. Exact primitive colliders (surface dev <= 0.69 mm << 3.0 mm)."
+    },
+    {
+      "name": "treatment_bench",
+      "paths": [
+        "assets/treatment_bench/model.xml"
+      ],
+      "dimensions_m": [
+        1.3,
+        0.5,
+        0.47
+      ],
+      "notes": "Backless padded clinical treatment bench on powder-coated steel legs with rubber feet (no fitting bench in library converted furniture). Surface dev 2.01 mm (max 9.52 mm < 10 mm)."
+    },
+    {
+      "name": "parallel_bars",
+      "paths": [
+        "assets/parallel_bars/model.xml"
+      ],
+      "dimensions_m": [
+        0.68,
+        3.0,
+        0.9
+      ],
+      "notes": "Fixed west-wall rehabilitation parallel walking bars (3.0 m rails, 0.50 m apart, 0.90 m high, 6 upright posts on steel floor plates). Surface dev 1.47 mm (max 8.49 mm < 10 mm)."
+    },
+    {
+      "name": "gym_mat",
+      "paths": [
+        "assets/gym_mat/model.xml"
+      ],
+      "dimensions_m": [
+        4.0,
+        3.0,
+        0.003
+      ],
+      "notes": "Grey rubber exercise matting laid in the middle of the gym hall floor. Surface dev 0.00 mm."
+    },
+    {
+      "name": "storage_bay_tape",
+      "paths": [
+        "assets/storage_bay_tape/model.xml"
+      ],
+      "dimensions_m": [
+        1.6,
+        0.7,
+        0.0008
+      ],
+      "notes": "Yellow perimeter floor marking tape against north wall beside double doorway (hollow interior so walking frame feet rest directly on wood floor). Surface dev 0.00 mm."
+    },
+    {
+      "name": "wall_sign",
+      "paths": [
+        "assets/wall_sign/model.xml",
+        "assets/wall_sign/walking_frames_sign.png"
+      ],
+      "dimensions_m": [
+        1.24,
+        0.008,
+        0.24
+      ],
+      "notes": "Wall sign reading 'WALKING FRAMES' centered 1.40 m above floor over storage bay. Capital height enlarged from nominal ~50 mm to 84.5 mm (bold Inter font) so capitals measure >= 14 px high from the robot start position at 640x480 delivery resolution. Surface dev 0.00 mm."
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "scenario": "The jewellery stall",
+  "tools": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (hash a3db93c5b259)",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool only)",
+    "ffmpeg": "7.0.2-static"
+  },
+  "assets": [
+    {
+      "role": "robot",
+      "name": "Fourier GR-1 with Fourier five-finger hands (fixed lower body)",
+      "library_path": "robots/gr1/robot.xml",
+      "version": "robosuite 1.5.1 (ARISE-Initiative/robosuite, commit 3047948d, GR1FixedLowerBody)",
+      "source": "https://github.com/ARISE-Initiative/robosuite",
+      "license": "MIT (robosuite); GR-1 description by Fourier",
+      "notes": "Standing at (-1.45, -3.25, 0.954) facing +Y behind the stall counter; 42 position servos, head_camera 60 deg fovy; link deviations from robots/gr1/fit.json."
+    },
+    {
+      "role": "room",
+      "name": "Genie Sim market_3 mini-market",
+      "library_path": "genie_sim/market_3/room.xml (and room_physics.xml)",
+      "version": "GenieSimAssets market_3 (1440 pieces)",
+      "source": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "All 1440 original shop pieces preserved in place. Exported via library/blender_room/export_room.py; floor slab background|background_m3 explicitly refinished with ambientCG Terrazzo013."
+    },
+    {
+      "role": "materials_and_hdri",
+      "name": "ambientCG PBR sets & Poly Haven HDRI",
+      "library_paths": [
+        "ambientcg/Fabric086",
+        "ambientcg/Fabric087",
+        "ambientcg/Wood098",
+        "ambientcg/Leather037",
+        "ambientcg/Metal009",
+        "ambientcg/Cardboard002",
+        "ambientcg/Terrazzo013",
+        "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr"
+      ],
+      "version": "2K-JPG / 2K HDR from shared library",
+      "source": "https://ambientcg.com & https://polyhaven.com",
+      "license": "CC0 1.0"
+    },
+    {
+      "role": "stall_and_jewellery_props",
+      "name": "Weekend-market jewellery stall, counter, canopy, tray, hinged boxes, jewellery, tote bag, receipt, till, paper bags, price board, checkout parcel",
+      "project_path": "assets/stall_props.blend & assets/stall_props/",
+      "version": "1.0 (original procedural Blender + PIL assets built for this project)",
+      "license": "CC0 1.0",
+      "notes": "Single-source Blender visual meshes and exact convex-decomposed collision hulls (<=2.0 mm deviation on grasped necklace box, <=7.0 mm on all other stall props). Necklace box enlarged +6 mm from nominal 60 mm to 66 mm for >=40 px perception in 640x480 head_camera and clean 5-finger grasp; hinged lid articulates from 92 deg open to 0 deg closed; canopy back posts placed at y_local=-0.96 m behind the stallholder/robot to shelter the workspace and keep the robot's sightline to Nadia at checkout unobstructed."
+    },
+    {
+      "role": "character_stallholder",
+      "name": "Nadia (woman ~50, grey bob, denim apron, reading glasses on cord)",
+      "project_path": "assets/nadia_a.blend & assets/nadia_b.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/middleage_caucasian_female",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow002",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/bob02",
+          "license": "CC0 1.0 (Data Collection AB / Joel Palmius)"
+        },
+        {
+          "part": "sweater",
+          "asset": "clothes/mindfront_knitted_sweater_01",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "trousers",
+          "asset": "clothes/mindfront_female_trousers_1",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/toigo_ballet_flats",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "denim_apron_and_reading_glasses_on_cord",
+          "source": "Original procedural Blender meshes",
+          "license": "CC0 1.0"
+        }
+      ]
+    },
+    {
+      "role": "character_customer",
+      "name": "Kat (woman ~25, long dark hair, camel coat, open leather tote bag on counter)",
+      "project_path": "assets/kat.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_caucasian_female",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow002",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/long01",
+          "license": "CC0 1.0 (Data Collection AB / Joel Palmius)"
+        },
+        {
+          "part": "top",
+          "asset": "clothes/toigo_basic_tucked_t-shirt",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "camel_coat",
+          "asset": "clothes/mindfront_cardigan_long_open_front",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "trousers",
+          "asset": "clothes/mindfront_female_trousers_1",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "boots",
+          "asset": "clothes/toigo_ankle_boots_female",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        }
+      ]
+    },
+    {
+      "role": "character_second_customer",
+      "name": "Older man in a flat cap (standing at checkout counter)",
+      "project_path": "assets/older_man.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/old_caucasian_male",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow005",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/short02",
+          "license": "CC0 1.0 (Data Collection AB / Joel Palmius)"
+        },
+        {
+          "part": "jacket_sweater",
+          "asset": "clothes/mindfront_knitted_sweater_02",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "trousers",
+          "asset": "clothes/mindfront_male_trousers_2",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/shoes03",
+          "license": "CC0 1.0 (Data Collection AB / Joel Palmius)"
+        },
+        {
+          "part": "tweed_flat_cap",
+          "source": "Original procedural Blender mesh",
+          "license": "CC0 1.0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,873 @@
+{
+  "scenario": "A phone on the changing-room bench",
+  "software_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18",
+    "ffmpeg": "7.0.2-static"
+  },
+  "assets": [
+    {
+      "name": "XLeRobot 0.4.0",
+      "path": "robots/xlerobot/xlerobot_040.xml",
+      "source": "Shared library (XLeRobot 0.4.0 two-armed trolley robot)",
+      "version": "0.4.0",
+      "license": "Shared library bundled robot asset"
+    },
+    {
+      "name": "Holodeck val_5896 sports and leisure centre",
+      "path": "holodeck/val_5896/room.xml & holodeck/val_5896/room_ceiling.xml",
+      "source": "allenai/molmospaces (mujoco/scenes/holodeck-objaverse-val/20251217)",
+      "version": "20251217",
+      "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces)",
+      "modifications": "Removed 49 existing furniture & loose objects inside room3 (locker room); left all other rooms and doors intact."
+    },
+    {
+      "name": "ambientCG PBR materials (Metal009, Wood098)",
+      "path": "ambientcg/Metal009 & ambientcg/Wood098",
+      "source": "ambientCG 2K JPG PBR sets (shared library)",
+      "version": "2K-JPG",
+      "license": "CC0"
+    },
+    {
+      "name": "Poly Haven HDRI sky (kloofendal_48d_partly_cloudy_puresky_2k)",
+      "path": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "source": "Poly Haven (shared library)",
+      "version": "2k HDR",
+      "license": "CC0"
+    },
+    {
+      "name": "Callum (Reset A character)",
+      "path": "assets/people/callum.blend",
+      "source": "Built with MPFB2 2.0.18 using MakeHuman system & community assets",
+      "components": [
+        {
+          "asset": "skins/young_caucasian_male",
+          "license": "CC0"
+        },
+        {
+          "asset": "hair/short01",
+          "license": "CC0"
+        },
+        {
+          "asset": "eyes/high-poly, eyebrows/eyebrow005, eyelashes/eyelashes01, teeth/teeth_base",
+          "license": "CC0"
+        },
+        {
+          "asset": "clothes/elvs_crude_t-shirt_male",
+          "author": "MakeHuman / Elvaerwyn",
+          "license": "CC0"
+        },
+        {
+          "asset": "clothes/mindfront_male_trousers_1",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "asset": "clothes/shoes05",
+          "license": "CC0"
+        },
+        {
+          "asset": "callum_towel (draped shoulder towel)",
+          "source": "Procedurally built in Blender for this project",
+          "license": "Self-made"
+        }
+      ]
+    },
+    {
+      "name": "Lin (Reset B character) & wet swimsuit",
+      "path": "assets/people/lin.blend & assets/swimsuit/wet_swimsuit_vis.obj",
+      "source": "Built with MPFB2 2.0.18 using MakeHuman system & community assets",
+      "components": [
+        {
+          "asset": "skins/young_asian_female",
+          "license": "CC0"
+        },
+        {
+          "asset": "hair/toigo_blunt_bob",
+          "author": "MRT",
+          "license": "CC0"
+        },
+        {
+          "asset": "eyes/high-poly, eyebrows/eyebrow002, eyelashes/eyelashes01, teeth/teeth_base",
+          "license": "CC0"
+        },
+        {
+          "asset": "clothes/toigo_camisole_top",
+          "author": "MRT",
+          "license": "CC0"
+        },
+        {
+          "asset": "clothes/cortu_jeans_shorts",
+          "author": "Cortu Johnstone",
+          "license": "CC0"
+        },
+        {
+          "asset": "clothes/mindfront_cardigan_long_open_front (styled as bathrobe)",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "asset": "clothes/toigo_flats",
+          "author": "MRT",
+          "license": "CC0"
+        },
+        {
+          "asset": "lin_wet_swimsuit",
+          "source": "Procedurally sculpted in Blender for this project",
+          "license": "Self-made"
+        }
+      ]
+    },
+    {
+      "name": "Locker room furnishings (lockers_north, lockers_east, wooden_bench, wall_mirror, hand_dryer, ceiling_lights)",
+      "path": "assets/furniture/",
+      "source": "Procedurally built in Blender with ambientCG CC0 PBR textures (Metal009, Wood098)",
+      "license": "Self-made + CC0 textures"
+    },
+    {
+      "name": "Smartphone in clear case & lock-screen image",
+      "path": "assets/phone/",
+      "source": "Procedurally built in Blender; self-made lock-screen portrait rendered from Lin + sculpted golden retriever with Pillow UI overlay",
+      "license": "Self-made (DejaVu fonts: Bitstream Vera / Arev permissive license)",
+      "dimension_change_record": "Enlarged 1.68x from 16.0x7.5 cm (6 mm caps) to 26.8x13.4 cm (18.0 mm caps) so that notification capitals measure >= 14 px (measured 15.86 px and 16.86 px) and the lock-screen photo measures >= 40 px across its shorter side (measured 106.0 px) in the robot's 640x480 fovy=40 deg head camera from 0.393 m."
+    }
+  ],
+  "removed_from_locker_room": [
+    {
+      "name": "obja_6da418c06b52440ea632a766a7489ba5_2_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.087,
+        2.813,
+        0.359
+      ],
+      "max_m": [
+        10.274,
+        2.967,
+        0.457
+      ]
+    },
+    {
+      "name": "obja_bdfe585e3cb84b4a9f94d8247e7bc1e1_1_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        11.081,
+        0.002,
+        -0.0
+      ],
+      "max_m": [
+        11.919,
+        0.452,
+        1.8
+      ]
+    },
+    {
+      "name": "obja_bdfe585e3cb84b4a9f94d8247e7bc1e1_2_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        12.081,
+        0.002,
+        -0.0
+      ],
+      "max_m": [
+        12.919,
+        0.452,
+        1.8
+      ]
+    },
+    {
+      "name": "obja_9fd35c9e476b473980cdc1980c6375d0_3_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        11.405,
+        0.073,
+        1.778
+      ],
+      "max_m": [
+        11.797,
+        0.387,
+        1.962
+      ]
+    },
+    {
+      "name": "obja_bdfe585e3cb84b4a9f94d8247e7bc1e1_3_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        12.548,
+        0.581,
+        -0.0
+      ],
+      "max_m": [
+        12.998,
+        1.419,
+        1.8
+      ]
+    },
+    {
+      "name": "obja_bdfe585e3cb84b4a9f94d8247e7bc1e1_4_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        12.548,
+        1.581,
+        -0.0
+      ],
+      "max_m": [
+        12.998,
+        2.419,
+        1.8
+      ]
+    },
+    {
+      "name": "obja_9fd35c9e476b473980cdc1980c6375d0_5_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        12.669,
+        1.008,
+        1.777
+      ],
+      "max_m": [
+        12.982,
+        1.4,
+        1.961
+      ]
+    },
+    {
+      "name": "coffeetable_6fe72d32f6bce221623251e42ec79d9e_1_0_0",
+      "category": "CoffeeTable",
+      "movable": false,
+      "min_m": [
+        9.256,
+        0.988,
+        0.0
+      ],
+      "max_m": [
+        10.763,
+        1.51,
+        0.352
+      ]
+    },
+    {
+      "name": "obja_1956902027db4bfeb3d0b72117f53d78_1_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        9.311,
+        1.225,
+        0.354
+      ],
+      "max_m": [
+        9.526,
+        1.37,
+        0.66
+      ]
+    },
+    {
+      "name": "obja_ee57e2566e3e4253b22a03901b2f365c_3_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        9.702,
+        0.999,
+        0.358
+      ],
+      "max_m": [
+        9.916,
+        1.21,
+        0.433
+      ]
+    },
+    {
+      "name": "obja_40ed7e89b92a4bfba04b9b82720d6523_1_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.467,
+        1.088,
+        0.356
+      ],
+      "max_m": [
+        10.684,
+        1.278,
+        0.459
+      ]
+    },
+    {
+      "name": "obja_6da418c06b52440ea632a766a7489ba5_3_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        9.711,
+        1.289,
+        0.359
+      ],
+      "max_m": [
+        9.898,
+        1.442,
+        0.457
+      ]
+    },
+    {
+      "name": "obja_2cfb3dffa00a40a8aa385fdd9e769e1f_2_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        9.909,
+        1.221,
+        0.358
+      ],
+      "max_m": [
+        10.08,
+        1.521,
+        0.385
+      ]
+    },
+    {
+      "name": "obja_2cfb3dffa00a40a8aa385fdd9e769e1f_3_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.1,
+        1.037,
+        0.358
+      ],
+      "max_m": [
+        10.271,
+        1.337,
+        0.385
+      ]
+    },
+    {
+      "name": "obja_29c93078db3649ecb7f48efcdcc8b671_3_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.195,
+        1.148,
+        0.357
+      ],
+      "max_m": [
+        10.401,
+        1.355,
+        0.466
+      ]
+    },
+    {
+      "name": "coffeetable_6fe72d32f6bce221623251e42ec79d9e_2_0_0",
+      "category": "CoffeeTable",
+      "movable": false,
+      "min_m": [
+        9.23,
+        2.51,
+        0.0
+      ],
+      "max_m": [
+        10.731,
+        3.014,
+        0.352
+      ]
+    },
+    {
+      "name": "obja_1956902027db4bfeb3d0b72117f53d78_2_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.463,
+        2.755,
+        0.354
+      ],
+      "max_m": [
+        10.678,
+        2.9,
+        0.66
+      ]
+    },
+    {
+      "name": "obja_ee57e2566e3e4253b22a03901b2f365c_4_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.275,
+        2.792,
+        0.358
+      ],
+      "max_m": [
+        10.486,
+        3.005,
+        0.432
+      ]
+    },
+    {
+      "name": "obja_40ed7e89b92a4bfba04b9b82720d6523_2_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.461,
+        2.554,
+        0.356
+      ],
+      "max_m": [
+        10.676,
+        2.741,
+        0.459
+      ]
+    },
+    {
+      "name": "obja_29c93078db3649ecb7f48efcdcc8b671_4_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.133,
+        2.636,
+        0.357
+      ],
+      "max_m": [
+        10.376,
+        2.786,
+        0.466
+      ]
+    },
+    {
+      "name": "obja_282d16b8d5a84343953eb6d8d135722a_1_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.335,
+        2.557,
+        0.358
+      ],
+      "max_m": [
+        10.4,
+        2.603,
+        0.607
+      ]
+    },
+    {
+      "name": "obja_282d16b8d5a84343953eb6d8d135722a_2_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.336,
+        2.932,
+        0.358
+      ],
+      "max_m": [
+        10.402,
+        2.979,
+        0.607
+      ]
+    },
+    {
+      "name": "obja_282d16b8d5a84343953eb6d8d135722a_3_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        9.772,
+        2.87,
+        0.358
+      ],
+      "max_m": [
+        9.838,
+        2.916,
+        0.607
+      ]
+    },
+    {
+      "name": "obja_89d9b1875b7b49b08bec7b697f8b59f4_1_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        9.979,
+        3.479,
+        0.003
+      ],
+      "max_m": [
+        11.521,
+        3.99,
+        1.003
+      ]
+    },
+    {
+      "name": "obja_89d9b1875b7b49b08bec7b697f8b59f4_2_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        8.229,
+        3.479,
+        0.003
+      ],
+      "max_m": [
+        9.771,
+        3.99,
+        1.003
+      ]
+    },
+    {
+      "name": "refrigerator_4dc20c2fac8e5da499537ebce0ceecbf_1_0_0",
+      "category": "Fridge",
+      "movable": false,
+      "min_m": [
+        9.242,
+        0.006,
+        0.0
+      ],
+      "max_m": [
+        10.254,
+        0.863,
+        1.551
+      ]
+    },
+    {
+      "name": "obja_84f9afc2e753487d8f817511eadf445d_1_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        10.608,
+        0.001,
+        -0.0
+      ],
+      "max_m": [
+        10.892,
+        0.382,
+        0.4
+      ]
+    },
+    {
+      "name": "obja_84f9afc2e753487d8f817511eadf445d_2_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        8.001,
+        2.858,
+        -0.0
+      ],
+      "max_m": [
+        8.382,
+        3.142,
+        0.4
+      ]
+    },
+    {
+      "name": "obja_2a1b88c7686440458490764349b6e50c_1_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        11.149,
+        0.01,
+        2.001
+      ],
+      "max_m": [
+        11.351,
+        0.212,
+        2.601
+      ]
+    },
+    {
+      "name": "obja_f32a55d4212f484e814719d8a96881e6_1_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        12.842,
+        0.148,
+        2.002
+      ],
+      "max_m": [
+        12.988,
+        0.852,
+        2.602
+      ]
+    },
+    {
+      "name": "obja_8f029399aad54ec7add1673fc4d6ea61_2_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        11.672,
+        3.896,
+        1.293
+      ],
+      "max_m": [
+        12.828,
+        3.983,
+        3.293
+      ]
+    },
+    {
+      "name": "obja_1f2a372da1cb4b0bbaf7ef50c73c2932_2_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        12.789,
+        1.413,
+        2.006
+      ],
+      "max_m": [
+        12.984,
+        2.587,
+        3.006
+      ]
+    },
+    {
+      "name": "obja_91fc634dd3ff4accb6afa6183d0cff7b_1_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        10.367,
+        -0.006,
+        1.198
+      ],
+      "max_m": [
+        10.611,
+        0.133,
+        1.698
+      ]
+    },
+    {
+      "name": "obja_98ceeeac76384710a1e6881c09766a03_1_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        9.909,
+        3.826,
+        1.202
+      ],
+      "max_m": [
+        10.097,
+        3.99,
+        1.802
+      ]
+    },
+    {
+      "name": "obja_ecf5c5563c4a4fffbefaf067d9032a10_1_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        10.368,
+        3.165,
+        1.496
+      ],
+      "max_m": [
+        11.132,
+        3.989,
+        3.296
+      ]
+    },
+    {
+      "name": "book_b3502dd9492c84d59d4fb0e5c0eace7c_6_0_0",
+      "category": "Book",
+      "movable": true,
+      "min_m": [
+        10.65,
+        3.228,
+        1.704
+      ],
+      "max_m": [
+        10.846,
+        3.483,
+        1.726
+      ]
+    },
+    {
+      "name": "obja_ed3ed6c5644a4aa7877a1fa62a918580_1_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.522,
+        3.787,
+        2.585
+      ],
+      "max_m": [
+        10.756,
+        3.855,
+        2.714
+      ]
+    },
+    {
+      "name": "obja_8e4f71b51ecc41488c0bd05491217797_6_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        10.745,
+        3.571,
+        2.186
+      ],
+      "max_m": [
+        10.818,
+        3.61,
+        2.216
+      ]
+    },
+    {
+      "name": "obja_ecf5c5563c4a4fffbefaf067d9032a10_2_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        8.868,
+        3.165,
+        1.496
+      ],
+      "max_m": [
+        9.632,
+        3.989,
+        3.296
+      ]
+    },
+    {
+      "name": "book_b3502dd9492c84d59d4fb0e5c0eace7c_7_0_0",
+      "category": "Book",
+      "movable": true,
+      "min_m": [
+        8.916,
+        3.491,
+        2.184
+      ],
+      "max_m": [
+        9.171,
+        3.687,
+        2.21
+      ]
+    },
+    {
+      "name": "obja_ed3ed6c5644a4aa7877a1fa62a918580_2_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        9.123,
+        3.46,
+        2.585
+      ],
+      "max_m": [
+        9.194,
+        3.698,
+        2.723
+      ]
+    },
+    {
+      "name": "obja_8e4f71b51ecc41488c0bd05491217797_7_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        9.317,
+        3.708,
+        1.704
+      ],
+      "max_m": [
+        9.385,
+        3.766,
+        1.733
+      ]
+    },
+    {
+      "name": "obja_ecf5c5563c4a4fffbefaf067d9032a10_3_0_0",
+      "category": null,
+      "movable": false,
+      "min_m": [
+        8.011,
+        2.868,
+        1.496
+      ],
+      "max_m": [
+        8.835,
+        3.632,
+        3.296
+      ]
+    },
+    {
+      "name": "book_b3502dd9492c84d59d4fb0e5c0eace7c_8_0_0",
+      "category": "Book",
+      "movable": true,
+      "min_m": [
+        9.113,
+        3.616,
+        2.584
+      ],
+      "max_m": [
+        9.309,
+        3.871,
+        2.606
+      ]
+    },
+    {
+      "name": "obja_ed3ed6c5644a4aa7877a1fa62a918580_3_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        8.557,
+        3.26,
+        1.705
+      ],
+      "max_m": [
+        8.717,
+        3.449,
+        1.834
+      ]
+    },
+    {
+      "name": "obja_ed3ed6c5644a4aa7877a1fa62a918580_4_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        8.092,
+        3.406,
+        1.705
+      ],
+      "max_m": [
+        8.328,
+        3.482,
+        1.842
+      ]
+    },
+    {
+      "name": "obja_ed3ed6c5644a4aa7877a1fa62a918580_5_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        8.32,
+        2.835,
+        1.689
+      ],
+      "max_m": [
+        8.4,
+        3.06,
+        1.832
+      ]
+    },
+    {
+      "name": "book_ae6e957915100ccd8726503029a80fb2_5_0_0",
+      "category": "Book",
+      "movable": true,
+      "min_m": [
+        8.372,
+        3.324,
+        1.704
+      ],
+      "max_m": [
+        8.542,
+        3.55,
+        1.725
+      ]
+    },
+    {
+      "name": "obja_8e4f71b51ecc41488c0bd05491217797_8_0_0",
+      "category": null,
+      "movable": true,
+      "min_m": [
+        8.388,
+        3.187,
+        2.186
+      ],
+      "max_m": [
+        8.438,
+        3.254,
+        2.215
+      ]
+    }
+  ]
+}

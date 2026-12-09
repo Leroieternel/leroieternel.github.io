@@ -1,0 +1,286 @@
+{
+  "session_start_epoch": 1796797450.13,
+  "gates": {
+    "geometry": {
+      "seconds": 188.818,
+      "steps": [
+        {
+          "step": "build_custom_assets",
+          "seconds": 2.613,
+          "timestamp": 1796797450.13,
+          "note": "Procedural fire_ring, grate, rock, camp_table, tongs + SimReady bucket"
+        },
+        {
+          "step": "build_jay_mpfb2",
+          "seconds": 3.498,
+          "timestamp": 1796797544.508,
+          "note": "Built and posed Jay (13yo boy, red fleece, shorts, bare palm up)"
+        },
+        {
+          "step": "build_jay_mpfb2",
+          "seconds": 3.577,
+          "timestamp": 1796797613.268,
+          "note": "Built and posed Jay (13yo boy, red fleece, shorts, bare palm up)"
+        },
+        {
+          "step": "build_jay_mpfb2",
+          "seconds": 3.135,
+          "timestamp": 1796797668.535,
+          "note": "Built and posed Jay (13yo boy, red fleece, shorts, bare palm up)"
+        },
+        {
+          "step": "tighten_collisions",
+          "seconds": 14.458,
+          "timestamp": 1796797687.375,
+          "note": "PCA tight convex hulls for rock, bucket, jay, spot jaws, tent, chair"
+        },
+        {
+          "step": "bsp_collisions",
+          "seconds": 49.699,
+          "timestamp": 1796797879.091,
+          "note": "Volumetric BSP tight convex hulls"
+        },
+        {
+          "step": "fix_rock_jay_collisions",
+          "seconds": 0.367,
+          "timestamp": 1796797953.724,
+          "note": "Tightened rock (1-2 hulls) and Jay (anatomical bone-segmented hulls)"
+        },
+        {
+          "step": "fix_rock_jay_collisions",
+          "seconds": 5.998,
+          "timestamp": 1796797984.1,
+          "note": "Tightened rock (1-2 hulls) and Jay (anatomical bone-segmented hulls)"
+        },
+        {
+          "step": "rock_and_jay_hulls",
+          "seconds": 9.659,
+          "timestamp": 1796798060.087,
+          "note": "Exact 0mm convex rock + spatial-PCA Jay hulls"
+        },
+        {
+          "step": "gate1_audit",
+          "seconds": 18.867,
+          "timestamp": 1796798125.108,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "build_custom_assets",
+          "seconds": 2.079,
+          "timestamp": 1796798174.548,
+          "note": "Procedural fire_ring, grate, rock, camp_table, tongs + SimReady bucket"
+        },
+        {
+          "step": "gate1_audit",
+          "seconds": 18.07,
+          "timestamp": 1796798203.879,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        },
+        {
+          "step": "gate1_audit",
+          "seconds": 56.798,
+          "timestamp": 1796799320.747,
+          "note": "Geometry gate audit on Reset A and Reset B"
+        }
+      ]
+    },
+    "motion": {
+      "seconds": 90.677,
+      "steps": [
+        {
+          "step": "gate2_motion_episodes",
+          "seconds": 44.89,
+          "timestamp": 1796798437.803,
+          "note": "Scripted Reset A & B episodes, clearance audit, fixed camera framing"
+        },
+        {
+          "step": "gate2_motion_episodes",
+          "seconds": 45.787,
+          "timestamp": 1796798515.71,
+          "note": "Scripted Reset A & B episodes, clearance audit, fixed camera framing"
+        }
+      ]
+    },
+    "look": {
+      "seconds": 37.523,
+      "steps": [
+        {
+          "step": "export_spot_bundle",
+          "seconds": 1.025,
+          "timestamp": 1796798612.335,
+          "note": "Exported Spot compiled drawn geometry for Blender"
+        },
+        {
+          "step": "look_gate_r1",
+          "seconds": 18.632,
+          "timestamp": 1796798630.967,
+          "note": "8-sample Look Gate stills (r1)"
+        },
+        {
+          "step": "look_gate_r2",
+          "seconds": 17.866,
+          "timestamp": 1796798803.402,
+          "note": "8-sample Look Gate stills (Round 2 refinement)"
+        }
+      ]
+    },
+    "delivery": {
+      "seconds": 1730.415,
+      "steps": [
+        {
+          "step": "cycles_delivery_renders",
+          "seconds": 842.528,
+          "timestamp": 1796799812.711,
+          "note": "32-sample OptiX delivery stills + 435 total frames"
+        },
+        {
+          "step": "ffmpeg_encoding_and_sbs",
+          "seconds": 2.653,
+          "timestamp": 1796799815.75,
+          "note": "H.264 12 fps MP4 encoding & side-by-side stitch"
+        },
+        {
+          "step": "cycles_delivery_renders",
+          "seconds": 883.341,
+          "timestamp": 1796799932.456,
+          "note": "32-sample OptiX delivery stills + 435 total frames"
+        },
+        {
+          "step": "ffmpeg_encoding_and_sbs",
+          "seconds": 1.893,
+          "timestamp": 1796799934.718,
+          "note": "H.264 12 fps MP4 encoding & side-by-side stitch"
+        }
+      ]
+    }
+  },
+  "renders": [
+    {
+      "label": "look_gate_r1",
+      "command": "blender -b --factory-startup --python render/run_look_gate.py -- r1",
+      "seconds": 18.632,
+      "frames": 8,
+      "resolution": "960x540 & 640x480",
+      "samples": 8,
+      "timestamp": 1796798630.968
+    },
+    {
+      "label": "look_gate_r2",
+      "command": "blender -b --factory-startup --python render/run_look_gate.py -- r2",
+      "seconds": 17.866,
+      "frames": 8,
+      "resolution": "960x540 & 640x480",
+      "samples": 8,
+      "timestamp": 1796798803.403
+    },
+    {
+      "label": "delivery_reset_a_video",
+      "command": "blender -b --factory-startup --python render/render_delivery.py",
+      "seconds": 435.231,
+      "frames": 215,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796799812.717
+    },
+    {
+      "label": "delivery_reset_a_robot_cams",
+      "command": "blender -b --factory-startup --python render/render_delivery.py",
+      "seconds": 4.783,
+      "frames": 3,
+      "resolution": "640x480",
+      "samples": 32,
+      "timestamp": 1796799812.717
+    },
+    {
+      "label": "delivery_reset_b_video",
+      "command": "blender -b --factory-startup --python render/render_delivery.py",
+      "seconds": 377.168,
+      "frames": 215,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796799812.718
+    },
+    {
+      "label": "delivery_reset_b_robot_cams",
+      "command": "blender -b --factory-startup --python render/render_delivery.py",
+      "seconds": 3.783,
+      "frames": 2,
+      "resolution": "640x480",
+      "samples": 32,
+      "timestamp": 1796799812.718
+    },
+    {
+      "label": "ffmpeg_reset_a",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "seconds": 1.382,
+      "frames": 215,
+      "resolution": "960x540@12fps",
+      "samples": 0,
+      "timestamp": 1796799814.479
+    },
+    {
+      "label": "ffmpeg_reset_b",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_b/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_b.mp4",
+      "seconds": 1.27,
+      "frames": 215,
+      "resolution": "960x540@12fps",
+      "samples": 0,
+      "timestamp": 1796799815.749
+    },
+    {
+      "label": "delivery_reset_a_video",
+      "command": "blender -b --factory-startup --python render/render_delivery.py",
+      "seconds": 492.476,
+      "frames": 215,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796799932.461
+    },
+    {
+      "label": "delivery_reset_a_robot_cams",
+      "command": "blender -b --factory-startup --python render/render_delivery.py",
+      "seconds": 6.131,
+      "frames": 3,
+      "resolution": "640x480",
+      "samples": 32,
+      "timestamp": 1796799932.461
+    },
+    {
+      "label": "delivery_reset_b_video",
+      "command": "blender -b --factory-startup --python render/render_delivery.py",
+      "seconds": 361.824,
+      "frames": 215,
+      "resolution": "960x540",
+      "samples": 32,
+      "timestamp": 1796799932.463
+    },
+    {
+      "label": "delivery_reset_b_robot_cams",
+      "command": "blender -b --factory-startup --python render/render_delivery.py",
+      "seconds": 3.922,
+      "frames": 2,
+      "resolution": "640x480",
+      "samples": 32,
+      "timestamp": 1796799932.472
+    },
+    {
+      "label": "ffmpeg_reset_a",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "seconds": 0.987,
+      "frames": 215,
+      "resolution": "960x540@12fps",
+      "samples": 0,
+      "timestamp": 1796799933.812
+    },
+    {
+      "label": "ffmpeg_reset_b",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_b/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_b.mp4",
+      "seconds": 0.904,
+      "frames": 215,
+      "resolution": "960x540@12fps",
+      "samples": 0,
+      "timestamp": 1796799934.717
+    }
+  ],
+  "total_recorded_seconds": 2047.433
+}

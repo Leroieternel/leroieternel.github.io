@@ -1,0 +1,201 @@
+{
+  "gates": {
+    "geometry": 209.364,
+    "motion": 407.243,
+    "look": 24.083,
+    "delivery": 469.587
+  },
+  "render_commands": [
+    {
+      "gate": "look",
+      "command": "blender -b --factory-startup --python /work/render/render_look_gate_blender.py -- 1",
+      "wall_s": 12.006,
+      "note": "Look gate round 1 (8-sample OptiX stills)",
+      "ts": 1796819486.6
+    },
+    {
+      "gate": "look",
+      "command": "blender -b --factory-startup --python /work/render/render_look_gate_blender.py -- 2",
+      "wall_s": 12.077,
+      "note": "Look gate round 2 (8-sample OptiX stills)",
+      "ts": 1796820229.7
+    },
+    {
+      "gate": "delivery",
+      "command": "blender -b --factory-startup --python /work/render/render_delivery_blender.py -- reset_a",
+      "wall_s": 242.399,
+      "note": "Final 32-sample OptiX delivery stills & 12 fps frames for reset_a",
+      "ts": 1796820730.1
+    },
+    {
+      "gate": "delivery",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/delivery_frames_reset_a/frame_%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "wall_s": 0.893,
+      "note": "Encode reset_a.mp4 at 12 fps real-time",
+      "ts": 1796820731.0
+    },
+    {
+      "gate": "delivery",
+      "command": "blender -b --factory-startup --python /work/render/render_delivery_blender.py -- reset_b",
+      "wall_s": 225.498,
+      "note": "Final 32-sample OptiX delivery stills & 12 fps frames for reset_b",
+      "ts": 1796820956.5
+    },
+    {
+      "gate": "delivery",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/delivery_frames_reset_b/frame_%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_b.mp4",
+      "wall_s": 0.797,
+      "note": "Encode reset_b.mp4 at 12 fps real-time",
+      "ts": 1796820957.3
+    }
+  ],
+  "steps": [
+    {
+      "gate": "geometry",
+      "name": "prepare_library_assets",
+      "wall_s": 34.885,
+      "note": "Export room & TIAGo++ bundles, tighten chair/cart/finger collisions",
+      "ts": 1796816686.0
+    },
+    {
+      "gate": "geometry",
+      "name": "build_furniture_and_tray",
+      "wall_s": 0.271,
+      "note": "Build hospital bed, overbed table, window table, sign, breakfast tray+dishes+liquids",
+      "ts": 1796816794.2
+    },
+    {
+      "gate": "geometry",
+      "name": "build_furniture_and_tray",
+      "wall_s": 0.562,
+      "note": "Build hospital bed, overbed table, window table, sign, breakfast tray+dishes+liquids",
+      "ts": 1796816812.9
+    },
+    {
+      "gate": "geometry",
+      "name": "build_furniture_and_tray",
+      "wall_s": 0.566,
+      "note": "Build hospital bed, overbed table, window table, sign, breakfast tray+dishes+liquids",
+      "ts": 1796816828.1
+    },
+    {
+      "gate": "geometry",
+      "name": "build_people_mpfb2",
+      "wall_s": 39.901,
+      "note": "Build Mrs Hale (bed & chair) and Nurse Ade with MPFB2 and BVH contact fitting",
+      "ts": 1796817020.6
+    },
+    {
+      "gate": "geometry",
+      "name": "build_people_mpfb2",
+      "wall_s": 35.172,
+      "note": "Build Mrs Hale (bed & chair) and Nurse Ade with MPFB2 and BVH contact fitting",
+      "ts": 1796817217.6
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_verification",
+      "wall_s": 21.591,
+      "note": "Geometry gate audit on Reset A and Reset B",
+      "ts": 1796817587.7
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_verification",
+      "wall_s": 18.924,
+      "note": "Geometry gate audit on Reset A and Reset B",
+      "ts": 1796817638.3
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_verification",
+      "wall_s": 18.553,
+      "note": "Geometry gate audit on Reset A and Reset B",
+      "ts": 1796817830.8
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 48.812,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796818063.8
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 45.167,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796818638.3
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 39.91,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796818849.5
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 36.59,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796818925.9
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 37.885,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796819116.2
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 40.457,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796819210.2
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 43.023,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796819412.3
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 38.738,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796819465.6
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_verification",
+      "wall_s": 20.622,
+      "note": "Geometry gate audit on Reset A and Reset B",
+      "ts": 1796820100.7
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 37.041,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796820211.1
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_verification",
+      "wall_s": 18.317,
+      "note": "Geometry gate audit on Reset A and Reset B",
+      "ts": 1796821038.8
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_episodes_and_clearance",
+      "wall_s": 39.62,
+      "note": "Run Reset A & B episodes, clearance audit, camera projection check",
+      "ts": 1796821078.5
+    }
+  ]
+}

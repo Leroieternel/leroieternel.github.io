@@ -1,0 +1,131 @@
+{
+  "scenario": "Closing time at the sports-centre desk",
+  "runtime": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "renderer": "Cycles GPU (OptiX + OptiX denoising)"
+  },
+  "library_assets": [
+    {
+      "name": "Rethink Baxter with two Rethink parallel grippers",
+      "library_path": "robots/baxter/robot.xml",
+      "source": "robosuite 1.5.1 (ARISE-Initiative/robosuite, commit 3047948d); Baxter description by Rethink Robotics",
+      "version": "robosuite 1.5.1 / commit 3047948d",
+      "license": "MIT (robosuite)",
+      "modifications": [
+        "Rebuilt 4 fingertip collision geoms (gripper0_{right,left}_{l,r}_fingertip_col) directly from half_round_tip.stl convex mesh so fingertip collision deviation drops from 3.6 mm to <= 2.38 mm (< 3 mm requirement).",
+        "Excluded contact pairs are strictly the directly jointed neighbours and same-body mounts defined by robosuite's robot.xml (documented in robots/baxter/README.md)."
+      ]
+    },
+    {
+      "name": "Genie Sim Lobby (hotel_00)",
+      "library_path": "genie_sim/hotel_00/room.xml (visual) & genie_sim/hotel_00/room_physics.xml (physics)",
+      "source": "AGIBOT Genie Sim assets (background/hotle/hotle_00/background.usda)",
+      "version": "Genie Sim hotel_00 (library build)",
+      "license": "CC BY-NC-SA 4.0 (AGIBOT Genie Sim assets)",
+      "modifications": [
+        "Kept every architectural and furniture piece at its exact native pose inside room.xml; all robot, shelf, sack, and task objects stay inside work_area_m (x in [-4.5, 5.7], y in [-4.0, 5.0])."
+      ]
+    },
+    {
+      "name": "ambientCG PBR Wood & Fabric Material Maps (Wood099 & Fabric086)",
+      "library_path": "ambientcg/Wood099 & ambientcg/Fabric086",
+      "source": "ambientCG (CC0 1.0 Public Domain PBR textures)",
+      "version": "library ambientCG pack",
+      "license": "CC0 1.0 Universal",
+      "modifications": [
+        "Applied as Base Color / Roughness / NormalGL maps on the lost-property shelf wood top and charity sack canvas in Cycles."
+      ]
+    }
+  ],
+  "custom_procedural_assets": [
+    {
+      "name": "Lost-property shelf unit",
+      "path": "assets/shelf/model.xml",
+      "dimensions_m": [
+        1.0,
+        0.35,
+        0.9
+      ],
+      "max_surface_deviation_mm": 0.0,
+      "textures": [
+        "assets/textures/lost_property_card.png (LOST PROPERTY, 40 mm black capitals on 640x56 mm front card)"
+      ]
+    },
+    {
+      "name": "Charity collection sack in wire frame",
+      "path": "assets/charity_sack/model.xml",
+      "dimensions_m": [
+        0.45,
+        0.35,
+        0.5
+      ],
+      "max_surface_deviation_mm": 0.18,
+      "textures": [
+        "assets/textures/charity_sack_print.png (CHARITY COLLECTION printed on -X and -Y canvas sides)"
+      ]
+    },
+    {
+      "name": "Sports water bottle",
+      "path": "assets/bottle/model.xml",
+      "dimensions_m": [
+        0.084,
+        0.084,
+        0.22
+      ],
+      "waist_diameter_m": 0.046,
+      "mass_kg": 0.15,
+      "max_surface_deviation_mm": 1.62,
+      "textures": [
+        "assets/textures/sports_bottle_wrap.png"
+      ]
+    },
+    {
+      "name": "Folded towel (white with blue stripe)",
+      "path": "assets/towel/model.xml",
+      "dimensions_m": [
+        0.048,
+        0.24,
+        0.16
+      ],
+      "mass_kg": 0.25,
+      "max_surface_deviation_mm": 0.9,
+      "textures": [
+        "assets/textures/towel_white_blue_stripe.png"
+      ]
+    },
+    {
+      "name": "Swimming goggles in clear hard case",
+      "path": "assets/goggles/model.xml",
+      "dimensions_m": [
+        0.174,
+        0.048,
+        0.092
+      ],
+      "mass_kg": 0.09,
+      "max_surface_deviation_mm": 1.13
+    },
+    {
+      "name": "Small blue sports bag (+ stiff card tag in Reset A)",
+      "path": "assets/blue_bag/model_with_tag.xml (Reset A), assets/blue_bag/model_no_tag.xml (Reset B)",
+      "dimensions_m": [
+        0.34,
+        0.2,
+        0.266
+      ],
+      "handle_thickness_m": 0.03,
+      "mass_kg": 0.7,
+      "max_surface_deviation_mm": 1.6,
+      "textures": [
+        "assets/textures/bag_tag.png (HELD FOR / M. ORTIZ / COLLECTING FRIDAY, 18 mm black capitals on 160x90 mm card)"
+      ]
+    }
+  ],
+  "recorded_design_adjustments": [
+    "Rebuilt Baxter's 4 fingertip collision geoms from half_round_tip.stl convex mesh (replacing robosuite's under-sized boxes) so fingertip deviation drops from 3.6 mm to <= 2.38 mm (< 3 mm requirement); inner open jaw gap is 57.0 mm.",
+    "Contoured sports water bottle: 8.4 cm outer body diameter (for >= 40 px width in head_camera) with a 4.6 cm contoured ergonomic grip waist for reliable 57.0 mm parallel-jaw grasping and bimanual handover.",
+    "Folded towel (24 cm x 16 cm x 4.8 cm thick) stands upright on its 24 cm x 4.8 cm folded edge so Baxter's 57.0 mm parallel jaw grasps cleanly across its 4.8 cm thickness from above/front.",
+    "Swimming goggles clear hard case (17.4 cm x 4.8 cm thick x 9.2 cm tall, +2.2 cm height adjustment from 'about 7 cm') stands upright angled -60 deg on the shelf (broad clear face angled toward head_camera and the lobby) so it projects >= 45 px on its shorter side in head_camera and Baxter's right arm reaches and grasps cleanly across its 4.8 cm thickness directly while staying >10 cm clear of the blue bag.",
+    "LOST PROPERTY card (64 cm x 5.6 cm, 40 mm black capitals) sits along the shelf front lip (z = 0.880..0.936 m) so both the 0.90 m shelf top and full card stay inside Baxter's fixed head_camera frustum."
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "scenario": "Sorting time in the toddler room",
+  "tools": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1 (hash a3db93c5b259)",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool only)",
+    "ffmpeg": "7.0.2-static"
+  },
+  "documented_adaptations": [
+    "Activity table (wooden_table_02): height set from 0.80 m to 0.720 m per brief; length trimmed 5.4 cm (1.134 m -> 1.080 m) so the play corner stays >= 0.04 m clear of the west bookshelf and >= 0.827 m clear of all school desks (>= 0.80 m requirement).",
+    "Wall signs (sign_a, sign_b): width set to 0.68 m (brief: ~0.60 m) and capital height to 65.2 mm (brief: ~50 mm) so capitals measure 16.4 px (>= 14 px perception requirement) in head_camera look(sign) from GR-1's standing position.",
+    "School chairs (Reset B, SchoolChair_01): uniformly scaled 0.62x (EN 1729 Size 2, seat top 0.3175 m) for 1.16 m tall 6-year-old children so feet rest flat on the floor and hands rest naturally on the 0.72 m tabletop.",
+    "Robot origin: GR-1 stood at [-0.685, -0.755, FLOOR_Z + 0.9535] (0.342 m from table edge, brief: ~0.35 m) so GR-1's right hand clears the side stand by >= 8 cm at rest while easily reaching both the tin on the side stand and the sorting tray / placement spot on the table.",
+    "Tin internal cavity: weighted lower base up to 78 mm (mass 0.085 kg) + 32 mm upper cavity (total height 110 mm, diameter 70 mm, compiled empty mass 0.1200 kg) so the 24 loose brass coins stack to the mouth and remain clearly visible in look(tin)."
+  ],
+  "assets": [
+    {
+      "role": "robot",
+      "name": "Fourier GR-1 with Fourier five-finger hands (fixed lower body)",
+      "library_path": "robots/gr1/robot.xml",
+      "version": "robosuite 1.5.1 (ARISE-Initiative/robosuite, commit 3047948d)",
+      "source": "https://github.com/ARISE-Initiative/robosuite",
+      "license": "MIT (robosuite); GR-1 description by Fourier",
+      "notes": "42 position servos, fixed lower body, head_camera (60 deg vertical FOV), 538 convex collision shapes, 9 documented neighbor contact exclusions."
+    },
+    {
+      "role": "room",
+      "name": "Genie Sim classroom",
+      "library_path": "genie_sim/classroom/room.xml",
+      "version": "GenieSimAssets classroom (108 pieces, 20963 collision pieces)",
+      "source": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "All 108 original room pieces kept at exact native positions."
+    },
+    {
+      "role": "activity_table",
+      "name": "wooden_table_02 (adapted to children's activity table)",
+      "library_path": "converted/polyhaven/wooden_table_02/model.xml",
+      "project_path": "assets/activity_table/model.xml",
+      "version": "Poly Haven wooden_table_02 (1k glTF -> MJCF)",
+      "source": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0 1.0",
+      "notes": "Height adjusted from 0.80 m to 0.720 m per brief; length trimmed slightly from 1.134 m to 1.080 m (sx=0.952) so the entire play corner maintains >= 4 cm clearance from the west bookshelf and >= 0.825 m from all school desks; 22 CoACD collision hulls scaled identically and clamped to exact visual tabletop Z."
+    },
+    {
+      "role": "school_chairs_reset_b",
+      "name": "SchoolChair_01 (scaled to age 5-6 classroom size)",
+      "library_path": "converted/polyhaven/SchoolChair_01/model.xml",
+      "project_path": "assets/school_chair/model.xml",
+      "version": "Poly Haven SchoolChair_01 (1k glTF -> MJCF)",
+      "source": "https://polyhaven.com/a/SchoolChair_01",
+      "license": "CC0 1.0",
+      "notes": "Uniformly scaled 0.62x (seat top 0.3175 m, width 0.351 m, standard EN 1729 Size 2 school chair for 6-year-olds ~1.16 m tall) and rotated 180 deg to face +Y; all 122 CoACD collision hulls transformed identically (p95=5.33 mm, max=8.12 mm, outside=0.0 mm)."
+    },
+    {
+      "role": "high_chairs_reset_a",
+      "name": "Wooden toddler high chair with surround and footrest",
+      "project_path": "assets/high_chair/model.xml",
+      "version": "Procedural original asset built for this project",
+      "textures": "ambientcg/Wood098 (2K PBR, CC0 1.0, https://ambientcg.com/view?id=Wood098)",
+      "license": "CC0 1.0",
+      "notes": "Width 0.40 m, seat height 0.540 m, footrest height 0.370 m, surround top 0.665 m; exact 19-box collision matching visual mesh (0.0 mm deviation)."
+    },
+    {
+      "role": "side_stand",
+      "name": "Narrow side stand (0.30 x 0.30 x 0.95 m)",
+      "project_path": "assets/side_stand/model.xml",
+      "version": "Procedural original asset built for this project",
+      "textures": "ambientcg/Wood099 (2K PBR, CC0 1.0, https://ambientcg.com/view?id=Wood099)",
+      "license": "CC0 1.0",
+      "notes": "Exact 10-box collision matching visual mesh (0.0 mm deviation)."
+    },
+    {
+      "role": "sorting_tray",
+      "name": "Shallow sorting tray (40 cm x 30 cm, 2 cm inner rim)",
+      "project_path": "assets/sorting_tray/model.xml",
+      "version": "Procedural original asset built for this project",
+      "textures": "ambientcg/Wood098 (rim, CC0 1.0)",
+      "license": "CC0 1.0",
+      "notes": "Exact 5-box collision matching visual mesh (0.0 mm deviation)."
+    },
+    {
+      "role": "task_object_tin_and_coins",
+      "name": "Round tin (70 mm dia x 110 mm tall, 120 g empty) + 24 loose brass coins (24 mm x 3 mm, 7 g each)",
+      "project_path": "assets/tin/model.xml",
+      "version": "Procedural original asset built for this project",
+      "license": "CC0 1.0",
+      "notes": "24-segment hollow cylinder wall convex hulls + weighted solid base cylinder (chord deviation 0.30 mm, compiled empty mass 0.1200 kg); 24 separate freejoint cylinder coin bodies (0.0 mm deviation, 0.0070 kg each), resting in upper 32 mm chamber so coins are clearly visible at tin mouth."
+    },
+    {
+      "role": "wall_signs",
+      "name": "Door-style classroom signs (Reset A: TODDLER ROOM / UNDER 3; Reset B: PRE-SCHOOL / AGES 5-6)",
+      "project_path": "assets/sign_a/model.xml, assets/sign_b/model.xml",
+      "version": "Procedural original assets built for this project (DejaVuSans-Bold, Bitstream Vera / DejaVu license)",
+      "license": "CC0 1.0 (plaque geometry); DejaVu Fonts license (typography)",
+      "notes": "68 cm x 28 cm x 1.2 cm plaque mounted at z = 1.400 m on south wall; capital letter height 65.2 mm so capitals measure >= 15 px in look(sign)."
+    },
+    {
+      "role": "soft_block_reset_a",
+      "name": "Large soft toddler building block (9.2 cm chamfered foam cube)",
+      "project_path": "assets/soft_block/model.xml",
+      "version": "Procedural original asset built for this project",
+      "license": "CC0 1.0",
+      "notes": "Exact matching visual & convex collision mesh (0.0 mm deviation)."
+    },
+    {
+      "role": "number_cards_reset_b",
+      "name": "Rows of classroom number cards (1-5)",
+      "project_path": "assets/number_cards/model.xml",
+      "version": "Procedural original asset built for this project (DejaVuSans-Bold)",
+      "license": "CC0 1.0 (card geometry); DejaVu Fonts license",
+      "notes": "Five 6.2 cm x 8.0 cm x 2 mm cards per child resting flush on tabletop (0.0 mm deviation)."
+    },
+    {
+      "role": "character_reset_a_leo",
+      "name": "Leo (15-month toddler, 0.78 m tall)",
+      "project_path": "assets/leo.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_caucasian_male",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow001",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/culturalibre_hair_05",
+          "author": "culturalibre",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "top",
+          "asset": "clothes/toigo_basic_tucked_t-shirt",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "pants",
+          "asset": "clothes/toigo_wool_pants",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/shoes05",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "bib",
+          "source": "Procedural cloth toddler bib modeled in Blender",
+          "license": "CC0 1.0"
+        }
+      ]
+    },
+    {
+      "role": "character_reset_a_ada",
+      "name": "Ada (15-month toddler, 0.78 m tall)",
+      "project_path": "assets/ada.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_asian_female",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow002",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/short02",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "top",
+          "asset": "clothes/toigo_basic_tucked_t-shirt",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "pants",
+          "asset": "clothes/toigo_wool_pants",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/toigo_mj_cloth_shoes",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "bib",
+          "source": "Procedural cloth toddler bib modeled in Blender",
+          "license": "CC0 1.0"
+        }
+      ]
+    },
+    {
+      "role": "character_reset_b_max",
+      "name": "Max (6-year-old child, 1.16 m tall)",
+      "project_path": "assets/max.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_african_male",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow005",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/short01",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "top",
+          "asset": "clothes/namuhekam_male_polo_shirt",
+          "author": "Namuhekam",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "pants",
+          "asset": "clothes/toigo_wool_pants",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/shoes05",
+          "license": "CC0 1.0"
+        }
+      ]
+    },
+    {
+      "role": "character_reset_b_zoe",
+      "name": "Zoe (6-year-old child, 1.16 m tall)",
+      "project_path": "assets/zoe.blend",
+      "version": "Built with MPFB2 2.0.18 + MakeHuman Community asset packs",
+      "components": [
+        {
+          "part": "base_human_and_rig",
+          "source": "MakeHuman system assets",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "skin",
+          "asset": "skins/young_caucasian_female",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "eyes/eyebrows/eyelashes/teeth",
+          "assets": [
+            "eyes/high-poly",
+            "eyebrows/eyebrow002",
+            "eyelashes/eyelashes01",
+            "teeth/teeth_base"
+          ],
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "hair",
+          "asset": "hair/ponytail01",
+          "license": "CC0 1.0"
+        },
+        {
+          "part": "top",
+          "asset": "clothes/mindfront_knitted_sweater_01",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "pants",
+          "asset": "clothes/mindfront_female_trousers_1",
+          "author": "Mindfront (Sweden)",
+          "license": "CC BY 4.0"
+        },
+        {
+          "part": "shoes",
+          "asset": "clothes/toigo_flats",
+          "author": "MRT",
+          "license": "CC0 1.0"
+        }
+      ]
+    }
+  ]
+}

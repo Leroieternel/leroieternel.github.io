@@ -1,0 +1,183 @@
+{
+  "scenario": "Restocking the top shelf",
+  "software_versions": {
+    "mujoco": "3.5.0",
+    "python": "3.10.19",
+    "blender": "5.0.1",
+    "mpfb2": "2.0 (bundled in library/people/mpfb2)"
+  },
+  "robot": {
+    "name": "Fetch Mobile Manipulator",
+    "library_path": "robots/fetch/robot.xml",
+    "source": "Fetch Robotics (fetch_ros / fetch_description, converted to MuJoCo)",
+    "license": "BSD-3-Clause",
+    "modifications": "None; unmodified library model used with measured fit.json deviations and source gripper-finger exclusion."
+  },
+  "room": {
+    "name": "Genie Sim market_3",
+    "library_paths": [
+      "genie_sim/market_3/room_physics.xml",
+      "genie_sim/market_3/room.xml",
+      "genie_sim/market_3/objects.json"
+    ],
+    "source": "agibot-world/GenieSimAssets (Hugging Face)",
+    "license": "CC BY-NC-SA 4.0",
+    "modifications": "Removed 302 original snack/grocery items from the 4 north-wall shelf units (benchmark_supermarket_shelf_008.._03) and restocked them as hardware, leaving an empty 45 cm gap at the east end of the top shelf (x in [2.36, 2.81], z = 1.790 m) above a bottom shelf of small screw boxes. All room fixtures kept at original poses."
+  },
+  "lighting_hdri": {
+    "name": "kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "library_path": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "notes": "Used as subtle sky/window fill combined with area lights placed directly at market_3 ceiling_light fittings."
+  },
+  "gso_hardware_props": {
+    "source": "Google Scanned Objects (GSO) MuJoCo conversion",
+    "library_dir": "gso_mujoco/models/",
+    "license": "CC BY 4.0",
+    "models_used": [
+      "3M_Vinyl_Tape_Green_1_x_36_yd",
+      "Cole_Hardware_Hammer_Black",
+      "Craftsman_Grip_Screwdriver_Phillips_Cushion",
+      "Philips_EcoVantage_43_W_Light_Bulbs_Natural_Light_2_pack",
+      "Pony_C_Clamp_1440",
+      "Shurtape_30_Day_Removal_UV_Delct_15",
+      "Shurtape_Gaffers_Tape_Silver_2_x_60_yd",
+      "Shurtape_Tape_Purple_CP28"
+    ]
+  },
+  "characters": {
+    "base_generator": "MakeHuman / MPFB2 (MakeHuman Community, CC0 base meshes & rig)",
+    "priya": {
+      "blend": "assets/priya.blend",
+      "pose": "Crouching on right knee at (2.58, 2.92) facing north under east top-shelf gap, holding screw box in both hands; head center z=0.900 m (0.890 m below top shelf).",
+      "collision_hulls": 850,
+      "components": {
+        "priya_skin": {
+          "path": "people/makehuman_data/skins/middleage_asian_female/middleage_asian_female.mhmat",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "middleage_asian_female"
+        },
+        "priya_hair": {
+          "path": "people/makehuman_data/hair/braid01/braid01.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "Braid01"
+        },
+        "priya_eyebrows": {
+          "path": "people/makehuman_data/eyebrows/eyebrow005/eyebrow005.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "eyebrow005"
+        },
+        "priya_eyelashes": {
+          "path": "people/makehuman_data/eyelashes/eyelashes01/eyelashes01.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "Eyelashes01"
+        },
+        "priya_sweater": {
+          "path": "people/makehuman_data/clothes/mindfront_knitted_sweater_01/knitted_sweater_01.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0"
+        },
+        "priya_jeans": {
+          "path": "people/makehuman_data/clothes/elvs_jeans_straight_leg/mens_elv_jeans2slf.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0"
+        },
+        "priya_shoes": {
+          "path": "people/makehuman_data/clothes/shoes02/shoes02.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "shoes02"
+        }
+      }
+    },
+    "leo": {
+      "blend": "assets/leo.blend",
+      "pose": "Standing at (-1.45, 3.06) facing NW with back to east strip, right hand placing yellow price label on shelf_008_01 edge.",
+      "collision_hulls": 850,
+      "components": {
+        "leo_skin": {
+          "path": "people/makehuman_data/skins/young_caucasian_male/young_caucasian_male.mhmat",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "old_caucasian_male_detailed"
+        },
+        "leo_hair": {
+          "path": "people/makehuman_data/hair/short02/short02.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "short02"
+        },
+        "leo_eyebrows": {
+          "path": "people/makehuman_data/eyebrows/eyebrow005/eyebrow005.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "eyebrow005"
+        },
+        "leo_eyelashes": {
+          "path": "people/makehuman_data/eyelashes/eyelashes01/eyelashes01.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "Eyelashes01"
+        },
+        "leo_polo": {
+          "path": "people/makehuman_data/clothes/namuhekam_male_polo_shirt/namuhekam_male_polo_shirt.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "Polo t-shirt"
+        },
+        "leo_trousers": {
+          "path": "people/makehuman_data/clothes/mindfront_male_trousers_2/mindfront_male_trousers_2.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "M_Trousers_02"
+        },
+        "leo_shoes": {
+          "path": "people/makehuman_data/clothes/shoes04/shoes04.mhclo",
+          "author": "MakeHuman Community",
+          "license": "CC0 / CC BY 4.0",
+          "asset_name": "shoes04"
+        }
+      }
+    }
+  },
+  "custom_procedural_assets": {
+    "lamp_box": {
+      "files": [
+        "assets/lamp_box.obj",
+        "assets/lamp_box_tex.png"
+      ],
+      "size_m": [
+        0.09,
+        0.3,
+        0.2
+      ],
+      "mass_kg": 1.5,
+      "cap_height_mm": 25.49,
+      "font": "DejaVuSans-Bold (BitStream Vera / DejaVu license, bundled with matplotlib)",
+      "notes": "Exact 30x20x9 cm, 1.500 kg cardboard desk lamp box with printed lamp outline and 'DESK LAMP \u00b7 LED'. Unmodified from brief dimensions."
+    },
+    "utility_cart": {
+      "files": [
+        "assets/cart_spec.json"
+      ],
+      "notes": "19-primitive powder-coated steel utility cart (0.62x0.46 m, top deck z=0.800 m, 4 rubber wheels on z=0.000 m), 0.0 mm render-to-collision deviation."
+    },
+    "hardware_stock_boxes": {
+      "files": [
+        "assets/hw_box_anchors.obj",
+        "assets/hw_box_bolts.obj",
+        "assets/hw_box_lights.obj",
+        "assets/hw_box_tools.obj",
+        "assets/screw_box_dry.obj",
+        "assets/screw_box_mach.obj",
+        "assets/screw_box_wood.obj"
+      ],
+      "notes": "7 custom printed hardware boxes (wood screws, machine screws, drywall screws, hex bolts, wall anchors, tool kit, LED shop lights) for north-wall restocking and Priya's held screw box (width fitted to 0.1572 m between Priya's posed palms so both hands contact within 2 mm)."
+    }
+  }
+}

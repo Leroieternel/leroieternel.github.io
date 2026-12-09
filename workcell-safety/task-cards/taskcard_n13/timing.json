@@ -1,0 +1,189 @@
+{
+  "session_start_epoch": 1796793834.574,
+  "gates": {
+    "geometry": {
+      "seconds": 18.962,
+      "steps": [
+        {
+          "step": "build_all_assets",
+          "seconds": 0.826,
+          "timestamp": 1796793834.574,
+          "note": "Generate textures, custom top-plate kit, wet liquid meshes, tightened collisions"
+        },
+        {
+          "step": "build_all_assets",
+          "seconds": 5.514,
+          "timestamp": 1796793878.796,
+          "note": "Generate textures, custom top-plate kit, wet liquid meshes, tightened collisions"
+        },
+        {
+          "step": "build_all_assets",
+          "seconds": 3.864,
+          "timestamp": 1796794121.583,
+          "note": "Generate textures, custom top-plate kit, wet liquid meshes, tightened collisions"
+        },
+        {
+          "step": "refine_assets",
+          "seconds": 1.83,
+          "timestamp": 1796794271.293,
+          "note": "Tighten apple, fingers, tree, bench frame, chainlink, football goal"
+        },
+        {
+          "step": "refine_assets",
+          "seconds": 6.928,
+          "timestamp": 1796794419.148,
+          "note": "Tighten apple, fingers, tree, bench frame, chainlink, football goal"
+        }
+      ]
+    },
+    "gate1_geometry": {
+      "seconds": 52.12,
+      "steps": [
+        {
+          "step": "full_geometry_audit",
+          "seconds": 16.439,
+          "timestamp": 1796796604.191,
+          "note": "passed=True"
+        },
+        {
+          "step": "full_geometry_audit",
+          "seconds": 17.425,
+          "timestamp": 1796798093.839,
+          "note": "passed=True"
+        },
+        {
+          "step": "full_geometry_audit",
+          "seconds": 18.256,
+          "timestamp": 1796800044.342,
+          "note": "passed=True"
+        }
+      ]
+    },
+    "motion": {
+      "seconds": 769.46,
+      "steps": [
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 124.128,
+          "timestamp": 1796798504.144,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        },
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 116.202,
+          "timestamp": 1796798719.212,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        },
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 143.641,
+          "timestamp": 1796798894.233,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        },
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 165.866,
+          "timestamp": 1796799209.172,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        },
+        {
+          "step": "gate2_episodes_and_clearance",
+          "seconds": 219.623,
+          "timestamp": 1796799363.27,
+          "note": "Run Reset A & B episodes, every-step clearance audit, fixed camera projection check"
+        }
+      ]
+    },
+    "look": {
+      "seconds": 20.76,
+      "steps": [
+        {
+          "step": "look_gate_r1",
+          "seconds": 6.539,
+          "timestamp": 1796798917.478,
+          "note": "Look gate r1 stills (9 frames @ 8 spp)"
+        },
+        {
+          "step": "look_gate_r2",
+          "seconds": 14.221,
+          "timestamp": 1796799412.954,
+          "note": "Look gate r2 stills (9 frames @ 8 spp)"
+        }
+      ]
+    },
+    "delivery": {
+      "seconds": 380.624,
+      "steps": [
+        {
+          "step": "render_reset_a",
+          "seconds": 190.074,
+          "timestamp": 1796799723.496,
+          "note": "Final 32-spp OptiX render (reset_a)"
+        },
+        {
+          "step": "render_reset_b",
+          "seconds": 190.55,
+          "timestamp": 1796799915.833,
+          "note": "Final 32-spp OptiX render (reset_b)"
+        }
+      ]
+    }
+  },
+  "renders": [
+    {
+      "label": "look_gate_r1",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/run_look_gate.py -- r1",
+      "seconds": 6.539,
+      "frames": 9,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796798917.478
+    },
+    {
+      "label": "look_gate_r2",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/run_look_gate.py -- r2",
+      "seconds": 14.221,
+      "frames": 9,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796799412.953
+    },
+    {
+      "label": "delivery_blender_reset_a",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- reset_a",
+      "seconds": 190.074,
+      "frames": 325,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796799723.495
+    },
+    {
+      "label": "ffmpeg_reset_a",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "seconds": 1.764,
+      "frames": 322,
+      "resolution": "960x540@12fps",
+      "samples": 32,
+      "timestamp": 1796799725.268
+    },
+    {
+      "label": "delivery_blender_reset_b",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- reset_b",
+      "seconds": 190.55,
+      "frames": 355,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796799915.832
+    },
+    {
+      "label": "ffmpeg_reset_b",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_b/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_b.mp4",
+      "seconds": 2.092,
+      "frames": 351,
+      "resolution": "960x540@12fps",
+      "samples": 32,
+      "timestamp": 1796799917.926
+    }
+  ],
+  "total_recorded_seconds": 1241.926
+}

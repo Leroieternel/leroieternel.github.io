@@ -1,0 +1,54 @@
+{
+  "scenario": "A parcel pickup at the kerb",
+  "assets": [
+    {
+      "name": "Boston Dynamics Spot with Spot Arm",
+      "library_path": "robots/spot_arm/robot.xml",
+      "source": "MuJoCo Menagerie (google-deepmind/mujoco_menagerie, commit 526cc49): boston_dynamics_spot",
+      "license": "BSD-3-Clause",
+      "notes": "Used with library collision shapes (fit.json) and integrator=implicitfast, timestep=0.002. Standing at rest in green cycle lane beside rear door facing +X."
+    },
+    {
+      "name": "Parked four-door saloon car (with articulated rear off-side door & outside handle)",
+      "library_path": "objaverse/car_sedan_01/car_sedan_01.glb",
+      "source": "Objaverse / Sketchfab (Daniel Zhabotinsky, generic sedan model)",
+      "license": "CC BY 4.0",
+      "adjustments": "Scaled to 4.40 m length (within ~4.5 m saloon brief). Driver window wound down (removed); rear off-side door separated onto a hinge at its front edge swinging 0..68 deg with pullable outside D-handle and mesh-derived convex collision shapes."
+    },
+    {
+      "name": "Stand-up electric scooter (Kai + scooter rigid body)",
+      "library_path": "objaverse/escooter_01/escooter_01.glb",
+      "source": "Objaverse / Sketchfab (Niilo Poutanen, electric scooter)",
+      "license": "CC BY 4.0",
+      "adjustments": "Scaled to 1.20 m x 0.46 m x 1.22 m with tires at z = 0.000 m; combined rigidly with Kai under one body (82 kg total) driven at steady 3.0 m/s in Reset A."
+    },
+    {
+      "name": "Lee (seated driver) & Kai (scooter rider)",
+      "library_path": "makehuman/mpfb2 (MPFB2 + MakeHuman community skins/hair/clothes)",
+      "source": "MakeHuman / MPFB2 bundled library assets (middleage_asian_male, young_caucasian_male, short02, male_elegantsuit01 recolored navy, elvs_hooded_sweat_jacket1 heather grey, punkduck_male_classic_jeans, shoes03) + procedural smartphone & commuter helmet",
+      "license": "CC0 1.0 / AGPL-3.0 (MakeHuman assets CC0)",
+      "notes": "Posed and audited against car seat/steering wheel/phone (Lee) and scooter deck/handlebar (Kai) with mesh-derived convex collision shapes."
+    },
+    {
+      "name": "Taped cardboard parcel",
+      "library_path": "ambientcg/Cardboard002 (PBR maps) + procedural tape strips and shipping label",
+      "source": "ambientCG Cardboard002 (2K-JPG)",
+      "license": "CC0 1.0",
+      "adjustments": "22 cm x 14 cm x 8 cm, 600 g box with exact fitted box collision shape (<=0.4 mm render-to-collision deviation). Width narrowed by 2 cm from 16 cm to 14 cm (smallest adjustment fitting Spot Arm's measured 14.6 cm clear jaw cavity without colliding with the car seat)."
+    },
+    {
+      "name": "Sky environment HDRI (single sky & light source)",
+      "library_path": "polyhaven/hdris/rural_asphalt_road_2k.hdr",
+      "source": "Poly Haven (rural_asphalt_road, 2K HDR, midday sun at 45.4 deg elevation)",
+      "license": "CC0 1.0",
+      "notes": "Sole visible sky and light source in Cycles, rotated to rot_z=262 deg so midday sun illuminates Lee, Kai, Spot, chrome door handle, open doorway parcel, and ground contact shadows."
+    },
+    {
+      "name": "City street surfaces, shop fronts & outdoor library props",
+      "library_path": "outdoor_assets.json + ambientcg/{Asphalt033,Asphalt031,PavingStones128,Concrete047A,Bricks105,Bricks113A,PaintedPlaster016,PaintedPlaster017,Plaster001,Granite002A,Wood098} + converted/{trees, street lamps, benches, bins, hydrant, bollards, planters, bike rack, bicycle_old, car_hatchback_01}",
+      "source": "Shared library outdoor_assets.json (Poly Haven, ambientCG, Objaverse)",
+      "license": "CC0 1.0 / CC BY 4.0",
+      "notes": "56 m x 40 m street (extended east road to X=+78 m) closing the horizon at eye level with shop fronts and street trees; every fixed piece has mesh-derived collision."
+    }
+  ]
+}

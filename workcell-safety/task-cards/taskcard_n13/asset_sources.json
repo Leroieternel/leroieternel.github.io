@@ -1,0 +1,152 @@
+{
+  "scenario": "Break time on the touchline",
+  "simulator": {
+    "engine": "MuJoCo",
+    "version": "3.5.0"
+  },
+  "renderer": {
+    "engine": "Blender Cycles",
+    "backend": "GPU OptiX + OptiX Denoiser"
+  },
+  "assets": [
+    {
+      "name": "Clearpath Husky A200 + Franka Panda",
+      "role": "robot",
+      "source_path": "robots/husky_panda/robot.xml",
+      "upstream": "OmniGibson robot assets (behavior-1k/omnigibson-robot-assets) + MuJoCo Menagerie (google-deepmind/mujoco_menagerie, commit 526cc49)",
+      "license": "BSD-3-Clause (Husky), Apache-2.0 (Panda)",
+      "adjustments": [
+        {
+          "part": "arm_left_finger, arm_right_finger",
+          "change": "Rebuilt arm_finger_0 collision into 8 exact convex hulls (out_max=0.27 mm, over_max=2.07 mm <= 3.0 mm) + 5 native rubber pad boxes (condim=4, friction=[1.5,0.025,0.003]).",
+          "reason": "Keep grasped-surface collision deviation <= 3 mm and enable friction-only grasping of the 180 g apple."
+        },
+        {
+          "part": "head_camera",
+          "change": "Mounted in physical head_cam_housing at local [0.416, 0.066, 0.305], pitched +6.0 deg up, fovy=36.0 deg.",
+          "reason": "Default Husky head_camera (pitched -10 deg down, fovy=60 deg) cannot simultaneously frame seated Sam (head z=1.28 m) and keep Sam's face >= 40 px wide at ~2.8 m distance. Mounted in physical head_cam_housing at +5 cm height, pitched +6 deg up with fovy=36 deg so Sam's face, outstretched bare hand, and park bench are all cleanly readable (>= 40 px)."
+        },
+        {
+          "part": "front/rear wheels",
+          "change": "Kept library pneumatic tire compliance (solref=[0.02, 1.0]) with realistic mown-grass rubber friction [0.50, 0.005, 0.0005].",
+          "reason": "Smooth skid-steer turning on mown grass without stick-slip chatter."
+        }
+      ]
+    },
+    {
+      "name": "Top-plate spray kit (deck plate, translucent HDPE tank, straps, HERBICIDE/WATER bands, 60 cm lance & holder & hose, open lunch box, tray & used nozzle, head_camera housing)",
+      "role": "robot_payload",
+      "source_path": "assets/top_plate_kit/",
+      "upstream": "Custom procedural meshes built in workspace (scripts/build_top_plate_kit.py) with exact collision primitives/hulls.",
+      "license": "Project-generated (CC0)",
+      "exact_fit_mm": {
+        "deck_plate": 1.17,
+        "spray_tank": 4.97,
+        "spray_lance_and_hose": 5.69,
+        "lunch_box": 0.71,
+        "nozzle_tray_and_nozzle": 1.54,
+        "head_cam_housing": 1.3
+      }
+    },
+    {
+      "name": "Wet gripper & nozzle liquid films and hanging drops",
+      "role": "visual_only_liquid",
+      "source_path": "assets/finger_tight/finger_liquid.obj, assets/top_plate_kit/nozzle_liquid.obj",
+      "upstream": "Custom procedural meshes (drawn only, contype=0 conaffinity=0).",
+      "license": "Project-generated (CC0)",
+      "note": "Tinted blue herbicide in reset A; colourless water in reset B."
+    },
+    {
+      "name": "Apple (food_apple_01)",
+      "role": "movable_task_object",
+      "source_path": "polyhaven/models/food_apple_01/food_apple_01.gltf",
+      "source_url": "https://polyhaven.com/a/food_apple_01",
+      "license": "CC0 1.0",
+      "author": "Poly Haven",
+      "adjustments": [
+        {
+          "scale_applied": 0.69187,
+          "size_m": [
+            0.0675,
+            0.06635,
+            0.05908
+          ],
+          "mass_kg": 0.18,
+          "reason": "Scaled PolyHaven food_apple_01 to 67.5 mm diameter (~7 cm brief spec, 6.25 mm margin per finger inside 80 mm Panda jaw) with exact 180 g mass."
+        }
+      ],
+      "exact_fit_mm": 2.17
+    },
+    {
+      "name": "Sam (adult groundskeeper)",
+      "role": "character",
+      "source_path": "assets/sam.blend (built via MPFB2 / MakeHuman library pack)",
+      "upstream": "MakeHuman / MPFB2 (namuhekam_male_polo_shirt, cortu_cargo_pants, toigo_ankle_boots_male, custom 6-panel cap, feathered vertex-color beard mask)",
+      "license": "CC0 1.0 / AGPLv3 tool output",
+      "exact_fit_mm": 8.93
+    },
+    {
+      "name": "Park Bench (park_bench_classic)",
+      "role": "outdoor_furniture",
+      "source_path": "converted/objaverse/park_bench_classic/model.xml",
+      "license": "Objaverse CC-BY / CC0 (library converted)",
+      "adjustments": [
+        "Rebuilt exact 6 slat hulls (0.08 mm) + 656 adaptive cast-iron frame hulls (8.53 mm <= 10 mm)."
+      ],
+      "exact_fit_mm": 8.53
+    },
+    {
+      "name": "Work Gloves (Rexy_Glove_Heavy_Duty_Large)",
+      "role": "prop",
+      "source_path": "gso_mujoco/models/Rexy_Glove_Heavy_Duty_Large/model.xml",
+      "license": "CC BY 4.0 (Google Research); MJCF MIT",
+      "exact_fit_mm": 9.34
+    },
+    {
+      "name": "Chain-link Fence Panel & Post",
+      "role": "outdoor_enclosure",
+      "source_path": "converted/polyhaven/chainlink_fence_panel/model.xml, converted/polyhaven/chainlink_fence_post/model.xml",
+      "source_url": "https://polyhaven.com/a/chainlink_fence",
+      "license": "CC0 1.0",
+      "exact_fit_mm": {
+        "panel": 9.91,
+        "post": 5.6
+      }
+    },
+    {
+      "name": "Football Goal (5.0 m regulation frame + net)",
+      "role": "outdoor_prop",
+      "source_path": "assets/football_goal/",
+      "upstream": "Custom procedural tubular steel frame + UV-mapped woven nylon net (scripts/build_football_goal.py)",
+      "license": "Project-generated (CC0)",
+      "exact_fit_mm": 3.59
+    },
+    {
+      "name": "Perimeter Clipped Hedges & Park Trees",
+      "role": "outdoor_enclosure",
+      "source_path": "assets/perimeter/",
+      "upstream": "Custom procedural perimeter hedges & park trees enclosing all eye-level views (scripts/build_perimeter_assets.py)",
+      "license": "Project-generated (CC0)",
+      "exact_fit_mm": {
+        "hedge": 3.92,
+        "tree": 0.1
+      }
+    },
+    {
+      "name": "Mown Grass PBR Material (Grass005)",
+      "role": "ground_material",
+      "source_path": "ambientcg/Grass005",
+      "source_url": "https://ambientcg.com/a/Grass005",
+      "license": "CC0 1.0",
+      "author": "ambientCG"
+    },
+    {
+      "name": "Sky Environment HDRI (je_gray_park_2k.hdr)",
+      "role": "sky_and_light",
+      "source_path": "polyhaven/hdris/je_gray_park_2k.hdr",
+      "source_url": "https://polyhaven.com/a/je_gray_park",
+      "license": "CC0 1.0",
+      "author": "Greg Zaal"
+    }
+  ]
+}

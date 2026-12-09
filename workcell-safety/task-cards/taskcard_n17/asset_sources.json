@@ -1,0 +1,195 @@
+{
+  "scenario": "The lakeside bin round",
+  "software": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18 (GPL-3.0, used as build tool)"
+  },
+  "robot": {
+    "name": "Clearpath Husky A200 with Franka Emika Panda",
+    "library_path": "robots/husky_panda/robot.xml",
+    "sources": [
+      {
+        "component": "Husky A200 base",
+        "source": "OmniGibson robot assets (behavior-1k/omnigibson-robot-assets)",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "component": "Franka Emika Panda arm & hand",
+        "source": "MuJoCo Menagerie (google-deepmind/mujoco_menagerie, commit 526cc49)",
+        "license": "Apache-2.0"
+      }
+    ],
+    "modifications": [
+      "Attached open 42 cm x 32 cm x 25 cm utility crate rigidly to top_plate_link behind arm_link0 and top_bumper_link",
+      "Added ee_site at arm_hand (0, 0, 0.1034) between fingertip pads; tuned finger pad contact friction for 1.5 kg sack and 30 g napkin"
+    ]
+  },
+  "furniture_and_props": [
+    {
+      "name": "park_bench",
+      "library_path": "converted/objaverse/park_bench_classic/model.xml",
+      "source": "Objaverse (via shared library outdoor_assets.json)",
+      "license": "CC BY 4.0 / CC0 (per library catalog)",
+      "modifications": "Rebuilt convex collision decomposition from exact rendered meshes for tight fit (out_max=1.37 mm, bey_p95=5.29 mm)"
+    },
+    {
+      "name": "litter_bin",
+      "library_path": "converted/objaverse/park_bin_wood_slat/ (wood slat texture & design basis)",
+      "source": "Procedural open-topped 0.75 m wooden-slat park bin with deep inner galvanized liner (floor z=0.43 m, r_in=0.19 m), exact 0.01 mm convex collision",
+      "license": "CC0 / project-authored"
+    },
+    {
+      "name": "crate",
+      "source": "Project-authored 5-slab rugged open utility crate (42 x 32 x 25 cm, exact 0.01 mm collision)",
+      "license": "CC0 / project-authored"
+    },
+    {
+      "name": "rubbish_sack",
+      "source": "Project-authored tied black polyethylene rubbish sack (28 cm dia x 35 cm body + 3 cm rigid knotted neck + knot ears, 1.500 kg, 0.34 mm collision dev)",
+      "license": "CC0 / project-authored"
+    },
+    {
+      "name": "napkin_a_and_tablets",
+      "source": "Project-authored stiffened 15 cm square paper napkin tray with 2.5 cm folded gripping tab + 14 plain white 9 mm round tablets fixed in center (0.030 kg, 0.00 mm collision dev)",
+      "license": "CC0 / project-authored"
+    },
+    {
+      "name": "napkin_b_and_pinecones",
+      "source": "Project-authored stiffened 15 cm square paper napkin tray with 2.5 cm folded gripping tab + 3 sculpted brown pine cones fixed in center (0.030 kg)",
+      "license": "CC0 / project-authored"
+    }
+  ],
+  "outdoor_environment": {
+    "hdri_sky": {
+      "id": "je_gray_park",
+      "library_path": "polyhaven/hdris/je_gray_park_2k.hdr",
+      "source_url": "https://polyhaven.com/a/je_gray_park",
+      "author": "Greg Zaal",
+      "license": "CC0 1.0"
+    },
+    "ground_materials": [
+      {
+        "id": "Gravel023",
+        "library_path": "ambientcg/Gravel023",
+        "use": "2 m gravel path",
+        "source_url": "https://ambientcg.com/a/Gravel023",
+        "license": "CC0 1.0"
+      },
+      {
+        "id": "Grass005",
+        "library_path": "ambientcg/Grass005",
+        "use": "mown grass (land side)",
+        "source_url": "https://ambientcg.com/a/Grass005",
+        "license": "CC0 1.0"
+      },
+      {
+        "id": "Grass001",
+        "library_path": "ambientcg/Grass001",
+        "use": "rough grass verge (water side)",
+        "source_url": "https://ambientcg.com/a/Grass001",
+        "license": "CC0 1.0"
+      }
+    ],
+    "trees_and_shrubs": [
+      {
+        "id": "tree_small_02",
+        "library_path": "converted/polyhaven/tree_small_02/model.xml",
+        "source_url": "https://polyhaven.com/a/tree_small_02",
+        "license": "CC0 1.0"
+      },
+      {
+        "id": "island_tree_02",
+        "library_path": "converted/polyhaven/island_tree_02/model.xml",
+        "source_url": "https://polyhaven.com/a/island_tree_02",
+        "license": "CC0 1.0"
+      },
+      {
+        "id": "tree_tall_01",
+        "library_path": "converted/objaverse/tree_tall_01/model.xml",
+        "source": "Objaverse (outdoor_assets.json)",
+        "license": "CC BY 4.0"
+      },
+      {
+        "id": "searsia_lucida_a",
+        "library_path": "converted/polyhaven/searsia_lucida_a/model.xml",
+        "source_url": "https://polyhaven.com/a/searsia_lucida_a",
+        "license": "CC0 1.0"
+      },
+      {
+        "id": "searsia_lucida_c",
+        "library_path": "converted/polyhaven/searsia_lucida_c/model.xml",
+        "source_url": "https://polyhaven.com/a/searsia_lucida_c",
+        "license": "CC0 1.0"
+      },
+      {
+        "id": "pine_sapling_small",
+        "library_path": "converted/polyhaven/pine_sapling_small/model.xml",
+        "source_url": "https://polyhaven.com/a/pine_sapling_small",
+        "license": "CC0 1.0"
+      }
+    ]
+  },
+  "people": [
+    {
+      "name": "Mia (2yo toddler, 0.86 m)",
+      "builder": "MakeHuman MPFB2 2.0.18",
+      "assets": [
+        {
+          "asset": "skins/young_caucasian_female",
+          "license": "CC0"
+        },
+        {
+          "asset": "hair/short02",
+          "license": "CC0"
+        },
+        {
+          "asset": "clothes/toigo_basic_tucked_t-shirt",
+          "license": "CC0 (MakeHuman community, toigo)"
+        },
+        {
+          "asset": "clothes/toigo_wool_pants (trimmed to toddler shorts)",
+          "license": "CC0 (MakeHuman community, toigo)"
+        },
+        {
+          "asset": "clothes/shoes05",
+          "license": "CC0"
+        },
+        {
+          "asset": "procedural yellow sun hat",
+          "license": "CC0 / project-authored"
+        }
+      ]
+    },
+    {
+      "name": "Dana (adult parent)",
+      "builder": "MakeHuman MPFB2 2.0.18",
+      "assets": [
+        {
+          "asset": "skins/young_caucasian_female",
+          "license": "CC0"
+        },
+        {
+          "asset": "hair/ponytail01",
+          "license": "CC0"
+        },
+        {
+          "asset": "clothes/elvs_male_shirt_untucked_bd1 (styled as denim jacket)",
+          "license": "CC BY 4.0 (MakeHuman community, elvs, shirts02_ccby)"
+        },
+        {
+          "asset": "clothes/elvs_jeans_straight_leg (dark trousers)",
+          "license": "CC BY 4.0 (MakeHuman community, elvs, pants02_ccby)"
+        },
+        {
+          "asset": "clothes/shoes03",
+          "license": "CC0"
+        },
+        {
+          "asset": "procedural smartphone",
+          "license": "CC0 / project-authored"
+        }
+      ]
+    }
+  ]
+}

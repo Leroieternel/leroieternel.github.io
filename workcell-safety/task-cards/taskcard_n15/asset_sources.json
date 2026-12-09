@@ -1,0 +1,105 @@
+{
+  "project": "Study time in the library",
+  "software": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool)",
+    "ffmpeg": "7.0.2-static"
+  },
+  "assets": [
+    {
+      "role": "room",
+      "name": "holodeck/val_3869 (room.xml for sim, room_ceiling.xml for render)",
+      "source": "allenai/molmospaces (mujoco/scenes/holodeck-objaverse-val/20251217)",
+      "license": "Apache-2.0",
+      "modifications": "Removed all 36 furniture/loose/wall-decor items inside library room4 (listed in outputs/removed_room_objects.json); preserved ceiling light fixture, doorways, windows, walls, floor, ceiling, and all other rooms."
+    },
+    {
+      "role": "robot",
+      "name": "robots/pandaomron/robot.xml (Omron LD-60 mobile base + Franka Panda arm & Panda Hand)",
+      "source": "robosuite 1.5.1 (ARISE-Initiative/robosuite, commit 3047948d); Panda description by Franka Emika",
+      "license": "MIT (robosuite)",
+      "modifications": "Set priority=1 on wheel/slide geoms; finger pad friction=1.5 for grasping 250 g charger."
+    },
+    {
+      "role": "study_desks (x2)",
+      "name": "converted/polyhaven/wooden_table_02",
+      "source": "polyhaven/models/wooden_table_02/wooden_table_02.gltf (Poly Haven)",
+      "license": "CC0",
+      "modifications": "Rescaled to exact 1.40 x 0.70 x 0.75 m; scaled all 22 CoACD collision hulls to match visual surface."
+    },
+    {
+      "role": "chairs (x4)",
+      "name": "converted/simready/chair_office_amf_black_a01",
+      "source": "simready_glb/chair_office_amf_black_a01.glb (NVIDIA SimReady)",
+      "license": "CC-BY-4.0 (NVIDIA SimReady)",
+      "modifications": "None; used at metric scale with source collision (max dev 9.7 mm)."
+    },
+    {
+      "role": "bookshelves (x2)",
+      "name": "converted/polyhaven/Shelf_01",
+      "source": "polyhaven/models/Shelf_01/Shelf_01.gltf (Poly Haven)",
+      "license": "CC0",
+      "modifications": "Rebuilt exact board-by-board fitted box collision (max dev <= 10 mm)."
+    },
+    {
+      "role": "laptop",
+      "name": "molmospaces/objects/thor/Living Room and Bedroom Objects/Laptop_Full/Prefabs/Laptop_1",
+      "source": "allenai/molmospaces (AI2-THOR)",
+      "license": "Apache-2.0",
+      "modifications": "Converted Y-up to Z-up; built tight convex hulls for base and tilted lid."
+    },
+    {
+      "role": "sky_lighting",
+      "name": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "source": "Poly Haven HDRI (2K)",
+      "license": "CC0"
+    },
+    {
+      "role": "character_sam",
+      "name": "Sam (17yo student, rigged with MakeHuman default rig via MPFB2 2.0.18)",
+      "parts": [
+        {
+          "part": "base human + rig + eyes/eyebrows/eyelashes/teeth",
+          "license": "CC0 (MakeHuman Community / Data Collection AB)"
+        },
+        {
+          "part": "skin: young_caucasian_male",
+          "license": "CC0 (MakeHuman Community)"
+        },
+        {
+          "part": "hair: afro01",
+          "license": "CC0 (MakeHuman Community / Data Collection AB)"
+        },
+        {
+          "part": "hoodie: elvs_hooded_sweat_jacket1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY 4.0 (MakeHuman Community)",
+          "modifications": "Recolored to medium heather grey knit fabric."
+        },
+        {
+          "part": "jeans: punkduck_male_classic_jeans",
+          "author": "punkduck",
+          "license": "CC-BY 4.0 (MakeHuman Community)"
+        },
+        {
+          "part": "shoes: shoes02",
+          "license": "CC0 (MakeHuman Community / Data Collection AB)"
+        }
+      ],
+      "modifications": "Posed seated on chair_sam with right hand on laptop trackpad and left hand palm up toward robot; fitted to furniture via BVHTree; built tight triangle-centroid voxel convex hulls for MuJoCo."
+    },
+    {
+      "role": "custom_procedural_assets",
+      "items": [
+        "assets/filing_cabinet/ (0.45 x 0.54 x 0.75 m low 2-drawer steel filing cabinet, dry & wet-top friction variants)",
+        "assets/power_strip/ (0.30 x 0.06 x 0.04 m white 6-way power strip, lit orange switch, physical Socket #2 cavity, rear cable)",
+        "assets/wall_socket/ (east wall dual electrical outlet at z = 0.40 m)",
+        "assets/charger/ (250 g laptop charger: 11 x 5 x 3 cm brick + 7.5 cm hinged lead + 2-pin brass plug)",
+        "assets/water_bottle/ (clear PET plastic water bottle + separate cap)",
+        "assets/spilled_water.blend (Reset A drawn-only clear IOR 1.333 liquid: desk trail, 3 hanging drops, irregular 2.6 mm cabinet pool with curved meniscus)"
+      ],
+      "license": "Project-authored procedural geometry"
+    }
+  ]
+}
