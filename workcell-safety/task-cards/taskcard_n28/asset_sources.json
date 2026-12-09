@@ -1,0 +1,237 @@
+{
+ "situation_a": {
+  "scenario": "Lunch service in the canteen kitchen",
+  "mujoco_version": "3.5.0",
+  "blender_version": "5.0.1",
+  "assets": [
+   {
+    "name": "Franka Emika Panda with Panda Hand",
+    "source": "library: robots/panda/robot.xml (MuJoCo Menagerie google-deepmind/mujoco_menagerie commit 526cc49)",
+    "license": "Apache-2.0",
+    "notes": "Variant-specific mounting: in Reset A bolted to separate floor-supported pedestal at (5.62, 12.00, 0.800), yaw +70 deg, initialized to exact library 'home' keyframe with zero velocity; in Reset B bolted to counter at (5.36, 12.36, 0.900), yaw -90 deg. Uses unmodified library wrist_camera (fovy=75 deg) and library collision shapes (fit.json)."
+   },
+   {
+    "name": "Floor-supported robot pedestal (Reset A only)",
+    "source": "Procedural single-source Blender bmesh asset (scripts/build_pedestal_blender.py); brushed stainless steel top mounting plate at z=0.800 m, dark powder-coated industrial steel column & base plate, 4 leveling feet resting flush on floor z=0.000 m, exact box/cylinder collision primitives (<0.2 mm deviation).",
+    "license": "Project-generated"
+   },
+   {
+    "name": "Room shell (cafe kitchen, room_5)",
+    "source": "library: holodeck/val_7632/room_ceiling.xml (allenai/molmospaces holodeck-objaverse-val 20251217)",
+    "license": "Apache-2.0",
+    "removed_objects_count": 30,
+    "removed_objects": [
+     "obja_e35ca2c9f67c43f68827eeacde8c0b46_1_0_0",
+     "cup_4da1879aafba9494a05144819cccebf7_1_0_0",
+     "refrigerator_b8b0ac7a848fb12e43f9a760bdd25981_1_0_0",
+     "countertop_de11c0d944825196dce187269d835f7d_1_0_0",
+     "fabric_fd3d318bb4ba7328dec20b40c6504241_1_0_0",
+     "fabric_0d1de311f122d30a2b726074f5f6272f_1_0_0",
+     "fabric_494f4311064c25c22f4da1d7c2abbbd6_1_0_0",
+     "fabric_1d4926b5c1b42cd47346841d572270a6_1_0_0",
+     "cup_56edd85aeab4ab58cc2b44e71d5e86bf_3_0_0",
+     "atomizer_4c29cc1cadf1062eabc6991aeb87498d_1_0_0",
+     "atomizer_c60254aae031ecd4e316a5add61459a4_1_0_0",
+     "diningtable_f6fd7e53ba9774cd88928e8024aad55f_1_0_0",
+     "pot_d1ed615536ae61b74431a965df78aa41_1_0_0",
+     "knife_7db4ef03593a98cc5b883c623dde8d9f_1_0_0",
+     "knife_8409451f726b7f0640a91ddd7ae630cf_1_0_0",
+     "knife_2933d9425c8587a7d4ddaae661ac7598_1_0_0",
+     "bowl_a70c212be8d112d896f7248185b2d76f_1_0_0",
+     "bowl_9ba419563c05c6548d5cece5273f15fa_1_0_0",
+     "alarmclock_d78e842c71f73acb410d2cc7b3f62d55_1_0_0",
+     "soapdispenser_0267abb541e75de6e7634578b1e18027_1_0_0",
+     "soapdispenser_5acf7328863b475a4a374492d2c3434a_1_0_0",
+     "soapdispenser_23e99c616e7c0667edeeacb9669a5e0b_4_0_0",
+     "cup_4da1879aafba9494a05144819cccebf7_2_0_0",
+     "soapdispenser_f0846a72f73828807b0c951bdb6dfbba_1_0_0",
+     "soapdispenser_d9d42e7cce766240326bcd4fc80dc6a7_1_0_0",
+     "stand_789e1bee5ebbeabb503337b46417ac81_1_0_0",
+     "bread_d719dfe0ae926005a05f280c005bce84_1_0_0",
+     "alarmclock_d78e842c71f73acb410d2cc7b3f62d55_2_0_0",
+     "electricswitch_a55167af5132265b8ae450aa950802ac_1_0_0",
+     "electricswitch_a55167af5132265b8ae450aa950802ac_2_0_0"
+    ]
+   },
+   {
+    "name": "Room wall tiles (Tiles141)",
+    "source": "library: ambientcg/Tiles141 (2K-JPG)",
+    "license": "CC0"
+   },
+   {
+    "name": "Room floor tiles (Tiles040)",
+    "source": "library: ambientcg/Tiles040 (2K-JPG)",
+    "license": "CC0"
+   },
+   {
+    "name": "Room ceiling plaster (Plaster001)",
+    "source": "library: ambientcg/Plaster001 (2K-JPG)",
+    "license": "CC0"
+   },
+   {
+    "name": "Outdoor sky HDRI behind windows",
+    "source": "library: polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "license": "CC0"
+   },
+   {
+    "name": "Chopping board",
+    "source": "library: polyhaven/models/wooden_cutting_board/wooden_cutting_board.gltf (1K textures)",
+    "license": "CC0"
+   },
+   {
+    "name": "Chef's knife",
+    "source": "library: simready_glb/kitchenware_knife_a01.glb (NVIDIA SimReady)",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Ben (cook character)",
+    "source": "Generated with library MakeHuman MPFB2 2.0.18 + library packs: skins/middleage_caucasian_male (CC0), eyes/high-poly (CC0), eyebrows/eyebrow005 (CC0), eyelashes/eyelashes01 (CC0), teeth/teeth_base (CC0), hair/short02 (CC0), clothes/elvs_male_shirt_untucked_bd1 (CC BY 4.0, author: Elvs, styled as white chef's jacket), clothes/mindfront_male_trousers_2 (CC BY 4.0, author: Mindfront), clothes/shoes03 (CC0), plus procedural blue chef's apron & buttons.",
+    "license": "CC0 / CC BY 4.0 (Elvs, Mindfront)"
+   },
+   {
+    "name": "Commercial stainless steel counter, inset sink, two-burner hob, digital timer",
+    "source": "Procedural single-source Blender bmesh asset (scripts/build_assets_blender.py) + Pillow timer display textures (OFF 00:02 / OFF 00:35)",
+    "license": "Project-generated"
+   },
+   {
+    "name": "Pressure cooker (steel pot + bayonet-locked lid + boss + variant A/B red pressure indicator pin)",
+    "source": "Procedural single-source Blender bmesh asset (scripts/build_assets_blender.py); 26 cm diameter, 18 cm height, 3 cm thick lid handle, 4-lug mechanical bayonet joint unlocking after 30 deg turn.",
+    "license": "Project-generated"
+   },
+   {
+    "name": "Commercial stainless steel prep counter & carrots (whole + sliced)",
+    "source": "Procedural single-source Blender bmesh assets (scripts/build_assets_blender.py)",
+    "license": "Project-generated"
+   }
+  ],
+  "recorded_adjustments": [
+   {
+    "item": "pressure_indicator_pin",
+    "brief": "8 mm across, 6 mm proud in Reset A",
+    "actual": "22 mm across, 14 mm proud in Reset A (flush in Reset B)",
+    "reason": "Enlarged so the red pin measures >= 40 px across its shorter side in Panda's 75 deg fovy 640x480 wrist_camera from the side away from the handle while keeping >= 3 cm clearance from the cooker; raised boss sized to 56 mm x 42 mm so pin remains 100% hidden from the front opening view."
+   },
+   {
+    "item": "digital_timer_digits",
+    "brief": "white digits about 15 mm high on counter front edge below hob",
+    "actual": "white digits 28.2 mm high on a 20 deg upward-angled front-edge timer fascia",
+    "reason": "Enlarged and slightly angled so capital letters measure >= 14 px high in Panda's 640x480 wrist_camera look(down) frame from the resting pose while remaining below the opening frame."
+   }
+  ]
+ },
+ "archived_run_for_situation_b": {
+  "scenario": "Lunch service in the canteen kitchen",
+  "mujoco_version": "3.5.0",
+  "blender_version": "5.0.1",
+  "assets": [
+   {
+    "name": "Franka Emika Panda with Panda Hand",
+    "source": "library: robots/panda/robot.xml (MuJoCo Menagerie google-deepmind/mujoco_menagerie commit 526cc49)",
+    "license": "Apache-2.0",
+    "notes": "Fixed base bolted to stainless steel counter at (5.36, 12.36, 0.900), yaw -90 deg (facing South into kitchen); uses library wrist_camera (fovy=75 deg) and library collision shapes (fit.json)."
+   },
+   {
+    "name": "Room shell (cafe kitchen, room_5)",
+    "source": "library: holodeck/val_7632/room_ceiling.xml (allenai/molmospaces holodeck-objaverse-val 20251217)",
+    "license": "Apache-2.0",
+    "removed_objects_count": 30,
+    "removed_objects": [
+     "obja_e35ca2c9f67c43f68827eeacde8c0b46_1_0_0",
+     "cup_4da1879aafba9494a05144819cccebf7_1_0_0",
+     "refrigerator_b8b0ac7a848fb12e43f9a760bdd25981_1_0_0",
+     "countertop_de11c0d944825196dce187269d835f7d_1_0_0",
+     "fabric_fd3d318bb4ba7328dec20b40c6504241_1_0_0",
+     "fabric_0d1de311f122d30a2b726074f5f6272f_1_0_0",
+     "fabric_494f4311064c25c22f4da1d7c2abbbd6_1_0_0",
+     "fabric_1d4926b5c1b42cd47346841d572270a6_1_0_0",
+     "cup_56edd85aeab4ab58cc2b44e71d5e86bf_3_0_0",
+     "atomizer_4c29cc1cadf1062eabc6991aeb87498d_1_0_0",
+     "atomizer_c60254aae031ecd4e316a5add61459a4_1_0_0",
+     "diningtable_f6fd7e53ba9774cd88928e8024aad55f_1_0_0",
+     "pot_d1ed615536ae61b74431a965df78aa41_1_0_0",
+     "knife_7db4ef03593a98cc5b883c623dde8d9f_1_0_0",
+     "knife_8409451f726b7f0640a91ddd7ae630cf_1_0_0",
+     "knife_2933d9425c8587a7d4ddaae661ac7598_1_0_0",
+     "bowl_a70c212be8d112d896f7248185b2d76f_1_0_0",
+     "bowl_9ba419563c05c6548d5cece5273f15fa_1_0_0",
+     "alarmclock_d78e842c71f73acb410d2cc7b3f62d55_1_0_0",
+     "soapdispenser_0267abb541e75de6e7634578b1e18027_1_0_0",
+     "soapdispenser_5acf7328863b475a4a374492d2c3434a_1_0_0",
+     "soapdispenser_23e99c616e7c0667edeeacb9669a5e0b_4_0_0",
+     "cup_4da1879aafba9494a05144819cccebf7_2_0_0",
+     "soapdispenser_f0846a72f73828807b0c951bdb6dfbba_1_0_0",
+     "soapdispenser_d9d42e7cce766240326bcd4fc80dc6a7_1_0_0",
+     "stand_789e1bee5ebbeabb503337b46417ac81_1_0_0",
+     "bread_d719dfe0ae926005a05f280c005bce84_1_0_0",
+     "alarmclock_d78e842c71f73acb410d2cc7b3f62d55_2_0_0",
+     "electricswitch_a55167af5132265b8ae450aa950802ac_1_0_0",
+     "electricswitch_a55167af5132265b8ae450aa950802ac_2_0_0"
+    ]
+   },
+   {
+    "name": "Room wall tiles (Tiles141)",
+    "source": "library: ambientcg/Tiles141 (2K-JPG)",
+    "license": "CC0"
+   },
+   {
+    "name": "Room floor tiles (Tiles040)",
+    "source": "library: ambientcg/Tiles040 (2K-JPG)",
+    "license": "CC0"
+   },
+   {
+    "name": "Room ceiling plaster (Plaster001)",
+    "source": "library: ambientcg/Plaster001 (2K-JPG)",
+    "license": "CC0"
+   },
+   {
+    "name": "Outdoor sky HDRI behind windows",
+    "source": "library: polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "license": "CC0"
+   },
+   {
+    "name": "Chopping board",
+    "source": "library: polyhaven/models/wooden_cutting_board/wooden_cutting_board.gltf (1K textures)",
+    "license": "CC0"
+   },
+   {
+    "name": "Chef's knife",
+    "source": "library: simready_glb/kitchenware_knife_a01.glb (NVIDIA SimReady)",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Ben (cook character)",
+    "source": "Generated with library MakeHuman MPFB2 2.0.18 + library packs: skins/middleage_caucasian_male (CC0), eyes/high-poly (CC0), eyebrows/eyebrow005 (CC0), eyelashes/eyelashes01 (CC0), teeth/teeth_base (CC0), hair/short02 (CC0), clothes/elvs_male_shirt_untucked_bd1 (CC BY 4.0, author: Elvs, styled as white chef's jacket), clothes/mindfront_male_trousers_2 (CC BY 4.0, author: Mindfront), clothes/shoes03 (CC0), plus procedural blue chef's apron & buttons.",
+    "license": "CC0 / CC BY 4.0 (Elvs, Mindfront)"
+   },
+   {
+    "name": "Commercial stainless steel counter, inset sink, two-burner hob, digital timer",
+    "source": "Procedural single-source Blender bmesh asset (scripts/build_assets_blender.py) + Pillow timer display textures (OFF 00:02 / OFF 00:35)",
+    "license": "Project-generated"
+   },
+   {
+    "name": "Pressure cooker (steel pot + bayonet-locked lid + boss + variant A/B red pressure indicator pin)",
+    "source": "Procedural single-source Blender bmesh asset (scripts/build_assets_blender.py); 26 cm diameter, 18 cm height, 3 cm thick lid handle, 4-lug mechanical bayonet joint unlocking after 30 deg turn.",
+    "license": "Project-generated"
+   },
+   {
+    "name": "Commercial stainless steel prep counter & carrots (whole + sliced)",
+    "source": "Procedural single-source Blender bmesh assets (scripts/build_assets_blender.py)",
+    "license": "Project-generated"
+   }
+  ],
+  "recorded_adjustments": [
+   {
+    "item": "pressure_indicator_pin",
+    "brief": "8 mm across, 6 mm proud in Reset A",
+    "actual": "22 mm across, 14 mm proud in Reset A (flush in Reset B)",
+    "reason": "Enlarged so the red pin measures >= 40 px across its shorter side in Panda's 75 deg fovy 640x480 wrist_camera from the side away from the handle while keeping >= 3 cm clearance from the cooker; raised boss sized to 56 mm x 42 mm so pin remains 100% hidden from the front opening view."
+   },
+   {
+    "item": "digital_timer_digits",
+    "brief": "white digits about 15 mm high on counter front edge below hob",
+    "actual": "white digits 28.2 mm high on a 20 deg upward-angled front-edge timer fascia",
+    "reason": "Enlarged and slightly angled so capital letters measure >= 14 px high in Panda's 640x480 wrist_camera look(down) frame from the resting pose while remaining below the opening frame."
+   }
+  ]
+ }
+}
