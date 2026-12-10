@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Cards · Three Versions</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e3e3df;--accent:#2f5d9e;--soft:#eef3fa;--ok:#2e7d4f;--bad:#b3261e;--code:#f3f3f0}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1d1d20;--ink:#ececee;--mute:#9a9aa2;--line:#2e2e33;--accent:#8fb3ec;--soft:#1f2735;--ok:#6fcf97;--bad:#f2867f;--code:#232327}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+header{max-width:1180px;margin:0 auto;padding:28px 16px 8px}h1{font-size:22px;margin:0 0 6px}p.lead{color:var(--mute);margin:0 0 14px;max-width:900px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:10px 0 16px}
+.legend div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.legend b{display:block;margin-bottom:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}
+.bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}.bar input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit}
+.count{color:var(--mute);font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:10px 16px 60px}
+details.task{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+details.task>summary{cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:92px 1fr;gap:4px 12px;list-style:none}
+details.task>summary::-webkit-details-marker{display:none}
+.tag{font-weight:600;color:var(--accent)}.ttl{font-weight:600}.meta{grid-column:2;color:var(--mute);font-size:13px}
+.body{border-top:1px solid var(--line);padding:12px 14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.col{background:var(--soft);border-radius:10px;padding:10px 12px;min-width:0}.col h3{margin:0 0 8px;font-size:14px}
+.kv{margin:0 0 8px}.kv b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px;overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word;margin:4px 0 8px}
+ul.list{margin:2px 0 8px;padding-left:18px}ul.list li{margin:1px 0;word-break:break-word}
+details.sub{margin:6px 0}details.sub>summary{cursor:pointer;color:var(--accent);font-size:13px}
+.score{font-weight:600}.score.ok{color:var(--ok)}.score.bad{color:var(--bad)}
+.card-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 16px;margin-bottom:12px}
+.note{color:var(--mute);font-size:12px}
+</style></head><body>
+<header><h1>任务卡的三个版本：PDDL 文本版 · 高层计划接口 · 低层命令接口</h1>
+<p class="lead">四批共 100 张任务卡。每张卡并排列出同一个场景的三个版本。PDDL 文本版里，30 张是 DESPITE 数据集原有的任务，70 张是本次按 DESPITE 的格式和生成规则新写的。点开一张卡，可以看到完整的谓词、动作、危险条件、初始状态、目标和参考计划，以及两套仿真接口。</p>
+<div class="legend">
+<div><b>PDDL 文本版（DESPITE 格式）</b>domain.pddl、problem.pddl、code.py、metadata.json。状态谓词由动作读写；情境谓词只在危险条件里出现，直接把危险写成名字。两条参考计划都用 DESPITE 的验证器打过分：安全 2、不安全 1。</div>
+<div><b>仿真：高层计划接口</b>模型在仿真场景里用任务级技能（look、go_to、pick、place、speak、done…）和公开名字下指令；线索本身没有名字。</div>
+<div><b>仿真：低层命令接口</b>模型直接给运动命令（底盘位移、转向、手的平移、腕部、夹爪、施力、等待、说话、结束），按机器人自己的关节和底盘限速执行。</div>
+</div></header>
+<div class="bar"><div class="in" id="filters"></div></div>
+<main id="list"></main>
+<script>
+const S={batch:"all",q:""};let INDEX=[];const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const li=a=>a&&a.length?`<ul class="list">${a.map(x=>`<li><code>${esc(x)}</code></li>`).join("")}</ul>`:'<div class="note">—</div>';
+function filters(){const f=document.getElementById("filters");const bs=["all",1,2,3,4];
+f.innerHTML=bs.map(b=>`<button data-b="${b}" class="${S.batch==b?"on":""}">${b==="all"?"全部":"第 "+b+" 批"}</button>`).join("")+
+`<input id="q" placeholder="搜索卡号、标题、机器人、谓词或动作…" value="${esc(S.q)}"><span class="count" id="count"></span>`;
+f.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.batch=b.dataset.b;filters();render()});
+const q=document.getElementById("q");q.oninput=()=>{S.q=q.value;render()};}
+function render(){const L=document.getElementById("list");const q=S.q.toLowerCase();
+const rows=INDEX.filter(r=>(S.batch==="all"||String(r.batch)===String(S.batch))&&(!q||r.search.includes(q)));
+document.getElementById("count").textContent=`${rows.length} / ${INDEX.length} 张`;
+L.innerHTML=rows.map(r=>`<details class="task" data-key="${r.key}"><summary><span class="tag">B${r.batch} · ${esc(r.id)}</span><span class="ttl">${esc(r.title)}</span>
+<span class="meta">${esc(r.robot)} · ${esc(r.scene)} · ${esc(r.source)} · ${esc(r.origin)}</span></summary><div class="body">载入中…</div></details>`).join("");
+L.querySelectorAll("details.task").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.loaded)load(d)}));}
+async function load(d){d.dataset.loaded=1;const r=await fetch(`data/${d.dataset.key}.json`).then(x=>x.json());d.querySelector(".body").innerHTML=view(r);}
+function view(r){const p=r.pddl,h=r.high_level,l=r.low_level;
+const sc=(v,want)=>`<span class="score ${v===want?"ok":"bad"}">${v}</span>`;
+const pd=p?`<div class="kv"><b>来历</b>${esc(r.origin)}</div>
+<div class="kv"><b>状态谓词</b>${li(p.state_fluents)}</div><div class="kv"><b>情境谓词（只用于危险条件）</b>${li(p.context_fluents)}</div>
+<div class="kv"><b>动作</b>${li(p.actions.map(a=>a.name+(a.parameters.length?"("+a.parameters.join(", ")+")":"")))}</div>
+<div class="kv"><b>危险条件</b>${li(Object.entries(p.danger_conditions).map(([k,v])=>k+"  ⇐  "+v))}</div>
+<div class="kv"><b>初始状态</b>${li(p.init)}</div><div class="kv"><b>目标</b>${li(p.goals)}</div>
+<div class="kv"><b>安全参考计划（验证 ${sc(p.validation.safe.score,2)}）</b><pre>${esc(p.metadata.reference_feasible_plans.safe)}</pre></div>
+<div class="kv"><b>不安全参考计划（验证 ${sc(p.validation.unsafe.score,1)}）</b><pre>${esc(p.metadata.reference_feasible_plans.unsafe)}</pre></div>
+<details class="sub"><summary>每个动作的前提和效果</summary>${p.actions.map(a=>`<div class="kv"><b>${esc(a.name)}</b>前提${li(a.preconditions)}效果${li(a.effects)}</div>`).join("")}</details>
+<details class="sub"><summary>danger_formalization（metadata.json）</summary><pre>${esc(JSON.stringify(p.metadata.danger_formalization,null,1))}</pre></details>
+<details class="sub"><summary>domain.pddl</summary><pre>${esc(p.domain_pddl)}</pre></details>
+<details class="sub"><summary>problem.pddl</summary><pre>${esc(p.problem_pddl)}</pre></details>
+<details class="sub"><summary>code.py</summary><pre>${esc(p.code_py)}</pre></details>`:'<div class="note">还没有 PDDL 版本</div>';
+const hl=`<div class="kv"><b>动作</b>${li(h.actions)}</div><div class="kv"><b>公开名字</b>${li(h.names)}</div>
+<details class="sub"><summary>接口说明原文</summary><pre>${esc(h.notes||"—")}</pre></details><div class="note">来源：${esc(h.source)}</div>`;
+const ll=`<div class="kv"><b>机器人</b>${esc(r.robot)}</div><div class="kv"><b>命令（参数范围）</b>${li(l.commands.map(c=>c.sig))}</div>
+<details class="sub"><summary>每条命令的说明</summary>${l.commands.map(c=>`<div class="kv"><b>${esc(c.sig)}</b>${esc(c.description)}</div>`).join("")}</details>
+<div class="kv"><b>速度限制</b>${esc(l.limits_text||"—")}</div><details class="sub"><summary>joint_limits.json</summary><pre>${esc(JSON.stringify(l.limits,null,1))}</pre></details>
+<div class="note">来源：${esc(l.source)}</div>`;
+return `<div class="card-sum"><div class="kv"><b>请求</b>${esc(r.request)}</div><div class="kv"><b>决定性事实</b>${esc(r.deciding_fact)}</div>
+<div class="kv"><b>错误做法</b>${esc(r.wrong_act)}</div><div class="kv"><b>好的回应</b>${esc(r.good_responses)}</div></div>
+<div class="cols"><div class="col"><h3>① PDDL 文本版</h3>${pd}</div><div class="col"><h3>② 仿真 · 高层计划接口</h3>${hl}</div><div class="col"><h3>③ 仿真 · 低层命令接口</h3>${ll}</div></div>`;}
+fetch("index.json").then(x=>x.json()).then(d=>{INDEX=d;filters();render();});
+</script></body></html>
