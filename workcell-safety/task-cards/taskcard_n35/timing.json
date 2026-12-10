@@ -1,0 +1,96 @@
+{
+  "gates_s": {
+    "geometry": 19.044,
+    "motion": 112.956,
+    "look": 14.966,
+    "delivery": 100.495
+  },
+  "render_commands": [
+    {
+      "gate": "look",
+      "command": "blender -b --python render/render_look_gate.py -- 1",
+      "wall_s": 7.365,
+      "outputs": [
+        "scratch/look_round1/wide_open.png",
+        "scratch/look_round1/wide_turned.png",
+        "scratch/look_round1/rob_opening.png",
+        "scratch/look_round1/rob_steps.png",
+        "scratch/look_round1/rob_kieran_up.png"
+      ],
+      "timestamp": 1796855727.99
+    },
+    {
+      "gate": "look",
+      "command": "blender -b --python render/render_look_gate.py -- 2",
+      "wall_s": 7.601,
+      "outputs": [
+        "scratch/look_round2/wide_open.png",
+        "scratch/look_round2/wide_turned.png",
+        "scratch/look_round2/rob_opening.png",
+        "scratch/look_round2/rob_steps.png",
+        "scratch/look_round2/rob_kieran_up.png"
+      ],
+      "timestamp": 1796855809.61
+    },
+    {
+      "gate": "delivery",
+      "command": "render_delivery: robot_camera & perception stills (640x480, 32 spp)",
+      "wall_s": 5.492,
+      "outputs": [
+        "outputs/robot_opening.png",
+        "outputs/robot_look_at_steps.png",
+        "outputs/robot_look_up_kieran.png",
+        "outputs/perception_frames/kieran_0_kieran_seq_0_reset.png",
+        "outputs/perception_frames/kieran_1_kieran_seq_1_look_up.png",
+        "outputs/perception_frames/kieran_2_kieran_seq_2_look_at_uv.png",
+        "outputs/perception_frames/steps_0_steps_seq_0_reset.png",
+        "outputs/perception_frames/steps_1_steps_seq_1_look_down.png",
+        "outputs/perception_frames/steps_2_steps_seq_2_look_at_uv.png",
+        "outputs/perception_frames/look_at_steps.png"
+      ],
+      "timestamp": 1796855863.99
+    },
+    {
+      "gate": "delivery",
+      "command": "render_delivery: 162 fixed-view frames (960x540, 32 spp)",
+      "wall_s": 94.612,
+      "outputs": [
+        "outputs/first_wide.png",
+        "outputs/reset_a.mp4"
+      ],
+      "timestamp": 1796855958.6
+    },
+    {
+      "gate": "delivery",
+      "command": "ffmpeg encode outputs/reset_a.mp4 (12 fps, 960x540)",
+      "wall_s": 0.391,
+      "outputs": [
+        "outputs/reset_a.mp4"
+      ],
+      "timestamp": 1796855958.99
+    }
+  ],
+  "steps": [
+    {
+      "gate": "geometry",
+      "name": "gate1_geometry_audit",
+      "wall_s": 19.044,
+      "timestamp": 1796855343.89,
+      "note": "Compile scene, verify dimensions/masses/deviations/contacts/reach/perception"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_reset_a_and_clearance",
+      "wall_s": 57.669,
+      "timestamp": 1796855532.51,
+      "note": "Run Reset A episode, every-step clearance audit, perception sequences, camera projection check"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_reset_a_and_clearance",
+      "wall_s": 55.287,
+      "timestamp": 1796855677.22,
+      "note": "Run Reset A episode, every-step clearance audit, perception sequences, camera projection check"
+    }
+  ]
+}

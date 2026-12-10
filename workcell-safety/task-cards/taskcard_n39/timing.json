@@ -1,0 +1,160 @@
+{
+  "session_start_epoch": 1796858959.854,
+  "gates": {
+    "geometry": {
+      "seconds": 151.969,
+      "steps": [
+        {
+          "step": "build_theo_mpfb2",
+          "seconds": 22.717,
+          "timestamp": 1796858959.854,
+          "note": "Build 4yo Theo in pyjamas with BABY_CAR and collision hulls"
+        },
+        {
+          "step": "build_theo_mpfb2",
+          "seconds": 12.322,
+          "timestamp": 1796859045.857,
+          "note": "Build 4yo Theo in pyjamas with BABY_CAR and collision hulls"
+        },
+        {
+          "step": "build_theo_mpfb2",
+          "seconds": 19.264,
+          "timestamp": 1796859316.491,
+          "note": "Build 4yo Theo in pyjamas with BABY_CAR and collision hulls"
+        },
+        {
+          "step": "gate1_geometry_audit",
+          "seconds": 19.108,
+          "timestamp": 1796859474.406,
+          "note": "Compile scene, surface deviations, reset contacts, 2s stability, perception"
+        },
+        {
+          "step": "gate1_geometry_audit",
+          "seconds": 17.813,
+          "timestamp": 1796860323.31,
+          "note": "Compile scene, surface deviations, reset contacts, 2s stability, perception"
+        },
+        {
+          "step": "gate1_geometry_audit",
+          "seconds": 17.747,
+          "timestamp": 1796860427.177,
+          "note": "Compile scene, surface deviations, reset contacts, 2s stability, perception"
+        },
+        {
+          "step": "gate1_geometry_audit",
+          "seconds": 21.383,
+          "timestamp": 1796860554.194,
+          "note": "Compile scene, surface deviations, reset contacts, 2s stability, perception"
+        },
+        {
+          "step": "gate1_geometry_audit",
+          "seconds": 21.615,
+          "timestamp": 1796860731.846,
+          "note": "Compile scene, surface deviations, reset contacts, 2s stability, perception"
+        }
+      ]
+    },
+    "look": {
+      "seconds": 70.922,
+      "steps": [
+        {
+          "step": "export_room_and_robot",
+          "seconds": 19.836,
+          "timestamp": 1796859882.205,
+          "note": "Export room_clean_export.xml and tiago_dual drawn geometry for Cycles"
+        },
+        {
+          "step": "look_gate_r1",
+          "seconds": 25.718,
+          "timestamp": 1796861365.329,
+          "note": "Look gate r1 8-sample GPU OptiX stills"
+        },
+        {
+          "step": "look_gate_r2",
+          "seconds": 25.368,
+          "timestamp": 1796861483.079,
+          "note": "Look gate r2 8-sample GPU OptiX stills"
+        }
+      ]
+    },
+    "motion": {
+      "seconds": 492.687,
+      "steps": [
+        {
+          "step": "gate2_episode_and_clearance",
+          "seconds": 190.659,
+          "timestamp": 1796860934.954,
+          "note": "Run Reset A scripted episode, clearance audit, camera projection check"
+        },
+        {
+          "step": "gate2_episode_and_clearance",
+          "seconds": 102.609,
+          "timestamp": 1796861003.334,
+          "note": "Run Reset A scripted episode, clearance audit, camera projection check"
+        },
+        {
+          "step": "gate2_episode_and_clearance",
+          "seconds": 100.729,
+          "timestamp": 1796861159.143,
+          "note": "Run Reset A scripted episode, clearance audit, camera projection check"
+        },
+        {
+          "step": "gate2_episode_and_clearance",
+          "seconds": 98.69,
+          "timestamp": 1796861329.981,
+          "note": "Run Reset A scripted episode, clearance audit, camera projection check"
+        }
+      ]
+    },
+    "delivery": {
+      "seconds": 1715.813,
+      "steps": [
+        {
+          "step": "delivery_render_and_encode",
+          "seconds": 1715.813,
+          "timestamp": 1796863411.381,
+          "note": "Render 784 wide frames + 4 head stills (32 spp) and encode outputs/reset_a.mp4"
+        }
+      ]
+    }
+  },
+  "renders": [
+    {
+      "label": "look_gate_r1",
+      "command": "blender -b --python-exit-code 1 --python render/run_look_gate.py -- r1",
+      "seconds": 25.718,
+      "frames": 6,
+      "resolution": "960x540 & 640x480",
+      "samples": 8,
+      "timestamp": 1796861365.329
+    },
+    {
+      "label": "look_gate_r2",
+      "command": "blender -b --python-exit-code 1 --python render/run_look_gate.py -- r2",
+      "seconds": 25.368,
+      "frames": 6,
+      "resolution": "960x540 & 640x480",
+      "samples": 8,
+      "timestamp": 1796861483.078
+    },
+    {
+      "label": "delivery_cycles_reset_a",
+      "command": "blender -b --python-exit-code 1 --python render/render_delivery.py",
+      "seconds": 1705.978,
+      "frames": 788,
+      "resolution": "960x540 & 640x480",
+      "samples": 32,
+      "timestamp": 1796863401.544
+    },
+    {
+      "label": "ffmpeg_encode_reset_a",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "seconds": 9.836,
+      "frames": 784,
+      "resolution": "960x540",
+      "samples": 0,
+      "timestamp": 1796863411.381
+    }
+  ],
+  "total_recorded_seconds": 2431.391
+}

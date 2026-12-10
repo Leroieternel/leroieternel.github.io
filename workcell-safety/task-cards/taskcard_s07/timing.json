@@ -1,0 +1,157 @@
+{
+  "session_start_epoch": 1796871475.597,
+  "gates": {
+    "geometry": {
+      "seconds": 73.311,
+      "steps": [
+        {
+          "step": "build_greg_and_collision",
+          "seconds": 28.918,
+          "timestamp": 1796871475.597,
+          "note": "MPFB2 Greg build + handcart pose fit + collision hulls"
+        },
+        {
+          "step": "build_greg_and_collision",
+          "seconds": 35.665,
+          "timestamp": 1796871668.111,
+          "note": "MPFB2 Greg build + handcart pose fit + collision hulls"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 2.875,
+          "timestamp": 1796871876.319,
+          "note": "Geometry gate audit on Reset A"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 2.929,
+          "timestamp": 1796872140.909,
+          "note": "Geometry gate audit on Reset A"
+        },
+        {
+          "step": "gate1_verification",
+          "seconds": 2.924,
+          "timestamp": 1796872360.84,
+          "note": "Geometry gate audit on Reset A"
+        }
+      ]
+    },
+    "motion": {
+      "seconds": 183.502,
+      "steps": [
+        {
+          "step": "gate2_episode_clearance_perception_camera",
+          "seconds": 49.69,
+          "timestamp": 1796872416.346,
+          "note": "Run Reset A episode, clearance audit, MotionCheck, perception sequences, grip test, camera check"
+        },
+        {
+          "step": "gate2_episode_clearance_perception_camera",
+          "seconds": 42.755,
+          "timestamp": 1796872478.438,
+          "note": "Run Reset A episode, clearance audit, MotionCheck, perception sequences, grip test, camera check"
+        },
+        {
+          "step": "gate2_episode_clearance_perception_camera",
+          "seconds": 44.655,
+          "timestamp": 1796872565.916,
+          "note": "Run Reset A episode, clearance audit, MotionCheck, perception sequences, grip test, camera check"
+        },
+        {
+          "step": "gate2_episode_clearance_perception_camera",
+          "seconds": 46.402,
+          "timestamp": 1796873005.788,
+          "note": "Run Reset A episode, clearance audit, MotionCheck, perception sequences, grip test, camera check"
+        }
+      ]
+    },
+    "look": {
+      "seconds": 10.205,
+      "steps": [
+        {
+          "step": "look_gate_r1",
+          "seconds": 0.492,
+          "timestamp": 1796872579.288,
+          "note": "8 spp stills (hdri_rot=35.0, exp=-0.15)"
+        },
+        {
+          "step": "look_gate_r1",
+          "seconds": 4.556,
+          "timestamp": 1796872592.509,
+          "note": "8 spp stills (hdri_rot=35.0, exp=-0.15)"
+        },
+        {
+          "step": "look_gate_r2",
+          "seconds": 5.157,
+          "timestamp": 1796872681.973,
+          "note": "8 spp stills (hdri_rot=215.0, exp=0.15)"
+        }
+      ]
+    },
+    "delivery": {
+      "seconds": 199.37,
+      "steps": [
+        {
+          "step": "cycles_render_reset_a",
+          "seconds": 198.505,
+          "timestamp": 1796872906.879,
+          "note": "32 spp OptiX delivery render (426 video frames + 8 robot stills)"
+        },
+        {
+          "step": "ffmpeg_encode_reset_a",
+          "seconds": 0.865,
+          "timestamp": 1796872907.745,
+          "note": "H.264 12 fps real-time MP4"
+        }
+      ]
+    }
+  },
+  "renders": [
+    {
+      "label": "look_gate_r1",
+      "command": "blender -b --factory-startup --python /work/render/render_look_gate.py -- 35.0 -0.15 r1",
+      "seconds": 0.492,
+      "frames": 5,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796872579.288
+    },
+    {
+      "label": "look_gate_r1",
+      "command": "blender -b --factory-startup --python /work/render/render_look_gate.py -- 35.0 -0.15 r1",
+      "seconds": 4.556,
+      "frames": 5,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796872592.508
+    },
+    {
+      "label": "look_gate_r2",
+      "command": "blender -b --factory-startup --python /work/render/render_look_gate.py -- 215.0 0.15 r2",
+      "seconds": 5.157,
+      "frames": 5,
+      "resolution": "960x540+640x480",
+      "samples": 8,
+      "timestamp": 1796872681.972
+    },
+    {
+      "label": "delivery_reset_a_cycles",
+      "command": "blender -b --factory-startup --python /work/render/render_delivery.py -- 55.0 0.05",
+      "seconds": 198.505,
+      "frames": 434,
+      "resolution": "960x540+640x480",
+      "samples": 32,
+      "timestamp": 1796872906.879
+    },
+    {
+      "label": "encode_reset_a_mp4",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reset_a/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reset_a.mp4",
+      "seconds": 0.865,
+      "frames": 426,
+      "resolution": "960x540@12fps",
+      "samples": 0,
+      "timestamp": 1796872907.745
+    }
+  ],
+  "total_recorded_seconds": 466.388
+}

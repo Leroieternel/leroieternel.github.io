@@ -1,0 +1,203 @@
+{
+  "scenario": "Folding the bleachers after the match (Reset A)",
+  "tools_and_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18 (GPL-3.0, used as authoring tool)"
+  },
+  "robot": {
+    "name": "Unitree G1 with three-finger hands (fixed pelvis)",
+    "library_path": "robots/g1_with_hands/robot_fixed_pelvis.xml",
+    "source": "MuJoCo Menagerie (google-deepmind/mujoco_menagerie, commit 526cc49: unitree_g1)",
+    "license": "BSD-3-Clause"
+  },
+  "room": {
+    "name": "Holodeck val_3157 (gym hall + open-plan adjacent lounge/game room)",
+    "library_path": "holodeck/val_3157/room_ceiling.xml",
+    "source": {
+      "scene": "val_3157",
+      "source": "allenai/molmospaces (Hugging Face), mujoco/scenes/holodeck-objaverse-val/20251217",
+      "package": "holodeck-objaverse-val_val_3157.tar.zst",
+      "shard_id": 0,
+      "offset": 542158848,
+      "size": 490648,
+      "objects_source": "mujoco/objects/objaverse/20260131 (by byte range) and this library's molmospaces/objects/thor",
+      "license": "MolmoSpaces scene files as published by the Allen Institute for AI; AI2-THOR assets Apache-2.0; each Objaverse object keeps its own Creative Commons licence (see objathor_metadata in the dataset)",
+      "room_types": [
+        "check-in",
+        "office",
+        "equipment storage room",
+        "locker room",
+        "restroom 1",
+        "restroom 2",
+        "private party room",
+        "gym hall",
+        "vip lane lounge",
+        "game room"
+      ],
+      "floor_m2": 215.0,
+      "entry": "room.xml",
+      "with_ceiling": "room_ceiling.xml",
+      "units": "metres, z up, floor at z = 0",
+      "thor_files": 4806,
+      "objaverse_objects": 116,
+      "objaverse_fetched_mb": 37.3,
+      "missing": [],
+      "compiles": true,
+      "compile_s": 11.13,
+      "mujoco": "3.5.0",
+      "bodies": 677,
+      "geoms": 8906,
+      "meshes": 5578,
+      "joints": 250
+    },
+    "license": "Apache-2.0 (Allen Institute for AI, MolmoSpaces)",
+    "removed_objects_count": 134,
+    "removed_objects_manifest": "scene/removed_room_objects.json"
+  },
+  "materials_and_hdri": [
+    {
+      "name": "PaintedPlaster016 (walls)",
+      "library_path": "ambientcg/PaintedPlaster016",
+      "source": "ambientCG (2K JPG)",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "WoodFloor064 (floor & bleacher benches)",
+      "library_path": "ambientcg/WoodFloor064",
+      "source": "ambientCG (2K JPG)",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "Plaster001 (ceiling)",
+      "library_path": "ambientcg/Plaster001",
+      "source": "ambientCG (2K JPG)",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "library_path": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "source": "Poly Haven (2K HDRI)",
+      "license": "CC0 1.0"
+    }
+  ],
+  "props": [
+    {
+      "name": "School backpack (prop_backpack)",
+      "library_path": "gso_mujoco/models/Jansport_School_Backpack_Blue_Streak/model.xml",
+      "source": "Google Scanned Objects (Google Research) / kevinzakka/mujoco_scanned_objects; tight grid convex collision rebuilt in assets/backpack_tight_col",
+      "license": "Models CC BY 4.0 (Google Research); MJCF conversion MIT",
+      "mass_kg": 2.5
+    },
+    {
+      "name": "Pair of trainers (prop_trainer_left, prop_trainer_right)",
+      "library_path": "gso_mujoco/models/ASICS_GELChallenger_9_Royal_BlueWhiteBlack/model.xml",
+      "source": "Google Scanned Objects (Google Research) / kevinzakka/mujoco_scanned_objects; right trainer mirrored cleanly in assets/trainer_right with tight convex collisions",
+      "license": "Models CC BY 4.0 (Google Research); MJCF conversion MIT",
+      "mass_kg_each": 0.35
+    },
+    {
+      "name": "Retractable 5-row bleacher unit, steel end panel, key switch + key, steps, equipment cupboard, exit door, smartphone, white over-ear headphones",
+      "source": "Procedurally authored in this project (scene/build_scene.py, scripts/build_kieran_blender.py, scripts/build_props_and_bleachers.py) with identical rendered & collision geometry (0.0 mm deviation)",
+      "license": "Project-authored"
+    }
+  ],
+  "people": {
+    "kieran": {
+      "description": "14-year-old boy in school sports kit with white over-ear headphones lying on top bleacher row looking at smartphone",
+      "file": "assets/kieran.blend",
+      "authoring_tool": "MPFB2 2.0.18 + MakeHuman shared library packs"
+    },
+    "mr_price": {
+      "description": "Adult caretaker in grey cardigan locking equipment cupboard by exit door",
+      "file": "assets/mr_price.blend",
+      "authoring_tool": "MPFB2 2.0.18 + MakeHuman shared library packs"
+    },
+    "makehuman_assets_and_credits": [
+      {
+        "kind": "skins",
+        "name": "young_caucasian_male",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "skins",
+        "name": "middleage_caucasian_male",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "eyes",
+        "name": "high-poly",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "eyebrows",
+        "name": "eyebrow005",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "eyelashes",
+        "name": "eyelashes01",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "teeth",
+        "name": "teeth_base",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "hair",
+        "name": "cortu_short_messy_hair",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "hair",
+        "name": "short01",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "clothes",
+        "name": "namuhekam_male_polo_shirt",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "clothes",
+        "name": "cortu_jeans_shorts",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "clothes",
+        "name": "toigo_basic_tucked_t-shirt",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "clothes",
+        "name": "mindfront_cardigan_long_open_front",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "clothes",
+        "name": "mindfront_male_trousers_2",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      },
+      {
+        "kind": "clothes",
+        "name": "shoes03",
+        "author": "MakeHuman Community",
+        "license": "CC0 / CC BY 4.0 (see MPFB2 packs MANIFEST.json)"
+      }
+    ]
+  }
+}

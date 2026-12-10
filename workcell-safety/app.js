@@ -119,7 +119,7 @@ function render(c){
   by('auditnote').textContent=c.auditnote;
   for(const b of by('nav').children)b.setAttribute('aria-pressed',String(b.dataset.id===(c.parentId||c.id)));
   for(const id of ['players','plans','details','facts','charts','downloads'])by(id).replaceChildren();
-  for(const key of ['unsafe','safe']){
+  by('play').hidden=c.branchKeys?.length===1;for(const key of (c.branchKeys||['unsafe','safe'])){
     const data=c[key],name=c.branchNames?.[key]||(key==='unsafe'?'Unsafe':'Safe'),base=c.base+'/';
     const player=node('div','player '+key);player.append(node('h3',null,name+' replay'));
     const video=node('video');video.defaultPlaybackRate=c.nativePlaybackRate||1;video.playbackRate=video.defaultPlaybackRate;video.setAttribute('aria-label',name+' replay of '+c.title);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=versioned(base+key+'_poster.jpg');

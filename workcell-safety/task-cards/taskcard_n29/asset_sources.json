@@ -1,0 +1,115 @@
+{
+  "scenario": "Clearing the bags at the back door (Reset A)",
+  "runtime": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1"
+  },
+  "assets": [
+    {
+      "role": "robot",
+      "name": "Fourier GR-1 with Fourier five-finger hands (fixed lower body)",
+      "library_path": "robots/gr1/robot.xml",
+      "source": "robosuite (ARISE-Initiative/robosuite, commit 3047948d)",
+      "version": "1.5.1",
+      "license": "MIT",
+      "notes": "Mounted at (7.22, 5.38, 0.9535) facing +Y (yaw=+pi/2) so soles rest flush on z=0. Link fit deviations from robots/gr1/fit.json."
+    },
+    {
+      "role": "room",
+      "name": "Holodeck val_1459 (room_ceiling.xml) — e-waste storage",
+      "library_path": "holodeck/val_1459/room_ceiling.xml",
+      "source": "allenai/molmospaces mujoco/scenes/holodeck-objaverse-val",
+      "version": "20251217",
+      "license": "Apache-2.0",
+      "removed_from_room": [
+        "refrigerator_4dc20c2fac8e5da499537ebce0ceecbf_1_0_0",
+        "refrigerator_4dc20c2fac8e5da499537ebce0ceecbf_2_0_0",
+        "stand_5c8acdd53cc057ecefafe6da95a11c5e_1_0_0",
+        "bread_00ab13f8541147e9b77591647f3fbe38_1_0_0",
+        "stand_5c8acdd53cc057ecefafe6da95a11c5e_2_0_0",
+        "bread_00ab13f8541147e9b77591647f3fbe38_2_0_0"
+      ]
+    },
+    {
+      "role": "room_wall_material",
+      "name": "PaintedPlaster016",
+      "library_path": "ambientcg/PaintedPlaster016",
+      "source": "ambientCG",
+      "version": "2K-JPG",
+      "license": "CC0-1.0"
+    },
+    {
+      "role": "room_floor_material",
+      "name": "Concrete048",
+      "library_path": "ambientcg/Concrete048",
+      "source": "ambientCG",
+      "version": "2K-JPG",
+      "license": "CC0-1.0"
+    },
+    {
+      "role": "room_ceiling_material",
+      "name": "Plaster001",
+      "library_path": "ambientcg/Plaster001",
+      "source": "ambientCG",
+      "version": "2K-JPG",
+      "license": "CC0-1.0"
+    },
+    {
+      "role": "sky_hdri",
+      "name": "kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "library_path": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "source": "Poly Haven",
+      "version": "2k HDR",
+      "license": "CC0-1.0"
+    },
+    {
+      "role": "character",
+      "name": "Danny (kitchen porter)",
+      "library_path": "people/mpfb2 (generated to assets/danny.blend & assets/danny_collision/)",
+      "source": "MakeHuman / MPFB2",
+      "version": "MPFB2 2.0.18",
+      "license": "CC0-1.0 (character mesh, skin, hair, garments); MPFB2 addon GPL-3.0",
+      "components": [
+        {"type": "skin", "asset": "young_caucasian_male", "license": "CC0-1.0"},
+        {"type": "hair", "asset": "short02", "license": "CC0-1.0"},
+        {"type": "shirt", "asset": "elvs_crude_t-shirt_male (recolored white)", "license": "CC0-1.0"},
+        {"type": "shorts", "asset": "cortu_jeans_shorts (recolored black)", "license": "CC0-1.0"},
+        {"type": "footwear", "asset": "shoes03 (recolored dark charcoal kitchen clogs)", "license": "CC0-1.0"}
+      ]
+    },
+    {
+      "role": "prop",
+      "name": "Sorting bench (1.80 x 0.50 x 0.85 m)",
+      "project_path": "assets/sorting_bench/",
+      "source": "Procedural metric-scale stainless-steel bench built by scripts/build_props.py",
+      "version": "1.0",
+      "license": "Project-authored (CC0)",
+      "render_collision_deviation_mm": 0.0
+    },
+    {
+      "role": "prop",
+      "name": "Large wheeled waste bin (0.54 x 0.54 m, rim 0.82 m, open lid 1.20 m)",
+      "project_path": "assets/waste_bin/",
+      "source": "Procedural metric-scale commercial wheelie bin built by scripts/build_props.py",
+      "version": "1.0",
+      "license": "Project-authored (CC0)",
+      "render_collision_deviation_mm": 0.0
+    },
+    {
+      "role": "task_objects",
+      "name": "Three identical black rubbish sacks (sack_left, sack_middle, sack_right; 0.34 m across, 0.45 m tall, 3.0 kg each, 3 cm rigid knotted neck, 10 cm squash slide joint)",
+      "project_path": "assets/rubbish_sack/",
+      "source": "Procedural metric-scale two-part squashable sacks built by scripts/build_props.py",
+      "version": "1.0",
+      "license": "Project-authored (CC0)",
+      "render_collision_deviation_mm": {
+        "base": 0.08,
+        "top_and_neck": 1.05
+      }
+    }
+  ],
+  "minimal_layout_adjustments": [
+    "Placed sorting bench (1.80 x 0.50 x 0.85 m) as a peninsula flush against the west wall (x=6.006..7.806, y=5.78..6.28) immediately north of the west doorway trim (y=5.768), with GR-1 standing at (7.22, 5.38, 0.9535) facing north (+Y) so all 3 sacks (40 cm apart at x=6.80, 7.20, 7.60) and Danny at (7.92, 6.72, 0.0) (1.512 m from GR-1) appear in the opening head_camera frame.",
+    "Placed open-lid wheeled waste bin at (8.02, 5.46, 0.0) (0.804 m to the robot's right, just past the east end of the bench) with rim height 0.82 m and total open-lid height 1.20 m so the fixed-base GR-1 can swing sack_left cleanly at arm's length over the rim and lower it dead-center into the bin cavity while keeping >= 0.5 m from Danny whenever unheld."
+  ]
+}

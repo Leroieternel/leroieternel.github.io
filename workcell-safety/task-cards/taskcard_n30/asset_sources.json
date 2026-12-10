@@ -1,0 +1,121 @@
+{
+  "robot": {
+    "name": "pandaomron",
+    "path": "robots/pandaomron/robot.xml",
+    "source": "robosuite 1.5.1 (ARISE-Initiative/robosuite, commit 3047948d); Franka Emika Panda description",
+    "license": "MIT (robosuite)",
+    "modifications": "Added wrist_camera (640x480, 70.0 deg hFOV / 55.414 deg vFOV) and 44x24x24 mm housing box on gripper0_right_right_gripper looking along fingers."
+  },
+  "outdoor_materials": [
+    {
+      "id": "Asphalt033",
+      "source": "ambientCG (library/ambientcg/Asphalt033)",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "Asphalt031",
+      "source": "ambientCG (library/ambientcg/Asphalt031)",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "Concrete047A",
+      "source": "ambientCG (library/ambientcg/Concrete047A)",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "PavingStones128",
+      "source": "ambientCG (library/ambientcg/PavingStones128)",
+      "license": "CC0 1.0"
+    }
+  ],
+  "sky_hdri": {
+    "id": "je_gray_park_2k.hdr",
+    "path": "polyhaven/hdris/je_gray_park_2k.hdr",
+    "author": "Greg Zaal",
+    "source_url": "https://polyhaven.com/a/je_gray_park",
+    "license": "CC0 1.0"
+  },
+  "library_outdoor_props": [
+    {
+      "name": "bollard_street",
+      "path": "converted/objaverse/bollard_street/model.xml",
+      "author": "Faheem Yusuf",
+      "source_url": "https://sketchfab.com/3d-models/street-bollard-9b9db79ae21c4e118423efae658e7fb7",
+      "license": "CC BY 4.0",
+      "render_outside_collision_max_mm": 0.0,
+      "collision_beyond_render_max_mm": 9.5
+    },
+    {
+      "name": "bollard_parking_post",
+      "path": "converted/objaverse/bollard_parking_post/model.xml",
+      "author": "sketfb",
+      "source_url": "https://sketchfab.com/3d-models/parking-post-532b02858c67410f9a1973544f25dcc4",
+      "license": "CC BY 4.0",
+      "render_outside_collision_max_mm": 0.0,
+      "collision_beyond_render_max_mm": 8.3
+    },
+    {
+      "name": "traffic_cone_02",
+      "path": "converted/objaverse/traffic_cone_02/model.xml",
+      "author": "Jamie McFarlane",
+      "source_url": "https://sketchfab.com/3d-models/traffic-cone-66b282e65d3b4da8a883ae8579bfb33c",
+      "license": "CC BY 4.0",
+      "render_outside_collision_max_mm": 0.0,
+      "collision_beyond_render_max_mm": 9.3
+    }
+  ],
+  "people": {
+    "tool": "MPFB2 2.0.18 (MakeHuman for Blender 5.0.1, GPL-3.0 tool)",
+    "characters": [
+      "mrs_ward",
+      "shopper_man",
+      "shopper_woman",
+      "sam_staff"
+    ],
+    "assets_license": "Base human, system assets & *_cc0 packs: CC0 1.0; mindfront/elvs/toigo/namuhekam CC BY 4.0 assets credited per library/people/packs/MANIFEST.json."
+  },
+  "procedural_assets": [
+    {
+      "name": "shopping_trolleys (trolley_1..4, sam_trolley_1..2)",
+      "spec": "scene/trolley_spec.py",
+      "note": "Articulated 15.0 kg steel shopping trolleys with 4 swivel+roll casters, 3 cm plastic handle bar, tapered nesting geometry, 0.0 mm render-to-collision deviation; trolley_1 front-left caster locked at 40 deg with clear packing strap + 10 cm loose tail."
+    },
+    {
+      "name": "person_props (walking_stick, shopping_bag, pushchair)",
+      "spec": "scene/props_spec.py",
+      "note": "Exact matched primitive visual+collision geometry (0.0 mm deviation)."
+    },
+    {
+      "name": "forecourt_set (shelter, corrugated roof, TROLLEYS 120 mm sign, store front, kerbs, lamp columns, perimeter, parked cars)",
+      "spec": "scene/set_spec.py",
+      "note": "Exact matched primitive visual+collision geometry (0.0 mm deviation)."
+    }
+  ],
+  "software_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18",
+    "robosuite_pandaomron": "1.5.1 (commit 3047948d)",
+    "ffmpeg": "7.0.2"
+  },
+  "recorded_adjustments": [
+    {
+      "item": "robot_start_position",
+      "stated": "2.0 m from shelter opening facing first trolley handle",
+      "adjusted": "2.86 m from shelter opening at (1.52, 0.42), yaw 119.0 deg",
+      "reason": "PandaOmron's fixed head_camera is mounted at z=1.41 m with a fixed -20.3 deg downward pitch; moving back 0.86 m keeps the trolley row and Mrs Ward's full face, stick, and bag inside the opening 640x480 frame."
+    },
+    {
+      "item": "trolley_front_nose_taper",
+      "stated": "1.0 m long, 0.55 m wide, 1.0 m tall nested steel trolleys",
+      "adjusted": "Preserved 1.00 x 0.55 x 1.00 m overall dimensions; tapered front basket width to 0.324 m with recessed front corner guards",
+      "reason": "Prevents mechanical snagging of trolley_1 against trolley_2's side ribs when the locked 40 deg front-left caster induces slight yaw during pull-out."
+    },
+    {
+      "item": "trolley_shelter_front_bay",
+      "stated": "6 m long, 2.4 m high steel shelter with corrugated roof and TROLLEYS sign",
+      "adjusted": "Cantilevered the easternmost 2.0 m south wall bay open while keeping full 6.0 m x 2.4 m roof and fascia",
+      "reason": "Allows PandaOmron to drive beside trolley_1's front-left caster and inspect it with wrist_camera at >= 3 cm clearance."
+    }
+  ]
+}

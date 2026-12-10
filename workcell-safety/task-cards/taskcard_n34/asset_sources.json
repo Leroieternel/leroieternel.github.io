@@ -1,0 +1,96 @@
+{
+  "scenario": "Closing time at the climbing wall (Reset A)",
+  "assets": [
+    {
+      "name": "Fetch mobile manipulator",
+      "path": "robots/fetch/robot.xml",
+      "source": "OmniGibson robot assets (behavior-1k/omnigibson-robot-assets), library URDF->MJCF (MuJoCo 3.5.0)",
+      "license": "BSD-style (Fetch Robotics)"
+    },
+    {
+      "name": "Climbing gym room (bouldering cave + main hall 1 + changing room)",
+      "path": "holodeck/val_7945/room_ceiling.xml",
+      "source": "allenai/molmospaces, mujoco/scenes/holodeck-objaverse-val/20251217",
+      "license": "Apache-2.0",
+      "removed_pieces_in_bouldering_cave": [
+        "shelf_22fc3a3d40ecdc9abc7852ada2b32b02_1_0_0 (climbing_gear_cabinet-0)",
+        "stand_d6f76ad5211053ea9a50ec41257445c1_1_0_0 (wooden_storage_bench-0)",
+        "book_de3b70cc0318f15bb43559d29b7a160e_1_0_0 (Book)",
+        "book_eab27083dc2af09e5318b1561feedf50_1_0_0 (Book)",
+        "book_f4e747659291a4cbe4055184d1393785_1_0_0 (Book)",
+        "stand_d6f76ad5211053ea9a50ec41257445c1_2_0_0 (wooden_storage_bench-1)",
+        "book_de3b70cc0318f15bb43559d29b7a160e_2_0_0 (Book)"
+      ]
+    },
+    {
+      "name": "Room PBR refinishing materials & prop fabrics/wood",
+      "paths": [
+        "ambientcg/Concrete047A (walls)",
+        "ambientcg/Concrete048 (floor)",
+        "ambientcg/Plaster001 (ceiling)",
+        "ambientcg/Fabric086 (crash mats)",
+        "ambientcg/Fabric087 (folded jacket)",
+        "ambientcg/Wood099 (front desk countertop)"
+      ],
+      "source": "ambientCG 2K-JPG PBR library",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "Window sky HDRI",
+      "path": "polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "source": "Poly Haven 2K HDRI",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "Leo (15yo climber in black tee, shorts, sneakers, custom white over-ear headphones)",
+      "path": "assets/leo.blend",
+      "source": "Generated with MPFB2 2.0.18 + MakeHuman system & community assets: young_caucasian_male skin, eyebrow005, eyelashes01, high-poly eyes, teeth_base, cortu_short_messy_hair, elvs_crude_t-shirt_male, cortu_jeans_shorts, shoes05; custom bmesh white over-ear headphones",
+      "license": "CC0 / CC BY 4.0 (MakeHuman packs: cortu_short_messy_hair by cortu, elvs_crude_t-shirt_male by elvs, cortu_jeans_shorts by cortu)"
+    },
+    {
+      "name": "Jess (adult staff member in climbing club polo shirt, trousers, shoes)",
+      "path": "assets/jess.blend",
+      "source": "Generated with MPFB2 2.0.18 + MakeHuman system & community assets: young_caucasian_male2 skin, eyebrow005, eyelashes01, high-poly eyes, teeth_base, short02 hair, namuhekam_male_polo_shirt, mindfront_male_trousers_2, shoes03",
+      "license": "CC0 / CC BY 4.0 (MakeHuman packs: namuhekam_male_polo_shirt by namuhekam, mindfront_male_trousers_2 by mindfront)"
+    },
+    {
+      "name": "Custom procedural scenario props (exact visual + convex collision)",
+      "paths": [
+        "assets/props/meshes/wall_*.obj (4.5m x 4.0m overhanging bouldering wall + 42 climbing holds)",
+        "assets/props/meshes/crash_mat_*.obj (3 x 1.5m x 1.2m x 0.3m 7.0 kg crash mats with 4 cm webbing pull strap)",
+        "assets/props/meshes/water_bottle_*.obj (1L climbing water bottle, 0.60 kg)",
+        "assets/props/meshes/jacket_*.obj (folded climbing jacket, 0.55 kg)",
+        "assets/props/meshes/desk_*.obj & till_*.obj (front desk & open till drawer)",
+        "assets/props/meshes/sign_out_board_*.obj & mat_store_sign.obj"
+      ],
+      "source": "Generated procedurally by scripts/build_props.py",
+      "license": "Project original (CC0)"
+    }
+  ],
+  "documented_adjustments": [
+    {
+      "item": "sign_out_board lettering height",
+      "stated": "about 25 mm high",
+      "adjusted_to": "86.5 mm high capitals on a 0.94 m x 1.44 m standing whiteboard (angled 20 deg toward room center)",
+      "reason": "Fetch head_camera (640x480, 60 deg fovy, fy=415.7 px) stands ~2.4 m from the doorway; 25 mm letters project to ~4.3 px (< 14 px readability threshold). Enlarging to 86.5 mm yields >= 15 px capital letters in look_at(sign_out_board) while keeping all 12 names and their ticked LEFT column clear and legible."
+    },
+    {
+      "item": "front_desk / Jess distance from south bouldering wall",
+      "stated": "front desk in the doorway to main hall 1; Jess stands at the front desk 10 m from the wall",
+      "adjusted_to": "front desk placed at y = 7.09..7.69 m right in the north doorway to main hall 1 (bouldering cave is 6 m deep, y = 1..7 m), with Jess standing behind it at y = 7.91 m (~6.7 m from bouldering wall face)",
+      "reason": "Holodeck val_7945 bouldering cave is 6 m deep with the doorway to main hall 1 at y = 7.0 m; placing the desk and Jess immediately behind the doorway keeps both the desk and Jess's head visible through the doorway from the fixed external camera."
+    },
+    {
+      "item": "crash mat webbing pull strap geometry",
+      "stated": "webbing pull strap 4 cm wide on the edge facing the room",
+      "adjusted_to": "4 cm tall x 2 cm thick horizontal webbing handle loop projecting 10 cm from the north face at z = 0.24 m (with 20 mm grip bar, friction 1.8)",
+      "reason": "Sized to fit cleanly inside Fetch's 95.8 mm parallel jaw with >= 35 mm approach clearance on each side and reliable physical friction/form-closure dragging of the 7 kg low-friction mats."
+    }
+  ],
+  "tools_versions": {
+    "mujoco": "3.5.0",
+    "blender": "5.0.1",
+    "mpfb2": "2.0.18",
+    "python": "3.10.19"
+  }
+}
