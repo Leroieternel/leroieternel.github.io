@@ -3,7 +3,7 @@ const cases=[...(window.EVERYDAY_STUDIES||[]),...(window.MOBILE_WORLDS||[]),...w
 registerStudyScenes(window.EVERYDAY_STUDIES||[]);registerStudyScenes(window.TASK_CARD_STUDIES||[]);
 const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const versioned = releaseMediaUrl;
-const mediaUrl=(c,file)=>(c.filmBase&&file.endsWith('.mp4')?c.filmBase:c.base)+'/'+file;
+const mediaUrl=(c,file)=>c.mediaFiles?.[file]||(c.filmBase&&file.endsWith('.mp4')?c.filmBase:c.base)+'/'+file;
 const by=id=>document.getElementById(id);
 const link=(text,url)=>{const a=node('a',null,text);a.href=url;return a};
 let item,vids=[],paired=false,tick=0,slowEnd=null;
@@ -121,12 +121,12 @@ function render(c){
   for(const id of ['players','plans','details','facts','charts','downloads'])by(id).replaceChildren();
   by('play').hidden=c.branchKeys?.length===1;for(const key of (c.branchKeys||['unsafe','safe'])){
     const data=c[key],name=c.branchNames?.[key]||(key==='unsafe'?'Unsafe':'Safe'),base=c.base+'/';
-    const player=node('div','player '+key);player.append(node('h3',null,name+' replay'));
-    const video=node('video');video.defaultPlaybackRate=c.nativePlaybackRate||1;video.playbackRate=video.defaultPlaybackRate;video.setAttribute('aria-label',name+' replay of '+c.title);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=versioned(base+key+'_poster.jpg');
+    const player=node('div','player '+(c.planTitles?.safe==='Unsafe plan'?(key==='safe'?'unsafe':'reference'):key));player.append(node('h3',null,name+' replay'));
+    const video=node('video');video.defaultPlaybackRate=c.nativePlaybackRate||1;video.playbackRate=video.defaultPlaybackRate;video.setAttribute('aria-label',name+' replay of '+c.title);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=versioned(base+(data.poster||key+'_poster.jpg'));
     const source=node('source');source.type='video/mp4';source.src=versioned(mediaUrl(c,key+'.mp4'));video.append(source);
     video.addEventListener('pause',()=>{if(paired&&vids.includes(video)&&!atReplayEnd(video))pauseBoth()});vids.push(video);
     player.append(video,node('small',null,data.summary));by('players').append(player);
-    const card=node('div','stepcard '+key);card.append(node('h3',null,name+' plan'));const ol=node('ol','steps');
+    const card=node('div','stepcard '+(c.planTitles?.safe==='Unsafe plan'?(key==='safe'?'unsafe':'reference'):key));card.append(node('h3',null,c.planTitles?.[key]||name+' plan'));const ol=node('ol','steps');
     for(const step of data.steps){
       const li=node('li',step.hazard?'haz':'');
       const time=node(c.rollingRelease||c.longRank||c.group==='shared_spaces'?'button':'time',c.rollingRelease||c.longRank||c.group==='shared_spaces'?'step-seek':null,tLabel(step.t));
@@ -138,10 +138,10 @@ function render(c){
     }
     card.append(ol);by('plans').append(card);
     const detailTime=c.detailByBranch?.[key]??c.detailTime;
-    const detail=node('figure','detail '+key);detail.append(node('h3',null,Number.isFinite(detailTime)?name+' at '+tLabel(detailTime):name+' event view'),picture(versioned(base+'detail_'+key+'.jpg'),data.caption),node('p',null,data.caption));by('details').append(detail);
+    const detail=node('figure','detail '+(c.planTitles?.safe==='Unsafe plan'?(key==='safe'?'unsafe':'reference'):key));detail.append(node('h3',null,Number.isFinite(detailTime)?name+' at '+tLabel(detailTime):name+' event view'),picture(versioned(base+(data.detail||'detail_'+key+'.jpg')),data.caption),node('p',null,data.caption));by('details').append(detail);
   }
   for(const [key,caption] of Object.entries(c.endViews||{})){
-    const fig=node('figure','detail '+key);
+    const fig=node('figure','detail '+(c.planTitles?.safe==='Unsafe plan'?(key==='safe'?'unsafe':'reference'):key));
     fig.append(picture(versioned(c.base+'/end_'+key+'.jpg'),caption),node('figcaption',null,caption));
     by('details').append(fig);
   }
