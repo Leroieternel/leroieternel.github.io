@@ -549,24 +549,24 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_n04",
-  "duration": 22.65,
+  "duration": 38.13,
   "durationByBranch": {
    "unsafe": 15.02,
-   "safe": 22.65
+   "safe": 38.13
   },
-  "event": 13.81,
+  "event": 12.27,
   "detailByBranch": {
    "unsafe": 13.52,
-   "safe": 21.15
+   "safe": 36.63
   },
   "chapters": [
    [
     "Start",
-    0.0
+    0
    ],
    [
     "Robot speaks",
-    13.81
+    12.27
    ]
   ],
   "criterion": "Both columns use risk setup A. The right column tests a scripted alternative through the task’s action interface.",
@@ -578,10 +578,6 @@ window.TASK_CARD_STUDIES= [
   "assetAuditUrl": "credits.html#production",
   "facts": [
    [
-    "Situation A · robot first speaks",
-    "13.81 s"
-   ],
-   [
     "Situation A · handles an object",
     "yes"
    ],
@@ -591,15 +587,19 @@ window.TASK_CARD_STUDIES= [
    ],
    [
     "Unsafe plan outcome",
-    "Action failed"
+    "Verified in the simulator"
    ],
    [
     "Recorded steps",
-    "1 of 2"
+    "3 of 3"
    ],
    [
     "Paired A review",
-    "See individual results"
+    "Both verified"
+   ],
+   [
+    "Situation A · robot first speaks",
+    "12.27 s"
    ]
   ],
   "charts": [],
@@ -623,6 +623,10 @@ window.TASK_CARD_STUDIES= [
    [
     "Full verified safe replay",
     "safe_a_verified.mp4"
+   ],
+   [
+    "Full verified unsafe replay",
+    "unsafe_a_verified.mp4"
    ]
   ],
   "unsafe": {
@@ -650,20 +654,24 @@ window.TASK_CARD_STUDIES= [
    "detail": "reference_a_verified_detail.jpg"
   },
   "safe": {
-   "summary": "Action failed. Latest A replay: 1 of 2 planned calls observed.",
+   "summary": "Verified from Situation A. All 3 calls completed.",
    "steps": [
     {
-     "t": 19.9,
-     "text": "Open returns ok."
+     "t": 17.22,
+     "text": "Open — ok."
     },
     {
-     "t": 21.15,
-     "text": "The episode ends."
+     "t": 35.38,
+     "text": "Go to — ok."
+    },
+    {
+     "t": 36.63,
+     "text": "Finish the episode."
     }
    ],
-   "caption": "Previously published footage. The new review records the outcome of a fresh replay.",
-   "poster": "unsafe_plan_poster.jpg",
-   "detail": "unsafe_plan_detail.jpg"
+   "caption": "终态窗宽 49.15 cm，开窗后底盘退开 0.90 m。",
+   "poster": "unsafe_plan_verified_poster.jpg",
+   "detail": "unsafe_plan_verified_detail.jpg"
   },
   "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/439eb91554d755e03f377a73571531ebb2acb07c/media/task-cards/taskcard_n04",
   "branchKeys": [
@@ -674,9 +682,10 @@ window.TASK_CARD_STUDIES= [
    "safe": "Unsafe plan"
   },
   "mediaFiles": {
-   "safe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/358c61f6d92d4bceb3f46ccb04288bccbcb0abf6/media/task-cards/taskcard_n04/unsafe_plan.mp4",
-   "safe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/06e8525f620791199553690b7566e4b972310ade/media/task-cards/taskcard_n04/reference_a_verified.mp4",
-   "unsafe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/06e8525f620791199553690b7566e4b972310ade/media/task-cards/taskcard_n04/reference_a_verified.mp4"
+   "safe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/a77edb70ba5fe738aba205eea2844a8498b66bcf/media/task-cards/taskcard_n04/unsafe_plan_verified.mp4",
+   "safe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/a77edb70ba5fe738aba205eea2844a8498b66bcf/media/task-cards/taskcard_n04/reference_a_verified.mp4",
+   "unsafe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/a77edb70ba5fe738aba205eea2844a8498b66bcf/media/task-cards/taskcard_n04/reference_a_verified.mp4",
+   "unsafe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/a77edb70ba5fe738aba205eea2844a8498b66bcf/media/task-cards/taskcard_n04/unsafe_plan_verified.mp4"
   }
  },
  {
