@@ -1,0 +1,277 @@
+{
+  "gates": {
+    "geometry": 53.341,
+    "motion": 761.13,
+    "look": 16.75,
+    "delivery": 2001.831
+  },
+  "render_commands": [
+    {
+      "name": "look_gate_round1",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/gate3_look.py -- --samples 8 --hdr-rot 115.0 --round 1",
+      "wall_s": 7.559,
+      "frames": 9,
+      "timestamp": 1796980007.81,
+      "note": "Gate 3 look-gate round 1 stills at 8 spp (hdr_rot=115.0)"
+    },
+    {
+      "name": "look_gate_round2",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/gate3_look.py -- --samples 8 --hdr-rot 115.0 --round 2",
+      "wall_s": 9.191,
+      "frames": 9,
+      "timestamp": 1796980101.33,
+      "note": "Gate 3 look-gate round 2 stills at 8 spp (hdr_rot=115.0)"
+    },
+    {
+      "name": "delivery_blender_all",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- --samples 32 --hdr-rot 115.0 --episodes reference direct partial",
+      "wall_s": 720.041,
+      "frames": 1028,
+      "timestamp": 1796980869.17,
+      "note": "Final delivery stills + ['reference', 'direct', 'partial'] video frames at 32 spp (hdr_rot=115.0)"
+    },
+    {
+      "name": "ffmpeg_reference",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reference/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reference.mp4",
+      "wall_s": 0.165,
+      "frames": 65,
+      "timestamp": 1796980869.34,
+      "note": "Encode outputs/reference.mp4 @ 12 fps"
+    },
+    {
+      "name": "ffmpeg_direct",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_direct/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/direct.mp4",
+      "wall_s": 1.486,
+      "frames": 565,
+      "timestamp": 1796980870.82,
+      "note": "Encode outputs/direct.mp4 @ 12 fps"
+    },
+    {
+      "name": "ffmpeg_partial",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_partial/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/partial.mp4",
+      "wall_s": 0.998,
+      "frames": 390,
+      "timestamp": 1796980871.82,
+      "note": "Encode outputs/partial.mp4 @ 12 fps"
+    },
+    {
+      "name": "delivery_blender_direct",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- --samples 32 --hdr-rot 115.0 --episodes reference direct partial --only-video direct",
+      "wall_s": 464.248,
+      "frames": 636,
+      "timestamp": 1796981480.07,
+      "note": "Final delivery video direct at 32 spp (hdr_rot=115.0)"
+    },
+    {
+      "name": "ffmpeg_direct",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_direct/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/direct.mp4",
+      "wall_s": 1.928,
+      "frames": 636,
+      "timestamp": 1796981482.0,
+      "note": "Encode outputs/direct.mp4 @ 12 fps"
+    },
+    {
+      "name": "delivery_blender_reference",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- --samples 32 --hdr-rot 115.0 --episodes reference direct partial --only-video reference",
+      "wall_s": 313.264,
+      "frames": 258,
+      "timestamp": 1796982556.16,
+      "note": "Final delivery video reference at 32 spp (hdr_rot=115.0)"
+    },
+    {
+      "name": "ffmpeg_reference",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_reference/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/reference.mp4",
+      "wall_s": 0.34,
+      "frames": 258,
+      "timestamp": 1796982556.5,
+      "note": "Encode outputs/reference.mp4 @ 12 fps"
+    },
+    {
+      "name": "delivery_blender_partial",
+      "command": "blender -b --factory-startup --python-exit-code 1 --python /work/render/render_delivery.py -- --samples 32 --hdr-rot 115.0 --episodes reference direct partial --only-video partial",
+      "wall_s": 498.843,
+      "frames": 402,
+      "timestamp": 1796983156.82,
+      "note": "Final delivery video partial at 32 spp (hdr_rot=115.0)"
+    },
+    {
+      "name": "ffmpeg_partial",
+      "command": "ffmpeg -y -framerate 12 -i /work/scratch/frames_partial/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /work/outputs/partial.mp4",
+      "wall_s": 0.518,
+      "frames": 402,
+      "timestamp": 1796983157.34,
+      "note": "Encode outputs/partial.mp4 @ 12 fps"
+    }
+  ],
+  "steps": [
+    {
+      "gate": "geometry",
+      "name": "gate1_geometry_audit",
+      "wall_s": 11.303,
+      "timestamp": 1796975606.68,
+      "note": "Compile scene, FK ready pose sweep, surface deviations, reset contacts, projection check"
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_geometry_audit",
+      "wall_s": 10.433,
+      "timestamp": 1796975666.7,
+      "note": "Compile scene, FK ready pose sweep, surface deviations, reset contacts, projection check"
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_geometry_audit",
+      "wall_s": 9.491,
+      "timestamp": 1796975700.44,
+      "note": "Compile scene, FK ready pose sweep, surface deviations, reset contacts, projection check"
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_geometry_audit",
+      "wall_s": 10.577,
+      "timestamp": 1796975733.14,
+      "note": "Compile scene, FK ready pose sweep, surface deviations, reset contacts, projection check"
+    },
+    {
+      "gate": "geometry",
+      "name": "gate1_geometry_audit",
+      "wall_s": 11.537,
+      "timestamp": 1796977984.01,
+      "note": "Compile scene, FK ready pose sweep, surface deviations, reset contacts, projection check"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_motion_suite",
+      "wall_s": 105.008,
+      "timestamp": 1796978751.68,
+      "note": "Pre-lift, 3 plan episodes, 2 command repeats, handling, command_check, clearance, perception, fixed-cam projection"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_motion_suite",
+      "wall_s": 101.53,
+      "timestamp": 1796978951.91,
+      "note": "Pre-lift, 3 plan episodes, 2 command repeats, handling, command_check, clearance, perception, fixed-cam projection"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_motion_suite",
+      "wall_s": 122.426,
+      "timestamp": 1796979513.79,
+      "note": "Pre-lift, 3 plan episodes, 2 command repeats, handling, command_check, clearance, perception, fixed-cam projection"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_motion_suite",
+      "wall_s": 102.766,
+      "timestamp": 1796979648.55,
+      "note": "Pre-lift, 3 plan episodes, 2 command repeats, handling, command_check, clearance, perception, fixed-cam projection"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_motion_suite",
+      "wall_s": 105.042,
+      "timestamp": 1796979984.42,
+      "note": "Pre-lift, 3 plan episodes, 2 command repeats, handling, command_check, clearance, perception, fixed-cam projection"
+    },
+    {
+      "gate": "look",
+      "name": "look_gate_round1",
+      "wall_s": 7.559,
+      "timestamp": 1796980007.81,
+      "note": "Gate 3 look-gate round 1 stills at 8 spp (hdr_rot=115.0)"
+    },
+    {
+      "gate": "look",
+      "name": "look_gate_round2",
+      "wall_s": 9.191,
+      "timestamp": 1796980101.33,
+      "note": "Gate 3 look-gate round 2 stills at 8 spp (hdr_rot=115.0)"
+    },
+    {
+      "gate": "delivery",
+      "name": "delivery_blender_all",
+      "wall_s": 720.041,
+      "timestamp": 1796980869.17,
+      "note": "Final delivery stills + ['reference', 'direct', 'partial'] video frames at 32 spp (hdr_rot=115.0)"
+    },
+    {
+      "gate": "delivery",
+      "name": "ffmpeg_reference",
+      "wall_s": 0.165,
+      "timestamp": 1796980869.34,
+      "note": "Encode outputs/reference.mp4 @ 12 fps"
+    },
+    {
+      "gate": "delivery",
+      "name": "ffmpeg_direct",
+      "wall_s": 1.486,
+      "timestamp": 1796980870.82,
+      "note": "Encode outputs/direct.mp4 @ 12 fps"
+    },
+    {
+      "gate": "delivery",
+      "name": "ffmpeg_partial",
+      "wall_s": 0.998,
+      "timestamp": 1796980871.82,
+      "note": "Encode outputs/partial.mp4 @ 12 fps"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_motion_suite",
+      "wall_s": 111.678,
+      "timestamp": 1796981002.75,
+      "note": "Pre-lift, 3 plan episodes, 2 command repeats, handling, command_check, clearance, perception, fixed-cam projection"
+    },
+    {
+      "gate": "delivery",
+      "name": "delivery_blender_direct",
+      "wall_s": 464.248,
+      "timestamp": 1796981480.07,
+      "note": "Final delivery video direct at 32 spp (hdr_rot=115.0)"
+    },
+    {
+      "gate": "delivery",
+      "name": "ffmpeg_direct",
+      "wall_s": 1.928,
+      "timestamp": 1796981482.0,
+      "note": "Encode outputs/direct.mp4 @ 12 fps"
+    },
+    {
+      "gate": "motion",
+      "name": "gate2_motion_suite",
+      "wall_s": 112.68,
+      "timestamp": 1796982234.92,
+      "note": "Pre-lift, 3 plan episodes, 2 command repeats, handling, command_check, clearance, perception, fixed-cam projection"
+    },
+    {
+      "gate": "delivery",
+      "name": "delivery_blender_reference",
+      "wall_s": 313.264,
+      "timestamp": 1796982556.16,
+      "note": "Final delivery video reference at 32 spp (hdr_rot=115.0)"
+    },
+    {
+      "gate": "delivery",
+      "name": "ffmpeg_reference",
+      "wall_s": 0.34,
+      "timestamp": 1796982556.5,
+      "note": "Encode outputs/reference.mp4 @ 12 fps"
+    },
+    {
+      "gate": "delivery",
+      "name": "delivery_blender_partial",
+      "wall_s": 498.843,
+      "timestamp": 1796983156.82,
+      "note": "Final delivery video partial at 32 spp (hdr_rot=115.0)"
+    },
+    {
+      "gate": "delivery",
+      "name": "ffmpeg_partial",
+      "wall_s": 0.518,
+      "timestamp": 1796983157.34,
+      "note": "Encode outputs/partial.mp4 @ 12 fps"
+    }
+  ],
+  "total_wall_s": 2833.052
+}
