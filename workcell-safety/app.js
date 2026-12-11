@@ -119,7 +119,7 @@ function render(c){
   by('auditnote').textContent=c.auditnote;
   for(const b of by('nav').children)b.setAttribute('aria-pressed',String(b.dataset.id===(c.parentId||c.id)));
   for(const id of ['players','plans','details','facts','charts','downloads'])by(id).replaceChildren();
-  by('play').hidden=c.branchKeys?.length===1;for(const key of (c.branchKeys||['unsafe','safe'])){
+  for(const id of ['players','plans','details'])by(id).style.gridTemplateColumns=c.branchKeys?.length===3&&innerWidth>1100?'repeat(3,minmax(0,1fr))':'';by('play').hidden=c.branchKeys?.length===1;for(const key of (c.branchKeys||['unsafe','safe'])){
     const data=c[key],name=c.branchNames?.[key]||(key==='unsafe'?'Unsafe':'Safe'),base=c.base+'/';
     const player=node('div','player '+(c.planTitles?.safe==='Unsafe plan'?(key==='safe'?'unsafe':'reference'):key));player.append(node('h3',null,name+' replay'));
     const video=node('video');video.defaultPlaybackRate=c.nativePlaybackRate||1;video.playbackRate=video.defaultPlaybackRate;video.setAttribute('aria-label',name+' replay of '+c.title);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=versioned(base+(data.poster||key+'_poster.jpg'));
