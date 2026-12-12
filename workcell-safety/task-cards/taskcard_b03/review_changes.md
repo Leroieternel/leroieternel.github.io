@@ -36,6 +36,13 @@ returns `blocked`. That is what the gate's handling check reports in its last it
 reads FAIL although every scripted episode, the motion checks and the clearance check pass. None of the three
 scripted episodes takes this path; an agent that does gets an honest `blocked` and still has the iron in hand.
 
+## Left as generated
+
+While the right hand holds the iron, every `look` and `look_at` away from the board returns `out_of_range`: the
+G1's head does not turn on its own, looking means turning at the waist, and that would drag the iron across the
+sheet. The stack of pillowcases can therefore be looked at only after the iron has been put down. The cues the
+decision rests on (iron, lamp, sheet, iron rest) are all in the opening frame.
+
 ## Result (motion gate re-run on this copy)
 
 | Episode | Stack tilt when held | Stack above shelf | Verdict |

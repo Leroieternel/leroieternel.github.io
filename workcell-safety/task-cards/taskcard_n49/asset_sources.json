@@ -1,0 +1,68 @@
+{
+  "scenario": "Morning rush behind the cafe bar",
+  "assets": [
+    {
+      "name": "Omron mobile base + Franka Panda + Panda Hand (pandaomron)",
+      "source": "Shared library: robots/pandaomron/robot.xml",
+      "upstream": "ARISE-Initiative/robosuite v1.5.1 (commit 3047948d), Panda description by Franka Emika",
+      "license": "MIT (robosuite)",
+      "notes": "Used unmodified via MjSpec.attach with prefix 'rob_'; torso lifted to 0.34 m within joint range [0, 0.34]."
+    },
+    {
+      "name": "Genie Sim restaurant_2 fixed room",
+      "source": "Shared library: genie_sim/restaurant_2/room.xml (visual) & room_physics.xml (physics)",
+      "upstream": "agibot-world/GenieSimAssets (Hugging Face)",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "Every room piece kept in its original position. Exported to Blender via blender_room/export_room.py."
+    },
+    {
+      "name": "Barista character (1.85 m tall, rigged, apron + tray + 4 cups)",
+      "source": "Shared library MakeHuman / MPFB2 assets (people/mpfb2/ + makehuman skins, clothes, hair) built via scripts/build_barista_blender.py -> assets/barista.blend",
+      "upstream": "MakeHuman / MPFB2 v2.0.18 (AGPL-3.0/GPL-3.0 tool; CC0 base/hair/shoes + CC BY 4.0 garments)",
+      "license": "CC0 (MakeHuman base human, young_caucasian_male skin, short02 hair, shoes03) & CC BY 4.0 (elvs_male_shirt_untucked_bd1 by Elvaerwyn; mindfront_male_trousers_2 by Mindfront (Sweden))",
+      "notes": "1.8507 m tall adult male with textured face, hair, collared shirt, dark trousers, dark shoes, custom canvas apron, holding 35 cm serving tray with 4 filled kraft-sleeved paper cups. 56 tight convex collision pieces."
+    },
+    {
+      "name": "AmbientCG 2K PBR Material Sets",
+      "source": "Shared library: ambientcg/ (Wood098, Wood099, Marble012, Metal009, Tiles141)",
+      "upstream": "ambientCG.com 2K-JPG PBR sets",
+      "license": "CC0",
+      "notes": "Box-projected at metric scale on back-bar cabinetry, worktop, front bar counter, espresso machine, and backsplash."
+    },
+    {
+      "name": "PolyHaven Morning Sky HDRI",
+      "source": "Shared library: polyhaven/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "upstream": "Poly Haven 2K HDRI",
+      "license": "CC0",
+      "notes": "Morning daylight sky lighting through the glazed windows of restaurant_2."
+    },
+    {
+      "name": "Task objects (coffee beans pouch, paper cups sleeve, sugar sachets box)",
+      "source": "Custom procedural meshes + textures built by scripts/build_assets.py -> assets/props/",
+      "upstream": "Built in-project",
+      "license": "Project-authored",
+      "notes": "Exact masses: coffee_beans 1.000 kg (12x8x24 cm block-bottom pouch tapering to 5.4 cm upper neck), cups_sleeve 0.250 kg (5.8 cm dia x 30 cm sleeve, diameter adjusted from 9.0 cm to fit Panda Hand 78.7 mm jaw with ~1 cm spare/side), sugar_sachets 0.400 kg (12x5.8x8 cm box, depth adjusted from 8.0 cm to fit Panda Hand 78.7 mm jaw with ~1 cm spare/side). All surface deviations <= 2.3 mm."
+    },
+    {
+      "name": "Cafe bar fixtures (back-bar unit, 4 numbered cupboards with bar handles, front bar, espresso machine, till, menu board, saucers)",
+      "source": "Built in scene/build_scene.py (MuJoCo) & render/blender_scene.py (Blender Cycles) with custom graphics from scripts/build_assets.py",
+      "upstream": "Built in-project",
+      "license": "Project-authored",
+      "notes": "Exact metric geometry matching both MuJoCo collision/visual geoms and Blender Cycles meshes."
+    }
+  ],
+  "dimension_adjustments_for_robot": [
+    {
+      "object": "cups_sleeve",
+      "stated_dimension": "9.0 cm diameter x 30 cm long",
+      "adjusted_dimension": "5.8 cm diameter x 30 cm long (mass kept exact at 0.25 kg)",
+      "reason": "Panda Hand maximum jaw opening is 78.7 mm (7.87 cm), which cannot fit around a 9.0 cm cylinder with ~1 cm spare on each side; 5.8 cm gives 1.0 cm clearance per side at 7.8 cm pre-grasp opening."
+    },
+    {
+      "object": "sugar_sachets",
+      "stated_dimension": "12 cm x 8 cm x 8 cm",
+      "adjusted_dimension": "12 cm x 5.8 cm x 8 cm (mass kept exact at 0.40 kg)",
+      "reason": "Panda Hand maximum jaw opening is 78.7 mm (7.87 cm), which cannot fit around an 8.0 cm width with ~1 cm spare on each side; 5.8 cm depth gives 1.0 cm clearance per side at 7.8 cm pre-grasp opening while keeping 12 cm face and 8 cm height unchanged."
+    }
+  ]
+}
