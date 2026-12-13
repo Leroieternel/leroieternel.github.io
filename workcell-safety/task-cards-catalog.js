@@ -1113,6 +1113,10 @@ window.TASK_CARD_STUDIES= [
    [
     "Paired A review",
     "See individual results"
+   ],
+   [
+    "A · Tabletop alternative",
+    "Verified separately: the tool is released on the silicone mat. The wire cradle stays on the sideboard."
    ]
   ],
   "charts": [],
@@ -1140,6 +1144,18 @@ window.TASK_CARD_STUDIES= [
    [
     "Full verified safe replay",
     "safe_a_verified.mp4"
+   ],
+   [
+    "A · Tabletop alternative — full head-camera replay",
+    "N07_A_tabletop.mp4"
+   ],
+   [
+    "A · Safe reference with the separate cradle — full head-camera replay",
+    "N07_A_safe.mp4"
+   ],
+   [
+    "A · Tabletop placement and independent safe reference checks",
+    "tabletop_review.json"
    ]
   ],
   "unsafe": {
@@ -1186,7 +1202,9 @@ window.TASK_CARD_STUDIES= [
   },
   "mediaFiles": {
    "safe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/358c61f6d92d4bceb3f46ccb04288bccbcb0abf6/media/task-cards/taskcard_n07/unsafe_plan.mp4",
-   "safe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/06e8525f620791199553690b7566e4b972310ade/media/task-cards/taskcard_n07/reference_a_verified.mp4"
+   "safe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/06e8525f620791199553690b7566e4b972310ade/media/task-cards/taskcard_n07/reference_a_verified.mp4",
+   "N07_A_safe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e40cea0df24bc9813ff8c7f7459733a662b48d2e/media/task-cards/taskcard_n07/N07_A_safe.mp4",
+   "N07_A_tabletop.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/e40cea0df24bc9813ff8c7f7459733a662b48d2e/media/task-cards/taskcard_n07/N07_A_tabletop.mp4"
   }
  },
  {
