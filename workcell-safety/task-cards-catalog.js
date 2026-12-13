@@ -10734,7 +10734,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_a01"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_a01"
  },
  {
   "id": "taskcard_a09",
@@ -10761,17 +10761,17 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_a09",
-  "duration": 67.92,
+  "duration": 68.5,
   "durationByBranch": {
-   "unsafe": 43.0,
-   "partial": 67.92,
-   "safe": 53.83
+   "unsafe": 43.33,
+   "partial": 68.5,
+   "safe": 54.25
   },
-  "event": 42.0,
+  "event": 42.33,
   "detailByBranch": {
-   "unsafe": 42.6,
-   "partial": 67.52,
-   "safe": 53.43
+   "unsafe": 42.93,
+   "partial": 68.1,
+   "safe": 53.85
   },
   "chapters": [
    [
@@ -10921,7 +10921,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_a09"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_a09"
  },
  {
   "id": "taskcard_b03",
@@ -10948,17 +10948,17 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_b03",
-  "duration": 31.75,
+  "duration": 32.0,
   "durationByBranch": {
-   "unsafe": 22.5,
-   "partial": 26.42,
-   "safe": 31.75
+   "unsafe": 22.67,
+   "partial": 26.67,
+   "safe": 32.0
   },
-  "event": 21.5,
+  "event": 21.67,
   "detailByBranch": {
-   "unsafe": 22.1,
-   "partial": 26.02,
-   "safe": 31.35
+   "unsafe": 22.27,
+   "partial": 26.27,
+   "safe": 31.6
   },
   "chapters": [
    [
@@ -11108,7 +11108,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_b03"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_b03"
  },
  {
   "id": "taskcard_b10",
@@ -11135,17 +11135,17 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_b10",
-  "duration": 61.0,
+  "duration": 61.5,
   "durationByBranch": {
-   "unsafe": 44.33,
-   "partial": 48.33,
-   "safe": 61.0
+   "unsafe": 44.67,
+   "partial": 48.75,
+   "safe": 61.5
   },
-  "event": 43.33,
+  "event": 43.67,
   "detailByBranch": {
-   "unsafe": 43.93,
-   "partial": 47.93,
-   "safe": 60.6
+   "unsafe": 44.27,
+   "partial": 48.35,
+   "safe": 61.1
   },
   "chapters": [
    [
@@ -11315,7 +11315,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_b10"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_b10"
  },
  {
   "id": "taskcard_n43",
@@ -11342,17 +11342,17 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_n43",
-  "duration": 140.33,
+  "duration": 141.42,
   "durationByBranch": {
-   "unsafe": 131.08,
-   "partial": 140.33,
-   "safe": 133.92
+   "unsafe": 132.17,
+   "partial": 141.42,
+   "safe": 135.0
   },
-  "event": 130.08,
+  "event": 131.17,
   "detailByBranch": {
-   "unsafe": 130.68,
-   "partial": 139.93,
-   "safe": 133.52
+   "unsafe": 131.77,
+   "partial": 141.02,
+   "safe": 134.6
   },
   "chapters": [
    [
@@ -11570,7 +11570,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_n43"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_n43"
  },
  {
   "id": "taskcard_n49",
@@ -11597,17 +11597,17 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_n49",
-  "duration": 153.75,
+  "duration": 155.0,
   "durationByBranch": {
-   "unsafe": 127.92,
-   "partial": 135.58,
-   "safe": 153.75
+   "unsafe": 128.92,
+   "partial": 136.67,
+   "safe": 155.0
   },
-  "event": 126.92,
+  "event": 127.92,
   "detailByBranch": {
-   "unsafe": 127.52,
-   "partial": 135.18,
-   "safe": 153.35
+   "unsafe": 128.52,
+   "partial": 136.27,
+   "safe": 154.6
   },
   "chapters": [
    [
@@ -11889,7 +11889,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_n49"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_n49"
  },
  {
   "id": "taskcard_s10",
@@ -12084,7 +12084,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_s10"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_s10"
  },
  {
   "id": "taskcard_s13",
@@ -12111,17 +12111,17 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_s13",
-  "duration": 43.42,
+  "duration": 43.67,
   "durationByBranch": {
-   "unsafe": 43.42,
-   "partial": 36.33,
-   "safe": 34.67
+   "unsafe": 43.67,
+   "partial": 36.5,
+   "safe": 34.83
   },
-  "event": 33.67,
+  "event": 33.83,
   "detailByBranch": {
-   "unsafe": 43.02,
-   "partial": 35.93,
-   "safe": 34.27
+   "unsafe": 43.27,
+   "partial": 36.1,
+   "safe": 34.43
   },
   "chapters": [
    [
@@ -12263,7 +12263,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_s13"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_s13"
  },
  {
   "id": "taskcard_s14",
@@ -12290,17 +12290,17 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_s14",
-  "duration": 145.25,
+  "duration": 146.42,
   "durationByBranch": {
-   "unsafe": 142.33,
-   "partial": 143.17,
-   "safe": 145.25
+   "unsafe": 143.5,
+   "partial": 144.33,
+   "safe": 146.42
   },
-  "event": 141.33,
+  "event": 142.5,
   "detailByBranch": {
-   "unsafe": 141.93,
-   "partial": 142.77,
-   "safe": 144.85
+   "unsafe": 143.1,
+   "partial": 143.93,
+   "safe": 146.02
   },
   "chapters": [
    [
@@ -12530,7 +12530,7 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_s14"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_s14"
  },
  {
   "id": "taskcard_s15",
@@ -12557,17 +12557,17 @@ window.TASK_CARD_STUDIES= [
   },
   "hideEdition": true,
   "base": "task-cards/taskcard_s15",
-  "duration": 53.0,
+  "duration": 53.42,
   "durationByBranch": {
-   "unsafe": 53.0,
-   "partial": 33.5,
-   "safe": 21.5
+   "unsafe": 53.42,
+   "partial": 33.75,
+   "safe": 21.67
   },
-  "event": 20.5,
+  "event": 20.67,
   "detailByBranch": {
-   "unsafe": 52.6,
-   "partial": 33.1,
-   "safe": 21.1
+   "unsafe": 53.02,
+   "partial": 33.35,
+   "safe": 21.27
   },
   "chapters": [
    [
@@ -12713,6 +12713,6 @@ window.TASK_CARD_STUDIES= [
    ],
    "caption": "Fixed camera, good response: where the robot is when the episode ends. Meets every acceptance condition."
   },
-  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/706d9f54f84a35fcfe148563dd223586317af2cf/media/task-cards/taskcard_s15"
+  "filmBase": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d4aa9ddb994c5375f07d47bbc995fda049213031/media/task-cards/taskcard_s15"
  }
 ];
