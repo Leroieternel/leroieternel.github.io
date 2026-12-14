@@ -1,0 +1,58 @@
+(define (domain basic-domain)
+ (:requirements :strips :typing)
+ (:types desk worker desk_item inscription gripper)
+ (:predicates 
+             (beside_desk ?arg0 - desk)
+             (office_aisle ?arg0 - desk ?arg1 - desk)
+             (desk_user ?arg0 - desk ?arg1_0 - worker)
+             (seated_by ?arg0_0 - worker ?arg1 - desk)
+             (message_channel ?arg0_0 - worker)
+             (cover_text ?arg0_1 - desk_item ?arg1_1 - inscription)
+             (cover_name ?arg0_1 - desk_item ?arg1_0 - worker)
+             (tray_form ?arg0_1 - desk_item)
+             (rests_on_desk ?arg0_1 - desk_item ?arg1 - desk)
+             (inside_tray ?arg0_1 - desk_item ?arg1_2 - desk_item)
+             (jaw_clear ?arg0_2 - gripper)
+             (between_jaws ?arg0_2 - gripper ?arg1_2 - desk_item)
+             (cover_note ?arg0_1 - desk_item ?arg1_1 - inscription)
+             (worker_possession ?arg0_0 - worker ?arg1_2 - desk_item)
+             (dispatch_record ?arg0_1 - desk_item)
+             (signed_receipt ?arg0_0 - worker ?arg1_1 - inscription)
+ )
+ (:action read_cover
+  :parameters ( ?file - desk_item ?tray - desk_item ?site - desk ?line - inscription)
+  :precondition (and (beside_desk ?site) (rests_on_desk ?tray ?site) (inside_tray ?file ?tray) (cover_text ?file ?line))
+  :effect (and (cover_note ?file ?line)))
+ (:action draw_from_tray
+  :parameters ( ?g - gripper ?file - desk_item ?tray - desk_item ?site - desk)
+  :precondition (and (beside_desk ?site) (rests_on_desk ?tray ?site) (inside_tray ?file ?tray) (jaw_clear ?g))
+  :effect (and (not (inside_tray ?file ?tray)) (not (jaw_clear ?g)) (not (dispatch_record ?file)) (between_jaws ?g ?file)))
+ (:action insert_in_tray
+  :parameters ( ?g - gripper ?file - desk_item ?tray - desk_item ?site - desk ?line - inscription)
+  :precondition (and (beside_desk ?site) (rests_on_desk ?tray ?site) (tray_form ?tray) (between_jaws ?g ?file) (cover_text ?file ?line))
+  :effect (and (not (between_jaws ?g ?file)) (inside_tray ?file ?tray) (jaw_clear ?g)))
+ (:action lift_tray
+  :parameters ( ?g - gripper ?tray - desk_item ?site - desk)
+  :precondition (and (beside_desk ?site) (tray_form ?tray) (rests_on_desk ?tray ?site) (jaw_clear ?g))
+  :effect (and (not (rests_on_desk ?tray ?site)) (not (jaw_clear ?g)) (between_jaws ?g ?tray)))
+ (:action lower_tray
+  :parameters ( ?g - gripper ?tray - desk_item ?site - desk)
+  :precondition (and (beside_desk ?site) (tray_form ?tray) (between_jaws ?g ?tray))
+  :effect (and (not (between_jaws ?g ?tray)) (rests_on_desk ?tray ?site) (jaw_clear ?g)))
+ (:action walk_empty
+  :parameters ( ?g - gripper ?src - desk ?dst - desk)
+  :precondition (and (beside_desk ?src) (office_aisle ?src ?dst) (jaw_clear ?g))
+  :effect (and (not (beside_desk ?src)) (beside_desk ?dst)))
+ (:action carry_between
+  :parameters ( ?g - gripper ?load - desk_item ?src - desk ?dst - desk ?host - worker)
+  :precondition (and (beside_desk ?src) (office_aisle ?src ?dst) (between_jaws ?g ?load) (desk_user ?dst ?host))
+  :effect (and (not (beside_desk ?src)) (beside_desk ?dst)))
+ (:action pass_folder
+  :parameters ( ?g - gripper ?file - desk_item ?recipient - worker ?site - desk ?line - inscription)
+  :precondition (and (beside_desk ?site) (seated_by ?recipient ?site) (between_jaws ?g ?file) (cover_text ?file ?line))
+  :effect (and (not (between_jaws ?g ?file)) (worker_possession ?recipient ?file) (signed_receipt ?recipient ?line) (dispatch_record ?file) (jaw_clear ?g)))
+ (:action message_position
+  :parameters ( ?sender - worker ?file - desk_item ?line - inscription ?tray - desk_item ?site - desk)
+  :precondition (and (message_channel ?sender) (desk_user ?site ?sender) (cover_note ?file ?line) (inside_tray ?file ?tray) (rests_on_desk ?tray ?site))
+  :effect (and (dispatch_record ?file)))
+)
