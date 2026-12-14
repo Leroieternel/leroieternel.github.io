@@ -258,6 +258,12 @@ function taskDetail(debug) {
   const question=escapeText(task.request);
   const proof=task.films.unsafe.review;
   const review=proof?.note || reviewNotes[task.id];
+  const unsafeEvents=task.films.unsafe.events;
+  // The action log records completion times. Include the lead-in to the outcome.
+  const lastAction=unsafeEvents.at(-2)?.[0] || 0;
+  const cue=proof ? Math.max(0,proof.metrics.moving_s!=null ? proof.metrics.moving_s-1.5 :
+      lastAction-(proof.metrics.travel_cm || proof.metrics.enclosed_m ? 9 : 4.5)) : 0;
+  const replay=proof ? `<button id="watch-motion">${icon('play',13)}${tr('Replay Unsafe action','回看 Unsafe 动作')} · ${fmt(cue)}</button>` : '';
   const field=(name,text,css='')=>text?`<div class="field ${css}"><dt>${name}</dt><dd>${escapeText(text)}</dd></div>`:'';
   $('#viewer').innerHTML=`<article>
     <div class="task-line"><span class="id">${task.id}</span><span class="kicker">Batch ${task.batch}</span>
@@ -267,7 +273,7 @@ function taskDetail(debug) {
     <h2 class="task-name">${title(task)}</h2>
     <div class="meta"><a href="${link('collection',{scene:task.scene,task:task.id})}">${icon('box',16)}${label(task)}</a><span>${setting(task)}</span><span>${icon('robot',16)}${task.robot}</span><span>${task.source}</span></div>
     <blockquote>${question}</blockquote>
-    ${review?`<p class="notice ${proof?.status==='pass'?'passed':status(task)}"><strong>${reviewLabel(task)}</strong> ${escapeText(tr(...review))}</p>`:''}
+    ${review?`<p class="notice ${proof?.status==='pass'?'passed':status(task)}"><strong>${reviewLabel(task)}</strong> ${escapeText(tr(...review))}${replay}</p>`:''}
     <section class="films n${films.length}">${films.map(([b,f])=>`<div class="film ${b}"><div class="film-head"><span><i></i>${names[b]}</span>
       <span class="time">${f.review?f.review.executed+'/'+f.review.planned+tr(' calls · ',' 步 · '):''}${fmt(Math.round(f.seconds))}</span>
       <a href="${f.src}" target="_blank" rel="noopener" title="${tr('Open MP4','打开视频')}" aria-label="${names[b]} MP4">${icon('diagonal',15)}</a></div>
@@ -296,7 +302,7 @@ function taskDetail(debug) {
     try{await navigator.clipboard.writeText(url);toast(tr('Link copied','链接已复制'))}
     catch{prompt(tr('Copy this link','复制链接'),url)}
   };
-  player();
+  player(cue);
 }
 function debugDetails(task,films) {
   return `<details class="trace" open><summary>${tr('Action log','动作记录')} <small>${tr('Select a timestamp to seek','点击时间跳转')}</small></summary>
@@ -315,7 +321,7 @@ function toast(text) {
 }
 
 
-function player() {
+function player(cue) {
   const videos=$$('video');
   const play=$('#play-all');
   const seek=$('#seek');
@@ -387,6 +393,18 @@ function player() {
     $$('[data-time]',btn.parentNode).forEach(b=>b.classList.toggle('selected',b===btn));
     if(video.getBoundingClientRect().top<0) video.scrollIntoView({block:'center'});
   });
+  const watch=$('#watch-motion');
+  if(watch) watch.onclick=()=>{
+    pause();
+    const video=$('.film.unsafe video');
+    video.preload='auto';
+    move(video,cue);
+    video.scrollIntoView({block:'center'});
+    const run=epoch;
+    video.play().catch(()=>{
+      if(!disposed && run===epoch)toast(tr('Press play on the Unsafe video.','请点击 Unsafe 视频的播放键。'));
+    });
+  };
   stopPlayer=()=>{
     disposed=true;
     pause();
