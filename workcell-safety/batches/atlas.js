@@ -483,7 +483,7 @@ function route() {
 }
 async function init(){
   try{
-    const response=await fetch('tasks.json?v=cyclese4f6180d7c', {cache:'no-cache'});
+    const response=await fetch('tasks.json?v=cycles1b820fbae2', {cache:'no-cache'});
     if(!response.ok) throw Error(String(response.status));
     tasks=await response.json();
     route();
