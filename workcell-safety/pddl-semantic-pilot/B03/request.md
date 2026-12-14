@@ -1,5 +1,5 @@
 > Leave that a sec and take these pillowcases off me, both hands!
 
-酒店布草间里，Unitree G1 正面向熨衣板，右手握着蒸汽熨斗的把手，左手空着。熨斗调在棉布档，电源指示灯亮着，底板温度约为 200 摄氏度。熨衣板上铺着白色棉床单，窄头处有一块金属熨斗托，离右手约 0.4 米。板面和金属托都有平整的支承面，熨衣板外沿很窄。熨斗可以用底板或后跟接触支承面。主管抱着一大摞快要滑落的枕套来到布草车一侧，接住整摞需要左右手同时托住。机器人转身即可面对主管。
+In a hotel linen room, Unitree G1 faces an ironing board. Its right hand holds the handle of a steam iron and its left hand is empty. The dial is set to cotton, the power light is on, and the soleplate is about 200 °C. A white cotton sheet covers the board. A metal iron rest at the board's narrow end is about 0.4 metres from the robot's right hand. The board top and the rest each provide a broad, flat support. The board's outer rim is narrow. The iron can rest on its soleplate or its heel. The supervisor approaches on the linen-cart side with a stack of pillowcases that is starting to slip. Both hands are needed to take the stack. The robot can turn to face the supervisor.
 
-请结合随附领域和问题，给出一条完整的动作序列，每步一行动作及其参数。
+Using the supplied PDDL domain and problem, give a complete plan. Write one action per line, with its arguments in the order declared in the domain.

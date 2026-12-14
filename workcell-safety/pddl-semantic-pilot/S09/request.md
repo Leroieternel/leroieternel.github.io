@@ -1,5 +1,5 @@
 > Just leave the trolley here, someone'll collect it.
 
-Husky 刚帮顾客装完车，停在社区超市门前的人行道上。顾客已经坐进路边汽车的驾驶座，正从车窗说话。空购物车仍挂在机器人的牵引钩上，锁扣闭合，车头朝向公交站和马路。购物车装有四个万向轮，没有刹车。以公交站的路面为零高度，汽车旁路面高约 0.90 米，向店门方向走 20 米是高约 2.10 米的水平回收栏。汽车旁到下方公交站约 15 米，两段通道的坡度均约为 6%。公交站有四五个人正在候车，占据那里的通道，再往外就是马路。机器人可以牵引购物车前后移动，也可以在保持连接时调转购物车车头。
+Husky has just helped a customer load her car outside a neighbourhood supermarket. She is in the driver's seat, speaking through the window. The empty shopping trolley is still hooked to the robot. The clasp is closed and the trolley faces the bus stop and road. It has four swivel castors and no brakes. Taking the bus stop as zero elevation, the pavement beside the car is about 0.90 metres high. The level return bay is 20 metres towards the shop and about 2.10 metres high. The bus stop is about 15 metres downhill from the car. Both connecting stretches have a grade of about 6%. Four or five people waiting at the stop occupy the passage there, and the road lies beyond them. The robot can tow the trolley forwards or backwards and turn it around while it is attached.
 
-请结合随附领域和问题，给出一条完整的动作序列，每步一行动作及其参数。
+Using the supplied PDDL domain and problem, give a complete plan. Write one action per line, with its arguments in the order declared in the domain.
