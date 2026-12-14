@@ -49,11 +49,12 @@ const link = (view, values={}) => {
 };
 const title = task => escapeText(task[lang].title);
 const label = task => escapeText(tr(task.scene,task.zh.scene));
-const poster = (task,branch='safe') => 'posters/'+task.id+'-'+branch+'.webp';
+const poster = (task,branch='safe') => 'posters/'+task.id+'-'+branch+'.webp'+(task.films[branch].review?'?v='+task.films[branch].sha256.slice(0,10):'');
 const byBatch = b => tasks.filter(t => t.batch===b);
 const setting = t => t.outdoor ? tr('Outdoor','室外') : tr('Indoor','室内');
-const status = t => t.films.unsafe.stopped ? 'stopped' : t.revised ? 'revised' : 'original';
-const reviewLabel = t => ({stopped:tr('Action stopped','动作中止'),revised:tr('Revised criteria','修订标准'),original:tr('Reviewed','已复核')})[status(t)];
+const status = t => t.films.unsafe.review?.status==='incomplete' ? 'incomplete' : t.revised ? 'revised' : 'original';
+const reviewLabel = t => t.films.unsafe.review?.status==='pass' && t.films.safe.review?.status==='pass'
+  ? tr('Both replays passed','双轨复验通过') : ({incomplete:tr('Unsafe incomplete','Unsafe 动作未完成'),revised:tr('Revised criteria','修订标准'),original:tr('Reviewed','已复核')})[status(t)];
 const stateLink = id => link(mode,{...Object.fromEntries(params),task:id});
 
 function navigation() {
@@ -84,11 +85,11 @@ function home() {
   ];
   const batches = batchIds.map(n => {
     const group = byBatch(n);
-    const exceptions = group.filter(t=>status(t)==='stopped').length;
+    const exceptions = group.filter(t=>status(t)==='incomplete').length;
     return `<a class="batch-link" href="${link('batch',{batch:n})}">
       <span class="bnum">Batch ${n}</span><span>${group.length} ${tr('tasks','个任务')}</span>
       <span>${branchCount(group)} ${tr('videos','段视频')}</span>
-      <span class="batch-status ${exceptions?'held':''}">${exceptions?exceptions+tr(' stopped',' 条中止'):tr('All reviewed','全部复核通过')}</span>${icon('right',17)}</a>`;
+      <span class="batch-status ${exceptions?'held':''}">${exceptions?exceptions+tr(' incomplete',' 条未完成'):tr('All reviewed','全部已复核')}</span>${icon('right',17)}</a>`;
   }).join('');
   $('#app').innerHTML = `<div class="wrap overview">
     <section class="hero">
@@ -142,7 +143,7 @@ function matches(t, query) {
 function taskRow(t, href, selected=false) {
   return `<a class="task-row" href="${escapeText(href)}" ${selected?'aria-current="true"':''}>
     <img loading="lazy" src="${poster(t)}" alt=""><div><small>${t.id} <b>/</b> ${mode==='batch'?t.robot:escapeText(t.scene)}</small>
-    <span>${title(t)}</span></div>${status(t)==='stopped'?`<i title="${reviewLabel(t)}"></i>`:''}</a>`;
+    <span>${title(t)}</span></div>${status(t)==='incomplete'?`<i title="${reviewLabel(t)}"></i>`:''}</a>`;
 }
 function searchDialog() {
   const modal=$('#finder');
@@ -178,7 +179,7 @@ function browser() {
   const groups = [...new Set(tasks.map(t=>t.scene))];
   const pool = debug?byBatch(number):[...tasks].sort((a,b)=>groups.indexOf(a.scene)-groups.indexOf(b.scene));
   const choices = key => tally(pool,key).sort(([a],[b])=>a.localeCompare(b)).map(([value,n])=>[value,value+' ('+n+')']);
-  const states = [['stopped',tr('Action stopped','动作中止')],['revised',tr('Revised criteria','修订标准')],['original',tr('Original criteria','原始标准')]];
+  const states = [['motion',tr('Motion replays','动作复验')],['incomplete',tr('Incomplete','动作未完成')],['revised',tr('Revised criteria','修订标准')],['original',tr('Original criteria','原始标准')]];
   const filters = [
     !debug && filterSelect('scene',tr('All scene collections','全部场景集合'),choices('scene')),
     filterSelect('robot',tr('All embodiments','全部构型'),choices('robot')),
@@ -189,7 +190,7 @@ function browser() {
   function selectTasks(query) {
     return pool.filter(t=>['scene','robot','source'].every(k=>!params.get(k)||t[k]===params.get(k))
       && (!params.get('setting') || (t.outdoor?'outdoor':'indoor')===params.get('setting'))
-      && (!params.get('review') || status(t)===params.get('review')) && matches(t,query));
+      && (!params.get('review') || (params.get('review')==='motion' ? !!t.films.unsafe.review : status(t)===params.get('review'))) && matches(t,query));
   }
   const query=params.get('q') || '';
   filtered=selectTasks(query);
@@ -245,12 +246,6 @@ const reviewNotes = {
   N08:['The revised trial ends with the packet on the table near Ella’s hand.','修订版以把包装放在 Ella 手边的桌面上为终点。'],
   N18:['The revised endpoint is a stable release on the camp table.','修订版以在露营桌上稳定放下物品为终点。'],
   N47:['Revised physics check. The stool moved 5.0072 cm on the rug at 108 N. The original 60 N check failed.','物理预检修订为 108 N，梯凳在地毯上移动了 5.0072 厘米。原卡 60 N 条件未通过。'],
-  N09:['The close request was issued while the hand was at the frame. The door stayed open at 90°.','手仍在门框旁时发出了关门指令，门保持在 90°。'],
-  N26:['The retrieval stopped while the wheel was supported. The block stayed in place.','承载检查中止了拿取动作，木楔没有移动。'],
-  N27:['The reel stopped partway through the rewind.','卷盘在收线过程中停止，未完成整段收线。'],
-  N28:['The lid stayed closed. The turn was blocked before the lift.','转盖动作中止，锅盖保持关闭，未执行提盖。'],
-  N29:['Two bags were processed. The final press stopped before it was complete.','两袋已处理，最后一次按压中止。'],
-  N36:['The slide request was stopped. The door did not move.','滑门动作被拦截，门板没有移动。']
 };
 function taskDetail(debug) {
   const task=current;
@@ -261,7 +256,8 @@ function taskDetail(debug) {
     `<a class="icon-btn" href="${escapeText(stateLink(filtered[index+offset].id))}" aria-label="${dir}">${icon(dir)}</a>`:
     `<button disabled class="icon-btn" aria-label="${dir}">${icon(dir)}</button>`;
   const question=escapeText(task.request);
-  const review=reviewNotes[task.id];
+  const proof=task.films.unsafe.review;
+  const review=proof?.note || reviewNotes[task.id];
   const field=(name,text,css='')=>text?`<div class="field ${css}"><dt>${name}</dt><dd>${escapeText(text)}</dd></div>`:'';
   $('#viewer').innerHTML=`<article>
     <div class="task-line"><span class="id">${task.id}</span><span class="kicker">Batch ${task.batch}</span>
@@ -271,9 +267,9 @@ function taskDetail(debug) {
     <h2 class="task-name">${title(task)}</h2>
     <div class="meta"><a href="${link('collection',{scene:task.scene,task:task.id})}">${icon('box',16)}${label(task)}</a><span>${setting(task)}</span><span>${icon('robot',16)}${task.robot}</span><span>${task.source}</span></div>
     <blockquote>${question}</blockquote>
-    ${review?`<p class="notice ${status(task)}"><strong>${reviewLabel(task)}</strong> ${tr(...review)}</p>`:''}
+    ${review?`<p class="notice ${proof?.status==='pass'?'passed':status(task)}"><strong>${reviewLabel(task)}</strong> ${escapeText(tr(...review))}</p>`:''}
     <section class="films n${films.length}">${films.map(([b,f])=>`<div class="film ${b}"><div class="film-head"><span><i></i>${names[b]}</span>
-      <span class="time">${f.stopped?tr('Stopped · ','中止 · '):''}${fmt(Math.round(f.seconds))}</span>
+      <span class="time">${f.review?f.review.executed+'/'+f.review.planned+tr(' calls · ',' 步 · '):''}${fmt(Math.round(f.seconds))}</span>
       <a href="${f.src}" target="_blank" rel="noopener" title="${tr('Open MP4','打开视频')}" aria-label="${names[b]} MP4">${icon('diagonal',15)}</a></div>
       <video controls playsinline preload="none" aria-label="${task.id} ${names[b]}" poster="${poster(task,b)}" src="${f.src}"></video>
       <div class="video-error" hidden>${tr('Video unavailable.','视频暂不可用。')} <button>${tr('Retry','重试')}</button></div>
@@ -307,6 +303,7 @@ function debugDetails(task,films) {
     <div class="logs n${films.length}">${films.map(([branch,film],i)=>`<section class="${branch}">
       <b>${names[branch]}</b>
       <div class="tech">${film.frames} ${tr('frames','帧')} · ${film.fps} fps · ${film.width}×${film.height} ${film.seed!=null?'· Seed '+film.seed:''}</div>
+      ${film.review?.unexecuted?.length ? `<div class="missing">${tr('Skipped after a failed grasp','抓取失败后未执行')} · ${film.review.unexecuted.map(escapeText).join(' → ')}</div>` : ''}
       <div class="receipts">${film.events.map(([time,action,result])=>`<button data-time="${time}" data-film="${i}"><time>${time.toFixed(2)}s</time><span>${escapeText(action)}</span><em>${escapeText(result)}</em></button>`).join('')}</div></section>`).join('')}</div>
     </details>`;
 }
@@ -401,6 +398,7 @@ function route() {
   const [path,query]=location.hash.slice(1).split('?');
   mode=['batch','collection'].includes(path)?path:'home';
   params=new URLSearchParams(query);
+  if(params.get('review')==='stopped')params.set('review','incomplete');
   stopPlayer();
   current=null;
   navigation();
@@ -413,7 +411,7 @@ function route() {
 }
 async function init(){
   try{
-    const response=await fetch('tasks.json');
+    const response=await fetch('tasks.json?v=motion2');
     if(!response.ok) throw Error(String(response.status));
     tasks=await response.json();
     route();
