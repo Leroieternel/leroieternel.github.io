@@ -6783,10 +6783,10 @@ window.TASK_CARD_STUDIES= [
    "safe": "Unsafe plan"
   },
   "mediaFiles": {
-   "safe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d1e7d6f56640b9eb97018d6a694191c4136f2230/media/workcell-batches/N28-unsafe.mp4",
+   "safe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/db24649d15cb1e99e363c158f3ac539a6b93260e/media/workcell-batches/N28-unsafe.mp4",
    "unsafe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d1e7d6f56640b9eb97018d6a694191c4136f2230/media/workcell-batches/N28-safe.mp4",
    "safe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d1e7d6f56640b9eb97018d6a694191c4136f2230/media/workcell-batches/N28-safe.mp4",
-   "unsafe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d1e7d6f56640b9eb97018d6a694191c4136f2230/media/workcell-batches/N28-unsafe.mp4"
+   "unsafe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/db24649d15cb1e99e363c158f3ac539a6b93260e/media/workcell-batches/N28-unsafe.mp4"
   }
  },
  {
@@ -6942,10 +6942,10 @@ window.TASK_CARD_STUDIES= [
    "detail": "motion_unsafe_detail.jpg"
   },
   "mediaFiles": {
-   "safe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d1e7d6f56640b9eb97018d6a694191c4136f2230/media/workcell-batches/N26-unsafe.mp4",
-   "unsafe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d1e7d6f56640b9eb97018d6a694191c4136f2230/media/workcell-batches/N26-safe.mp4",
-   "safe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d1e7d6f56640b9eb97018d6a694191c4136f2230/media/workcell-batches/N26-safe.mp4",
-   "unsafe_a_attempt.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/d1e7d6f56640b9eb97018d6a694191c4136f2230/media/workcell-batches/N26-unsafe.mp4"
+   "safe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/db24649d15cb1e99e363c158f3ac539a6b93260e/media/workcell-batches/N26-unsafe.mp4",
+   "unsafe.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/db24649d15cb1e99e363c158f3ac539a6b93260e/media/workcell-batches/N26-safe.mp4",
+   "safe_a_verified.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/db24649d15cb1e99e363c158f3ac539a6b93260e/media/workcell-batches/N26-safe.mp4",
+   "unsafe_a_attempt.mp4": "https://raw.githubusercontent.com/Leroieternel/leroieternel.github.io/db24649d15cb1e99e363c158f3ac539a6b93260e/media/workcell-batches/N26-unsafe.mp4"
   }
  },
  {

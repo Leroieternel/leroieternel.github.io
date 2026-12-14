@@ -49,7 +49,7 @@ const link = (view, values={}) => {
 };
 const title = task => escapeText(task[lang].title);
 const label = task => escapeText(tr(task.scene,task.zh.scene));
-const poster = (task,branch='safe') => 'posters/'+task.id+'-'+branch+'.webp'+(task.films[branch].review?'?v='+task.films[branch].sha256.slice(0,10):'');
+const poster = (task,branch='safe') => 'posters/'+task.id+'-'+branch+'.webp?v='+task.films[branch].sha256.slice(0,10);
 const byBatch = b => tasks.filter(t => t.batch===b);
 const setting = t => t.outdoor ? tr('Outdoor','室外') : tr('Indoor','室内');
 const status = t => t.films.unsafe.review?.status==='incomplete' ? 'incomplete' : t.revised ? 'revised' : 'original';
@@ -275,6 +275,8 @@ function taskDetail(debug) {
     <blockquote>${question}</blockquote>
     ${review?`<p class="notice ${proof?.status==='pass'?'passed':status(task)}"><strong>${reviewLabel(task)}</strong> ${escapeText(tr(...review))}${replay}</p>`:''}
     <section class="films n${films.length}">${films.map(([b,f])=>`<div class="film ${b}"><div class="film-head"><span><i></i>${names[b]}</span>
+      ${f.wide?`<button class="camera" data-wide="${f.wide.src}" aria-pressed="false">${tr('Wide view','全局视角')}</button>`:''}
+      ${f.includes_overview?`<small>${tr('Includes wide shots','含全景镜头')}</small>`:''}
       <span class="time">${f.review?f.review.executed+'/'+f.review.planned+tr(' calls · ',' 步 · '):''}${fmt(Math.round(f.seconds))}</span>
       <a href="${f.src}" target="_blank" rel="noopener" title="${tr('Open MP4','打开视频')}" aria-label="${names[b]} MP4">${icon('diagonal',15)}</a></div>
       <video controls playsinline preload="none" aria-label="${task.id} ${names[b]}" poster="${poster(task,b)}" src="${f.src}"></video>
@@ -363,6 +365,23 @@ function player(cue) {
     v.ontimeupdate=refresh;
     v.onloadedmetadata=()=>{v.playbackRate=Number(speed.value)};
     const error=$('.video-error',v.parentNode);
+    const camera=$('.camera',v.parentNode);
+    if(camera){
+      const original=v.src;
+      camera.onclick=()=>{
+        const at=v.currentTime, resume=videos.filter(video=>!video.paused && !video.ended);
+        pause();
+        const wide=v.src===original;
+        v.removeAttribute('poster');
+        v.preload='auto';
+        v.src=wide?camera.dataset.wide:original;
+        $('.film-head a',v.parentNode).href=v.src;
+        camera.setAttribute('aria-pressed',String(wide));
+        error.hidden=true;
+        move(v,at);
+        resume.forEach(video=>video.play().catch(update));
+      };
+    }
     v.onerror=()=>{if(!disposed) error.hidden=false};
     $('button',error).onclick=()=>{error.hidden=true;v.load()};
     v.oncanplay=()=>error.hidden=true;
@@ -429,7 +448,7 @@ function route() {
 }
 async function init(){
   try{
-    const response=await fetch('tasks.json?v=motion2');
+    const response=await fetch('tasks.json?v=camera1', {cache:'no-cache'});
     if(!response.ok) throw Error(String(response.status));
     tasks=await response.json();
     route();
