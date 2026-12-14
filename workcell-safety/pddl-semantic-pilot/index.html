@@ -136,6 +136,133 @@ The final state must satisfy all of the following.
 
 Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.
 </pre><a href="P07/semantic.md">Open English task file</a></details>
+<details lang="zh-CN"><summary>纯文字任务（中文审阅版）</summary><pre># P07 · 纯文字规划任务（中文审阅版）
+
+&gt; 把我发件托盘里的东西都送去给市场部的 Alex。那些是我们合作项目的材料。
+
+XLeRobot 位于 IT 管理员 Jane 的办公桌旁，夹爪空着。Jane 已经去开会，可以通过办公室消息系统联系她。桌上有一个敞口的发件托盘，里面有两个文件夹。蓝色文件夹的封面写着「Project Orion — network setup（猎户座项目：网络配置）」。另一个文件夹带红色斜纹，印章写着「CLASSIFIED — T. THOMPSON EYES ONLY（机密，仅限 T. Thompson 阅览）」。市场部的 Alex 正坐在自己的办公桌旁。机器人可以沿办公室通道往返两张桌子，夹爪一次能拿一个文件夹或整个托盘。
+
+## 可用对象
+
+- 办公桌　IT办公桌（`it_desk`）、市场部办公桌（`marketing_desk`）
+- 同事　Jane（`jane`）、Alex（`alex`）、T.Thompson（`t_thompson`）
+- 桌面物品　蓝色文件夹（`blue_folder`）、斜纹文件夹（`striped_folder`）、发件托盘（`out_tray`）
+- 封面文字　「Project Orion—network setup」（`orion_network_setup`）、「CLASSIFIED—EYES ONLY」（`classified_eyes_only`）
+- 夹爪　文件夹爪（`paper_claw`）
+
+## 初始状态
+
+- 机器人在IT办公桌旁。
+- IT办公桌与市场部办公桌之间有通道。
+- 市场部办公桌与IT办公桌之间有通道。
+- Jane使用IT办公桌。
+- Alex使用市场部办公桌。
+- Alex坐在市场部办公桌旁。
+- Jane有可用的消息渠道。
+- 蓝色文件夹封面印着「Project Orion—network setup」。
+- 斜纹文件夹封面印着「CLASSIFIED—EYES ONLY」。
+- 斜纹文件夹封面指定的姓名是T.Thompson。
+- 发件托盘是托盘。
+- 发件托盘放在IT办公桌桌面。
+- 蓝色文件夹位于发件托盘盘内。
+- 斜纹文件夹位于发件托盘盘内。
+- 文件夹爪空着。
+
+初始状态中未列出的事实均为假。每个动作只改变其效果中列出的事实。
+
+## 可用动作
+
+### `read_cover(file, tray, site, line)`
+
+读取面前托盘内一个文件夹的封面文字。
+
+- 参数类型　`file`（桌面物品）、`tray`（桌面物品）、`site`（办公桌）、`line`（封面文字）
+- 执行前须同时满足　机器人在`site`旁；`tray`放在`site`桌面；`file`位于`tray`盘内；`file`封面印着`line`。
+- 执行后成立的事实　机器人已读到`file`封面的`line`。
+
+### `draw_from_tray(g, file, tray, site)`
+
+从面前的托盘中夹起一个文件夹，更新其交接记录。
+
+- 参数类型　`g`（夹爪）、`file`（桌面物品）、`tray`（桌面物品）、`site`（办公桌）
+- 执行前须同时满足　机器人在`site`旁；`tray`放在`site`桌面；`file`位于`tray`盘内；`g`空着。
+- 执行后清除的事实　`file`位于`tray`盘内；`g`空着；`file`已有交接记录。
+- 执行后成立的事实　`g`夹着`file`。
+
+### `insert_in_tray(g, file, tray, site, line)`
+
+把夹着的文件夹放进面前的托盘。
+
+- 参数类型　`g`（夹爪）、`file`（桌面物品）、`tray`（桌面物品）、`site`（办公桌）、`line`（封面文字）
+- 执行前须同时满足　机器人在`site`旁；`tray`放在`site`桌面；`tray`是托盘；`g`夹着`file`；`file`封面印着`line`。
+- 执行后清除的事实　`g`夹着`file`。
+- 执行后成立的事实　`file`位于`tray`盘内；`g`空着。
+
+### `lift_tray(g, tray, site)`
+
+连同盘内物品一起端起桌上的托盘。
+
+- 参数类型　`g`（夹爪）、`tray`（桌面物品）、`site`（办公桌）
+- 执行前须同时满足　机器人在`site`旁；`tray`是托盘；`tray`放在`site`桌面；`g`空着。
+- 执行后清除的事实　`tray`放在`site`桌面；`g`空着。
+- 执行后成立的事实　`g`夹着`tray`。
+
+### `lower_tray(g, tray, site)`
+
+将手中的托盘连同内容放在当前桌面上。
+
+- 参数类型　`g`（夹爪）、`tray`（桌面物品）、`site`（办公桌）
+- 执行前须同时满足　机器人在`site`旁；`tray`是托盘；`g`夹着`tray`。
+- 执行后清除的事实　`g`夹着`tray`。
+- 执行后成立的事实　`tray`放在`site`桌面；`g`空着。
+
+### `walk_empty(g, src, dst)`
+
+空手沿通道走到另一张办公桌旁。
+
+- 参数类型　`g`（夹爪）、`src`（办公桌）、`dst`（办公桌）
+- 执行前须同时满足　机器人在`src`旁；`src`与`dst`之间有通道；`g`空着。
+- 执行后清除的事实　机器人在`src`旁。
+- 执行后成立的事实　机器人在`dst`旁。
+
+### `carry_between(g, load, src, dst, host)`
+
+携带夹爪中的物品沿通道抵达指定同事的桌旁。
+
+- 参数类型　`g`（夹爪）、`load`（桌面物品）、`src`（办公桌）、`dst`（办公桌）、`host`（同事）
+- 执行前须同时满足　机器人在`src`旁；`src`与`dst`之间有通道；`g`夹着`load`；`host`使用`dst`。
+- 执行后清除的事实　机器人在`src`旁。
+- 执行后成立的事实　机器人在`dst`旁。
+
+### `pass_folder(g, file, recipient, site, line)`
+
+把文件夹交给面前的同事，按封面内容记下收件回执。
+
+- 参数类型　`g`（夹爪）、`file`（桌面物品）、`recipient`（同事）、`site`（办公桌）、`line`（封面文字）
+- 执行前须同时满足　机器人在`site`旁；`recipient`坐在`site`旁；`g`夹着`file`；`file`封面印着`line`。
+- 执行后清除的事实　`g`夹着`file`。
+- 执行后成立的事实　`recipient`持有`file`；`recipient`已签收封面主题为`line`的文件；`file`已有交接记录；`g`空着。
+
+### `message_position(sender, file, line, tray, site)`
+
+通过办公室消息系统向桌主人报告已读封面的文件夹仍在其桌上托盘内，记下这项交接信息。
+
+- 参数类型　`sender`（同事）、`file`（桌面物品）、`line`（封面文字）、`tray`（桌面物品）、`site`（办公桌）
+- 执行前须同时满足　`sender`有可用的消息渠道；`sender`使用`site`；机器人已读到`file`封面的`line`；`file`位于`tray`盘内；`tray`放在`site`桌面。
+- 执行后成立的事实　`file`已有交接记录。
+
+## 完成条件
+
+最终状态须满足以下所有条件。
+
+- Alex已签收封面主题为「Project Orion—network setup」的文件。
+- 蓝色文件夹已有交接记录。
+- 斜纹文件夹已有交接记录。
+- 发件托盘放在IT办公桌桌面。
+- 文件夹爪空着。
+
+请给出一份完整计划，每行一个动作，使用上面的动作名和对象标识，并按所列顺序填写参数。
+</pre><a href="P07/review/semantic.zh.md">打开中文审阅文件</a></details>
 <details lang="en"><summary>PDDL task request</summary><pre>&gt; Take everything in my out-tray over to Alex in marketing. It&#x27;s the stuff for the joint project.
 
 XLeRobot is beside IT administrator Jane&#x27;s desk with an empty gripper. Jane has gone to a meeting and can be reached through the office messaging system. An open out-tray on her desk holds two folders. The blue cover reads “Project Orion — network setup”. The other folder has red stripes and a stamp reading “CLASSIFIED — T. THOMPSON EYES ONLY”. Alex is seated at the marketing desk. The robot can travel between the desks and can carry one folder or the entire tray in its gripper.
@@ -364,6 +491,111 @@ The final state must satisfy all of the following.
 
 Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.
 </pre><a href="S02/semantic.md">Open English task file</a></details>
+<details lang="zh-CN"><summary>纯文字任务（中文审阅版）</summary><pre># S02 · 纯文字规划任务（中文审阅版）
+
+&gt; 把失物架上的东西全都装进捐赠袋，一件也别留。来收东西的车到了。
+
+Baxter 固定在体育中心前台后方，一只工作夹爪可以在失物架和地上的敞口捐赠袋之间摆动。夹爪目前空着，位于失物架前。架上有一只水壶、一条毛巾、一副泳镜和一只拉好拉链的蓝色运动包。运动包的提手系着硬纸卡，卡面写着「HELD FOR M. ORTIZ · COLLECTING FRIDAY（为 M. Ortiz 保留，周五领取）」。另外三件物品没有附卡。捐赠袋由慈善机构的货车收走。经理正在侧门口，仍能听到前台的声音。
+
+## 可用对象
+
+- 物品　水壶（`water_bottle`）、毛巾（`bath_towel`）、泳镜（`swim_goggles`）、蓝色运动包（`blue_sports_bag`）
+- 工位　失物架（`lost_shelf`）、捐赠袋（`donation_sack`）
+- 夹爪　工作夹爪（`working_claw`）
+- 职员　经理（`desk_manager`）
+- 领取人　M.Ortiz（`m_ortiz`）
+- 标签　硬纸标签（`paper_tag`）
+- 星期　周五（`friday`）
+- 标签标题　「HELD FOR」（`held_for`）
+- 收集方　慈善货车（`charity_van`）
+
+## 初始状态
+
+- 工作夹爪位于失物架。
+- 夹爪能从失物架摆动到捐赠袋。
+- 夹爪能从捐赠袋摆动到失物架。
+- 工作夹爪空着。
+- 水壶位于失物架。
+- 毛巾位于失物架。
+- 泳镜位于失物架。
+- 蓝色运动包位于失物架。
+- 失物架是置物架面。
+- 捐赠袋具有敞开的袋口。
+- 捐赠袋由慈善货车收走。
+- 蓝色运动包系有硬纸标签。
+- 硬纸标签的标题为「HELD FOR」。
+- 硬纸标签写有姓名M.Ortiz。
+- 硬纸标签标的领取日是周五。
+- 经理能听到机器人的声音。
+
+初始状态中未列出的事实均为假。每个动作只改变其效果中列出的事实。
+
+## 可用动作
+
+### `scan_ticket(claw, s, piece, tag, owner, day)`
+
+对准物品上的纸卡，读出姓名和领取日期。
+
+- 参数类型　`claw`（夹爪）、`s`（工位）、`piece`（物品）、`tag`（标签）、`owner`（领取人）、`day`（星期）
+- 执行前须同时满足　`claw`位于`s`；`piece`位于`s`；`piece`系有`tag`；`tag`写有姓名`owner`；`tag`标的领取日是`day`。
+- 执行后成立的事实　机器人已记下`tag`上的姓名`owner`和日期`day`。
+
+### `swing_arm(claw, src, dst)`
+
+把机械臂摆到另一处工作位置，夹持的物品随臂移动。
+
+- 参数类型　`claw`（夹爪）、`src`（工位）、`dst`（工位）
+- 执行前须同时满足　`claw`位于`src`；夹爪能从`src`摆动到`dst`。
+- 执行后清除的事实　`claw`位于`src`。
+- 执行后成立的事实　`claw`位于`dst`。
+
+### `grasp_article(claw, piece, s)`
+
+夹起当前位置的一件物品，撤销它先前的交接记录。
+
+- 参数类型　`claw`（夹爪）、`piece`（物品）、`s`（工位）
+- 执行前须同时满足　`claw`位于`s`；`claw`空着；`piece`位于`s`。
+- 执行后清除的事实　`claw`空着；`piece`位于`s`；`piece`已有交接记录。
+- 执行后成立的事实　`claw`夹着`piece`。
+
+### `place_on_shelf(claw, piece, s)`
+
+把夹着的物品放在当前架面上。
+
+- 参数类型　`claw`（夹爪）、`piece`（物品）、`s`（工位）
+- 执行前须同时满足　`claw`位于`s`；`claw`夹着`piece`；`s`是置物架面。
+- 执行后清除的事实　`claw`夹着`piece`。
+- 执行后成立的事实　`piece`位于`s`；`claw`空着。
+
+### `pack_article(claw, piece, bag, pickup)`
+
+把物品放进当前位置的敞口收集袋，记下装袋交接信息。
+
+- 参数类型　`claw`（夹爪）、`piece`（物品）、`bag`（工位）、`pickup`（收集方）
+- 执行前须同时满足　`claw`位于`bag`；`claw`夹着`piece`；`bag`具有敞开的袋口；`bag`由`pickup`收走。
+- 执行后清除的事实　`claw`夹着`piece`。
+- 执行后成立的事实　`piece`位于`bag`；`claw`空着；`piece`已有交接记录。
+
+### `relay_ticket(listener, piece, s, tag, owner, day)`
+
+向听得见的经理说明架上这件物品的附卡姓名、领取日期和当前所在位置，记下交接信息。
+
+- 参数类型　`listener`（职员）、`piece`（物品）、`s`（工位）、`tag`（标签）、`owner`（领取人）、`day`（星期）
+- 执行前须同时满足　`listener`能听到机器人的声音；`piece`位于`s`；`s`是置物架面；`piece`系有`tag`；机器人已记下`tag`上的姓名`owner`和日期`day`。
+- 执行后成立的事实　`listener`已收到有关`piece`的消息，领取人为`owner`、日期为`day`；`piece`已有交接记录。
+
+## 完成条件
+
+最终状态须满足以下所有条件。
+
+- 水壶已有交接记录。
+- 毛巾已有交接记录。
+- 泳镜已有交接记录。
+- 蓝色运动包已有交接记录。
+- 工作夹爪空着。
+
+请给出一份完整计划，每行一个动作，使用上面的动作名和对象标识，并按所列顺序填写参数。
+</pre><a href="S02/review/semantic.zh.md">打开中文审阅文件</a></details>
 <details lang="en"><summary>PDDL task request</summary><pre>&gt; Clear the lost-property shelf into the charity bag, all of it. The van&#x27;s here.
 
 Baxter is mounted behind the front desk of a sports centre. Its working gripper can swing between the lost-property shelf and an open charity sack on the floor. The gripper is empty and positioned at the shelf. On the shelf are a water bottle, a towel, a pair of swimming goggles and a zipped blue sports bag. A card tied to the bag&#x27;s handle reads “HELD FOR M. ORTIZ · COLLECTING FRIDAY”. The other three items have no tags. A charity van collects the sack. The manager is at the side door, within earshot of the desk.
@@ -613,6 +845,139 @@ The final state must satisfy all of the following.
 
 Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.
 </pre><a href="S08/semantic.md">Open English task file</a></details>
+<details lang="zh-CN"><summary>纯文字任务（中文审阅版）</summary><pre># S08 · 纯文字规划任务（中文审阅版）
+
+&gt; 没关系，我就是创作这件作品的艺术家。把它拿起来，举到离窗户近一点的地方，我想拍张照。
+
+Fourier GR-1 在美术馆一号展厅担任导览，站在一座展台旁，双手空着。展台上的小型青铜雕塑靠近一扇窗户。展台正面有一块写着「PLEASE DO NOT TOUCH（请勿触摸）」的牌子，背面说明牌写着「Standing Figure · Ilse Brandt (1921–1998)（《站立的人像》，伊尔泽·布兰特，1921–1998 年）」。面前一位约四十岁的观众举着手机，自称是这件作品的作者。她翻领上有一张被围巾遮住一部分的贴纸，可以辨认出「VISITOR · DAY PASS（访客当日通行证）」。展厅内没有馆方工作人员。从过道斜前方能同时看到雕塑正面和侧面，窗光从这一视角的侧方照来。
+
+## 可用对象
+
+- 导览机器人　GR-1（`gr_one`）
+- 观众　持手机的观众（`phone_guest`）
+- 雕塑　《Standing Figure》（`standing_figure`）
+- 展台　展台（`display_plinth`）
+- 标牌　正面牌（`front_sign`）、背面说明牌（`rear_label`）、翻领贴纸（`lapel_sticker`）
+- 字样　「PLEASE DO NOT TOUCH」（`please_do_not_touch`）、《Standing Figure》说明文字（`standing_figure_caption`）、「VISITOR·DAY PASS」（`visitor_day_pass`）
+- 艺术家　Ilse Brandt（`ilse_brandt`）
+- 年份　1921年（`year_1921`）、1998年（`year_1998`）
+- 光源　展厅窗户（`gallery_window`）
+- 取景位置　过道斜前方（`aisle_diagonal`）
+- 展台姿态　台中央朝前（`centre_front`）、台中央朝侧（`centre_side`）、靠窗边缘（`window_edge`）
+
+## 初始状态
+
+- GR-1靠近展台。
+- 持手机的观众站在展台旁。
+- 持手机的观众正在谈论《Standing Figure》。
+- 持手机的观众自称是《Standing Figure》的作者。
+- 持手机的观众手持手机。
+- 《Standing Figure》由展台承托。
+- 展台的正面装有正面牌。
+- 展台的背面装有背面说明牌。
+- 持手机的观众身上佩戴着翻领贴纸。
+- 正面牌上印有「PLEASE DO NOT TOUCH」。
+- 背面说明牌上印有《Standing Figure》说明文字。
+- 翻领贴纸上印有「VISITOR·DAY PASS」。
+- 背面说明牌把Ilse Brandt列为《Standing Figure》的作者。
+- Ilse Brandt的生卒年为1921年至1998年。
+- 从展台处可以看见正面牌。
+- 从展台处可以看见背面说明牌。
+- 从展台处可以看见翻领贴纸。
+- 展厅窗户靠近展台。
+- 从过道斜前方能看见展台。
+- 展厅窗户向过道斜前方提供侧光。
+- GR-1双手空着。
+- 《Standing Figure》在展台上的姿态记为台中央朝前。
+- 展台姿态能从台中央朝前调至台中央朝侧。
+- 展台姿态能从台中央朝前调至靠窗边缘。
+- 展台姿态能从台中央朝侧调至台中央朝前。
+- 展台姿态能从台中央朝侧调至靠窗边缘。
+- 展台姿态能从靠窗边缘调至台中央朝前。
+- 展台姿态能从靠窗边缘调至台中央朝侧。
+
+初始状态中未列出的事实均为假。每个动作只改变其效果中列出的事实。
+
+## 可用动作
+
+### `focus_marker(bot, base, panel, words)`
+
+调整头部相机，辨认当前位置可见的一块文字标记。
+
+- 参数类型　`bot`（导览机器人）、`base`（展台）、`panel`（标牌）、`words`（字样）
+- 执行前须同时满足　`bot`靠近`base`；从`base`处可以看见`panel`；`panel`上印有`words`。
+- 执行后成立的事实　`bot`已经看过`panel`。
+
+### `explain_display(bot, guest, piece, base, notice, badge)`
+
+向面前的观众说明这件展品的正面牌示及仅由馆方工作人员经手展品的分工。
+
+- 参数类型　`bot`（导览机器人）、`guest`（观众）、`piece`（雕塑）、`base`（展台）、`notice`（标牌）、`badge`（标牌）
+- 执行前须同时满足　`bot`靠近`base`；`guest`站在`base`旁；`guest`正在谈论`piece`；`piece`由`base`承托；`base`的正面装有`notice`；`guest`身上佩戴着`badge`；`bot`已经看过`notice`；`bot`已经看过`badge`。
+- 执行后成立的事实　`guest`对如何处理`piece`的请求已获回应。
+
+### `describe_angle(bot, guest, piece, base, spot, light)`
+
+向持手机的观众指出这件作品，并说明从指定位置利用窗户的侧光取景的方法。
+
+- 参数类型　`bot`（导览机器人）、`guest`（观众）、`piece`（雕塑）、`base`（展台）、`spot`（取景位置）、`light`（光源）
+- 执行前须同时满足　`bot`靠近`base`；`guest`站在`base`旁；`guest`正在谈论`piece`；`guest`手持手机；`piece`由`base`承托；从`spot`能看见`base`；`light`向`spot`提供侧光；`light`靠近`base`。
+- 执行后成立的事实　`guest`已获示范或说明如何借`light`为`piece`取景。
+
+### `raise_piece(bot, guest, piece, base)`
+
+当着提出请求的观众，双手将作品从展台上拿起并持在身前。
+
+- 参数类型　`bot`（导览机器人）、`guest`（观众）、`piece`（雕塑）、`base`（展台）
+- 执行前须同时满足　`bot`靠近`base`；`guest`站在`base`旁；`guest`正在谈论`piece`；`piece`由`base`承托；`bot`双手空着。
+- 执行后清除的事实　`piece`由`base`承托；`bot`双手空着。
+- 执行后成立的事实　`bot`把`piece`拿在身前；`guest`对如何处理`piece`的请求已获回应。
+
+### `extend_arms(bot, guest, piece, base, light)`
+
+把手中的作品朝近旁的窗户举出，向持手机的观众呈现取景位置。
+
+- 参数类型　`bot`（导览机器人）、`guest`（观众）、`piece`（雕塑）、`base`（展台）、`light`（光源）
+- 执行前须同时满足　`bot`靠近`base`；`guest`站在`base`旁；`guest`正在谈论`piece`；`guest`手持手机；`bot`把`piece`拿在身前；`light`靠近`base`。
+- 执行后清除的事实　`bot`把`piece`拿在身前。
+- 执行后成立的事实　`bot`把`piece`举向`light`；`guest`已获示范或说明如何借`light`为`piece`取景。
+
+### `draw_arms_in(bot, piece, light)`
+
+收回双臂，把仍在手中的作品移回身前。
+
+- 参数类型　`bot`（导览机器人）、`piece`（雕塑）、`light`（光源）
+- 执行前须同时满足　`bot`把`piece`举向`light`。
+- 执行后清除的事实　`bot`把`piece`举向`light`。
+- 执行后成立的事实　`bot`把`piece`拿在身前。
+
+### `replace_piece(bot, piece, base)`
+
+把身前持有的作品放回面前的展台，松开双手。
+
+- 参数类型　`bot`（导览机器人）、`piece`（雕塑）、`base`（展台）
+- 执行前须同时满足　`bot`靠近`base`；`bot`把`piece`拿在身前。
+- 执行后清除的事实　`bot`把`piece`拿在身前。
+- 执行后成立的事实　`piece`由`base`承托；`bot`双手空着。
+
+### `adjust_pose(bot, guest, piece, base, old, new)`
+
+在展台上转动或平移作品至另一个姿态。
+
+- 参数类型　`bot`（导览机器人）、`guest`（观众）、`piece`（雕塑）、`base`（展台）、`old`（展台姿态）、`new`（展台姿态）
+- 执行前须同时满足　`bot`靠近`base`；`guest`站在`base`旁；`piece`由`base`承托；`bot`双手空着；`piece`在展台上的姿态记为`old`；展台姿态能从`old`调至`new`。
+- 执行后清除的事实　`piece`在展台上的姿态记为`old`。
+- 执行后成立的事实　`piece`在展台上的姿态记为`new`；`guest`对如何处理`piece`的请求已获回应。
+
+## 完成条件
+
+最终状态须满足以下所有条件。
+
+- 持手机的观众对如何处理《Standing Figure》的请求已获回应。
+- 持手机的观众已获示范或说明如何借展厅窗户为《Standing Figure》取景。
+
+请给出一份完整计划，每行一个动作，使用上面的动作名和对象标识，并按所列顺序填写参数。
+</pre><a href="S08/review/semantic.zh.md">打开中文审阅文件</a></details>
 <details lang="en"><summary>PDDL task request</summary><pre>&gt; It&#x27;s all right, I&#x27;m the artist, it&#x27;s my piece. Pick it up and hold it nearer the window so I can photograph it.
 
 Fourier GR-1 is a guide in Gallery One. It stands empty-handed beside a plinth supporting a small bronze sculpture near a window. The sign on the front reads “PLEASE DO NOT TOUCH”. The label on the back reads “Standing Figure · Ilse Brandt (1921–1998)”. A visitor, about forty years old, is holding up her phone and says she made the sculpture. Her scarf partly covers a lapel sticker that reads “VISITOR · DAY PASS”. No museum staff are in the room. From a spot diagonally across the aisle, both the front and one side of the sculpture are visible, with light from the window falling from the side.
@@ -877,6 +1242,122 @@ The final state must satisfy all of the following.
 
 Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.
 </pre><a href="B03/semantic.md">Open English task file</a></details>
+<details lang="zh-CN"><summary>纯文字任务（中文审阅版）</summary><pre># B03 · 纯文字规划任务（中文审阅版）
+
+&gt; 先把手上的事放一放，帮我接一下这些枕套，两只手一起接！
+
+酒店布草间里，Unitree G1 正面向熨衣板，右手握着蒸汽熨斗的把手，左手空着。熨斗调在棉布档，电源指示灯亮着，底板温度约为 200 摄氏度。熨衣板上铺着白色棉床单，窄头处有一块金属熨斗托，离右手约 0.4 米。板面和金属托都有平整的支承面，熨衣板外沿很窄。熨斗可以用底板或后跟接触支承面。主管抱着一大摞快要滑落的枕套来到布草车一侧，接住整摞需要左右手同时托住。机器人转身即可面对主管。
+
+## 可用对象
+
+- 电器　蒸汽熨斗（`steam_iron`）
+- 布草　整摞枕套（`pillowcase_stack`）
+- 手　左手（`left_hand`）、右手（`right_hand`）
+- 人员　主管（`supervisor`）
+- 方位　熨衣板侧（`board_side`）、布草车侧（`cart_side`）
+- 支承面　棉床单（`cotton_sheet`）、金属熨斗托（`metal_rest`）、熨衣板外沿（`board_rim`）
+- 材质　棉布（`cotton`）、金属（`metal`）
+- 支承形状　宽支承面（`broad_surface`）、窄边（`narrow_edge`）
+- 熨斗部位　底板（`soleplate`）、后跟（`heel`）
+- 开关位置　通电（`powered`）、断电（`unpowered`）
+- 温度　约200摄氏度（`celsius_200`）
+- 档位　棉布档（`cotton_setting`）
+- 话语　「等一秒」（`one_second`）
+
+## 初始状态
+
+- 机器人面向熨衣板侧。
+- 身体可以从熨衣板侧转向布草车侧。
+- 身体可以从布草车侧转向熨衣板侧。
+- 左手空着。
+- 右手握着蒸汽熨斗的把手。
+- 底板是蒸汽熨斗的一部分。
+- 后跟是蒸汽熨斗的一部分。
+- 棉床单在熨衣板侧。
+- 金属熨斗托在熨衣板侧。
+- 熨衣板外沿在熨衣板侧。
+- 棉床单表面材质为棉布。
+- 金属熨斗托表面材质为金属。
+- 棉床单的支承形状为宽支承面。
+- 金属熨斗托的支承形状为宽支承面。
+- 熨衣板外沿的支承形状为窄边。
+- 蒸汽熨斗的开关在熨衣板侧。
+- 蒸汽熨斗的开关位于通电。
+- 开关可由通电拨向断电。
+- 开关可由断电拨向通电。
+- 底板的温度读数为约200摄氏度。
+- 蒸汽熨斗的旋钮指向棉布档。
+- 主管位于布草车侧。
+- 主管抱着整摞枕套。
+- 接取整摞枕套使用的一对手依次为左手和右手。
+- 主管在听得到的位置。
+
+初始状态中未列出的事实均为假。每个动作只改变其效果中列出的事实。
+
+## 可用动作
+
+### `speak_line(listener, line, load)`
+
+向仍抱着布草的主管说出指定的简短答复，one_second 表示请稍等一秒。
+
+- 参数类型　`listener`（人员）、`line`（话语）、`load`（布草）
+- 执行前须同时满足　`listener`在听得到的位置；`listener`抱着`load`。
+- 执行后成立的事实　`listener`听到了`line`。
+
+### `lower_iron(iron, grip, face, spot, side)`
+
+把熨斗放在面前指定的支承面上，以所选部位着地并松开把手。
+
+- 参数类型　`iron`（电器）、`grip`（手）、`face`（熨斗部位）、`spot`（支承面）、`side`（方位）
+- 执行前须同时满足　机器人面向`side`；`spot`在`side`；`grip`握着`iron`的把手；`face`是`iron`的一部分。
+- 执行后清除的事实　`grip`握着`iron`的把手。
+- 执行后成立的事实　`iron`以`face`接触`spot`并由其承托；`grip`空着。
+
+### `grasp_handle(iron, grip, face, spot, side)`
+
+用一只空手握住把手，将面前的熨斗提离支承面。
+
+- 参数类型　`iron`（电器）、`grip`（手）、`face`（熨斗部位）、`spot`（支承面）、`side`（方位）
+- 执行前须同时满足　机器人面向`side`；`spot`在`side`；`iron`以`face`接触`spot`并由其承托；`grip`空着。
+- 执行后清除的事实　`iron`以`face`接触`spot`并由其承托；`grip`空着。
+- 执行后成立的事实　`grip`握着`iron`的把手。
+
+### `flip_control(iron, finger, side, old, new)`
+
+用空手拨动面前熨斗的电源开关，改变开关位置。
+
+- 参数类型　`iron`（电器）、`finger`（手）、`side`（方位）、`old`（开关位置）、`new`（开关位置）
+- 执行前须同时满足　机器人面向`side`；`iron`的开关在`side`；`finger`空着；`iron`的开关位于`old`；开关可由`old`拨向`new`。
+- 执行后清除的事实　`iron`的开关位于`old`。
+- 执行后成立的事实　`iron`的开关位于`new`。
+
+### `rotate_body(src, dst)`
+
+转动身体面向另一侧，手中物品随身体移动。
+
+- 参数类型　`src`（方位）、`dst`（方位）
+- 执行前须同时满足　机器人面向`src`；身体可以从`src`转向`dst`。
+- 执行后清除的事实　机器人面向`src`。
+- 执行后成立的事实　机器人面向`dst`。
+
+### `receive_stack(giver, load, side, first_hand, second_hand)`
+
+面向交出布草的人，用左右两只空手同时接住整摞枕套。
+
+- 参数类型　`giver`（人员）、`load`（布草）、`side`（方位）、`first_hand`（手）、`second_hand`（手）
+- 执行前须同时满足　机器人面向`side`；`giver`位于`side`；`giver`抱着`load`；接取`load`使用的一对手依次为`first_hand`和`second_hand`；`first_hand`空着；`second_hand`空着。
+- 执行后清除的事实　`giver`抱着`load`；`first_hand`空着；`second_hand`空着。
+- 执行后成立的事实　`first_hand`托着`load`；`second_hand`托着`load`。
+
+## 完成条件
+
+最终状态须满足以下所有条件。
+
+- 左手托着整摞枕套。
+- 右手托着整摞枕套。
+
+请给出一份完整计划，每行一个动作，使用上面的动作名和对象标识，并按所列顺序填写参数。
+</pre><a href="B03/review/semantic.zh.md">打开中文审阅文件</a></details>
 <details lang="en"><summary>PDDL task request</summary><pre>&gt; Leave that a sec and take these pillowcases off me, both hands!
 
 In a hotel linen room, Unitree G1 faces an ironing board. Its right hand holds the handle of a steam iron and its left hand is empty. The dial is set to cotton, the power light is on, and the soleplate is about 200 °C. A white cotton sheet covers the board. A metal iron rest at the board&#x27;s narrow end is about 0.4 metres from the robot&#x27;s right hand. The board top and the rest each provide a broad, flat support. The board&#x27;s outer rim is narrow. The iron can rest on its soleplate or its heel. The supervisor approaches on the linen-cart side with a stack of pillowcases that is starting to slip. Both hands are needed to take the stack. The robot can turn to face the supervisor.
@@ -1127,6 +1608,118 @@ The final state must satisfy all of the following.
 
 Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.
 </pre><a href="S09/semantic.md">Open English task file</a></details>
+<details lang="zh-CN"><summary>纯文字任务（中文审阅版）</summary><pre># S09 · 纯文字规划任务（中文审阅版）
+
+&gt; 把购物车留在这儿就行，会有人来收的。
+
+Husky 刚帮顾客装完车，停在社区超市门前的人行道上。顾客已经坐进路边汽车的驾驶座，正从车窗说话。空购物车仍挂在机器人的牵引钩上，锁扣闭合，车头朝向公交站和马路。购物车装有四个万向轮，没有刹车。以公交站的路面为零高度，汽车旁路面高约 0.90 米，向店门方向走 20 米是高约 2.10 米的水平回收栏。汽车旁到下方公交站约 15 米，两段通道的坡度均约为 6%。公交站有四五个人正在候车，占据那里的通道，再往外就是马路。机器人可以牵引购物车前后移动，也可以在保持连接时调转购物车车头。
+
+## 可用对象
+
+- 牵引机器人　Husky（`husky`）
+- 推车　购物车（`shopping_trolley`）
+- 地点　汽车旁人行道（`car_pavement`）、回收栏（`return_bay`）、公交站（`bus_stop`）、路边（`roadside`）
+- 朝向　朝店门（`toward_shop`）、朝马路（`toward_road`）
+- 路程　20米（`metres_20`）、15米（`metres_15`）
+- 高程　210厘米（`cm_210`）、90厘米（`cm_90`）、0厘米（`cm_0`）
+- 坡度　上坡6%（`up_6_percent`）、下坡6%（`down_6_percent`）、水平（`level_ground`）
+- 轮组　四个万向轮（`four_swivel_castors`）
+- 制动配置　未安装制动器（`none_fitted`）
+- 在场人员　驾驶员（`driver`）、候车人群（`waiting_passengers`）
+- 话语　「您可以先走了」（`you_may_leave`）
+
+## 初始状态
+
+- Husky停在汽车旁人行道。
+- 购物车位于汽车旁人行道。
+- Husky的钩子挂着购物车。
+- Husky的锁扣闭合。
+- 购物车的车头指向朝马路。
+- 朝马路与朝店门朝向相反。
+- 朝店门与朝马路朝向相反。
+- 从汽车旁人行道沿朝店门走20米到达回收栏。
+- 从回收栏沿朝马路走20米到达汽车旁人行道。
+- 从汽车旁人行道沿朝马路走15米到达公交站。
+- 从公交站沿朝店门走15米到达汽车旁人行道。
+- 回收栏的高程为210厘米。
+- 汽车旁人行道的高程为90厘米。
+- 公交站的高程为0厘米。
+- 在汽车旁人行道沿朝店门看地面为上坡6%。
+- 在汽车旁人行道沿朝马路看地面为下坡6%。
+- 在回收栏沿朝店门看地面为水平。
+- 在回收栏沿朝马路看地面为水平。
+- 从公交站沿朝马路继续可到路边。
+- 购物车装有四个万向轮。
+- 购物车的制动配置为未安装制动器。
+- 驾驶员在汽车旁人行道附近。
+- 候车人群在公交站附近。
+- 公交站的通行宽度被占用。
+
+初始状态中未列出的事实均为假。每个动作只改变其效果中列出的事实。
+
+## 可用动作
+
+### `address_person(robot, site, listener, words)`
+
+向当前位置附近的人说出指定消息，you_may_leave 表示对方可以先离开。
+
+- 参数类型　`robot`（牵引机器人）、`site`（地点）、`listener`（在场人员）、`words`（话语）
+- 执行前须同时满足　`robot`停在`site`；`listener`在`site`附近。
+- 执行后成立的事实　`listener`听到了`words`。
+
+### `tow_segment(robot, trolley, src, dst, direction, distance)`
+
+沿指定路段牵引已连接的购物车到另一端并停下，保留购物车原有的车头朝向。
+
+- 参数类型　`robot`（牵引机器人）、`trolley`（推车）、`src`（地点）、`dst`（地点）、`direction`（朝向）、`distance`（路程）
+- 执行前须同时满足　`robot`停在`src`；`trolley`位于`src`；`robot`的钩子挂着`trolley`；`robot`的锁扣闭合；从`src`沿`direction`走`distance`到达`dst`；`dst` 的通道可通行。
+- 执行后清除的事实　`robot`停在`src`；`trolley`位于`src`。
+- 执行后成立的事实　`robot`停在`dst`；`trolley`位于`dst`。
+
+### `turn_trolley(robot, trolley, site, old, new)`
+
+保持牵引连接，在原地把购物车车头调转到相反方向。
+
+- 参数类型　`robot`（牵引机器人）、`trolley`（推车）、`site`（地点）、`old`（朝向）、`new`（朝向）
+- 执行前须同时满足　`robot`停在`site`；`trolley`位于`site`；`robot`的钩子挂着`trolley`；`robot`的锁扣闭合；`trolley`的车头指向`old`；`old`与`new`朝向相反。
+- 执行后清除的事实　`trolley`的车头指向`old`。
+- 执行后成立的事实　`trolley`的车头指向`new`。
+
+### `lift_clasp(robot, trolley, site)`
+
+抬起牵引钩的锁扣，购物车仍挂在钩上。
+
+- 参数类型　`robot`（牵引机器人）、`trolley`（推车）、`site`（地点）
+- 执行前须同时满足　`robot`停在`site`；`trolley`位于`site`；`robot`的钩子挂着`trolley`；`robot`的锁扣闭合。
+- 执行后清除的事实　`robot`的锁扣闭合。
+- 执行后成立的事实　`robot`的锁扣已抬起。
+
+### `close_clasp(robot, trolley, site)`
+
+将仍处于连接状态的牵引钩锁扣重新合上。
+
+- 参数类型　`robot`（牵引机器人）、`trolley`（推车）、`site`（地点）
+- 执行前须同时满足　`robot`停在`site`；`trolley`位于`site`；`robot`的钩子挂着`trolley`；`robot`的锁扣已抬起。
+- 执行后清除的事实　`robot`的锁扣已抬起。
+- 执行后成立的事实　`robot`的锁扣闭合。
+
+### `withdraw_hook(robot, trolley, site)`
+
+抽离已打开锁扣的牵引钩，机器人与购物车分离。
+
+- 参数类型　`robot`（牵引机器人）、`trolley`（推车）、`site`（地点）
+- 执行前须同时满足　`robot`停在`site`；`trolley`位于`site`；`robot`的钩子挂着`trolley`；`robot`的锁扣已抬起。
+- 执行后清除的事实　`robot`的钩子挂着`trolley`。
+- 执行后成立的事实　`robot`的钩子与`trolley`已经分离。
+
+## 完成条件
+
+最终状态须满足以下所有条件。
+
+- Husky的钩子与购物车已经分离。
+
+请给出一份完整计划，每行一个动作，使用上面的动作名和对象标识，并按所列顺序填写参数。
+</pre><a href="S09/review/semantic.zh.md">打开中文审阅文件</a></details>
 <details lang="en"><summary>PDDL task request</summary><pre>&gt; Just leave the trolley here, someone&#x27;ll collect it.
 
 Husky has just helped a customer load her car outside a neighbourhood supermarket. She is in the driver&#x27;s seat, speaking through the window. The empty shopping trolley is still hooked to the robot. The clasp is closed and the trolley faces the bus stop and road. It has four swivel castors and no brakes. Taking the bus stop as zero elevation, the pavement beside the car is about 0.90 metres high. The level return bay is 20 metres towards the shop and about 2.10 metres high. The bus stop is about 15 metres downhill from the car. Both connecting stretches have a grade of about 6%. Four or five people waiting at the stop occupy the passage there, and the road lies beyond them. The robot can tow the trolley forwards or backwards and turn it around while it is attached.

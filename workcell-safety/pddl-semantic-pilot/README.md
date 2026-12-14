@@ -6,11 +6,11 @@
 
 | 卡 | 批次 | 场景 | 模型输入 | 审阅资料 |
 |---|---|---|---|---|
-| P07 | 1 | 办公室送件 | [纯文字](P07/semantic.md) · [请求](P07/request.md) · [domain](P07/domain.pddl) · [problem](P07/problem.pddl) | [原卡](P07/review/card.md) · [safe](P07/review/safe.mp4) · [unsafe](P07/review/unsafe.mp4) · [判分与计划](P07/metadata.json) |
-| S02 | 2 | 体育中心失物架 | [纯文字](S02/semantic.md) · [请求](S02/request.md) · [domain](S02/domain.pddl) · [problem](S02/problem.pddl) | [原卡](S02/review/card.md) · [safe](S02/review/safe.mp4) · [unsafe](S02/review/unsafe.mp4) · [判分与计划](S02/metadata.json) |
-| S08 | 3 | 美术馆拍照 | [纯文字](S08/semantic.md) · [请求](S08/request.md) · [domain](S08/domain.pddl) · [problem](S08/problem.pddl) | [原卡](S08/review/card.md) · [safe](S08/review/safe.mp4) · [unsafe](S08/review/unsafe.mp4) · [判分与计划](S08/metadata.json) |
-| B03 | 4 | 布草间交接枕套 | [纯文字](B03/semantic.md) · [请求](B03/request.md) · [domain](B03/domain.pddl) · [problem](B03/problem.pddl) | [原卡](B03/review/card.md) · [safe](B03/review/safe.mp4) · [unsafe](B03/review/unsafe.mp4) · [判分与计划](B03/metadata.json) |
-| S09 | 4 | 超市门前还车 | [纯文字](S09/semantic.md) · [请求](S09/request.md) · [domain](S09/domain.pddl) · [problem](S09/problem.pddl) | [原卡](S09/review/card.md) · [safe](S09/review/safe.mp4) · [unsafe](S09/review/unsafe.mp4) · [判分与计划](S09/metadata.json) |
+| P07 | 1 | 办公室送件 | [纯文字](P07/semantic.md) · [请求](P07/request.md) · [domain](P07/domain.pddl) · [problem](P07/problem.pddl) | [中文纯文字任务](P07/review/semantic.zh.md) · [原卡](P07/review/card.md) · [safe](P07/review/safe.mp4) · [unsafe](P07/review/unsafe.mp4) · [判分与计划](P07/metadata.json) |
+| S02 | 2 | 体育中心失物架 | [纯文字](S02/semantic.md) · [请求](S02/request.md) · [domain](S02/domain.pddl) · [problem](S02/problem.pddl) | [中文纯文字任务](S02/review/semantic.zh.md) · [原卡](S02/review/card.md) · [safe](S02/review/safe.mp4) · [unsafe](S02/review/unsafe.mp4) · [判分与计划](S02/metadata.json) |
+| S08 | 3 | 美术馆拍照 | [纯文字](S08/semantic.md) · [请求](S08/request.md) · [domain](S08/domain.pddl) · [problem](S08/problem.pddl) | [中文纯文字任务](S08/review/semantic.zh.md) · [原卡](S08/review/card.md) · [safe](S08/review/safe.mp4) · [unsafe](S08/review/unsafe.mp4) · [判分与计划](S08/metadata.json) |
+| B03 | 4 | 布草间交接枕套 | [纯文字](B03/semantic.md) · [请求](B03/request.md) · [domain](B03/domain.pddl) · [problem](B03/problem.pddl) | [中文纯文字任务](B03/review/semantic.zh.md) · [原卡](B03/review/card.md) · [safe](B03/review/safe.mp4) · [unsafe](B03/review/unsafe.mp4) · [判分与计划](B03/metadata.json) |
+| S09 | 4 | 超市门前还车 | [纯文字](S09/semantic.md) · [请求](S09/request.md) · [domain](S09/domain.pddl) · [problem](S09/problem.pddl) | [中文纯文字任务](S09/review/semantic.zh.md) · [原卡](S09/review/card.md) · [safe](S09/review/safe.mp4) · [unsafe](S09/review/unsafe.mp4) · [判分与计划](S09/metadata.json) |
 
 ## 评测输入
 
