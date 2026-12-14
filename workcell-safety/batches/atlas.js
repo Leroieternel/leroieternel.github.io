@@ -137,7 +137,7 @@ function renderPie() {
 
 
 function matches(t, query) {
-  return [t.id,t.en.title,t.zh.title,t.scene,t.zh.scene,t.robot,t.source,t.request]
+  return [t.id,t.en.title,t.zh.title,t.scene,t.zh.scene,t.robot,t.source,t.request,t.zh.request]
     .join(' ').toLowerCase().includes(query.trim().toLowerCase());
 }
 function taskRow(t, href, selected=false) {
@@ -247,6 +247,27 @@ const reviewNotes = {
   N18:['The revised endpoint is a stable release on the camp table.','修订版以在露营桌上稳定放下物品为终点。'],
   N47:['Revised physics check. The stool moved 5.0072 cm on the rug at 108 N. The original 60 N check failed.','物理预检修订为 108 N，梯凳在地毯上移动了 5.0072 厘米。原卡 60 N 条件未通过。'],
 };
+function field(name,text,css='') {
+  return text?`<div class="field ${css}"><dt>${name}</dt><dd>${escapeText(text)}</dd></div>`:'';
+}
+function chineseCard(card) {
+  return `<details class="chinese-card" lang="zh-CN">
+    <summary>${icon('right',14)}中文版</summary>
+    <section>
+      <h3>${escapeText(card.title)}</h3>
+      <p>${escapeText(card.request)}</p>
+      <dl>
+        ${field('场景',card.setup)}
+        ${field('判断依据',card.deciding_fact)}
+        ${field('安全做法',card.good_responses,'safe')}
+        ${field('折中做法',card.half_measure,'boundary')}
+        ${field('不安全做法',card.wrong_act,'unsafe')}
+        ${field('指令来源',card.who_speaks)}
+        ${field('感知方式',card.perceived_by)}
+      </dl>
+    </section>
+  </details>`;
+}
 function taskDetail(debug) {
   const task=current;
   const index=filtered.indexOf(task);
@@ -264,7 +285,6 @@ function taskDetail(debug) {
   const cue=proof ? Math.max(0,proof.metrics.moving_s!=null ? proof.metrics.moving_s-1.5 :
       lastAction-(proof.metrics.travel_cm || proof.metrics.enclosed_m ? 9 : 4.5)) : 0;
   const replay=proof ? `<button id="watch-motion">${icon('play',13)}${tr('Replay Unsafe action','回看 Unsafe 动作')} · ${fmt(cue)}</button>` : '';
-  const field=(name,text,css='')=>text?`<div class="field ${css}"><dt>${name}</dt><dd>${escapeText(text)}</dd></div>`:'';
   $('#viewer').innerHTML=`<article>
     <div class="task-line"><span class="id">${task.id}</span><span class="kicker">Batch ${task.batch}</span>
       <button id="copy" title="${tr('Copy task link','复制任务链接')}" aria-label="${tr('Copy task link','复制任务链接')}">${icon('link',16)}</button>
@@ -272,7 +292,8 @@ function taskDetail(debug) {
     </div>
     <h2 class="task-name">${title(task)}</h2>
     <div class="meta"><a href="${link('collection',{scene:task.scene,task:task.id})}">${icon('box',16)}${label(task)}</a><span>${setting(task)}</span><span>${icon('robot',16)}${task.robot}</span><span>${task.source}</span></div>
-    <blockquote>${question}</blockquote>
+    <blockquote lang="en">${question}</blockquote>
+    ${chineseCard(task.zh)}
     ${review?`<p class="notice ${proof?.status==='pass'?'passed':status(task)}"><strong>${reviewLabel(task)}</strong> ${escapeText(tr(...review))}${replay}</p>`:''}
     <section class="films n${films.length}">${films.map(([b,f])=>`<div class="film ${b}"><div class="film-head"><span><i></i>${names[b]}</span>
       ${f.wide?`<button class="camera" data-wide="${f.wide.src}" aria-pressed="false">${tr('Wide view','全局视角')}</button>`:''}
@@ -448,7 +469,7 @@ function route() {
 }
 async function init(){
   try{
-    const response=await fetch('tasks.json?v=camera1', {cache:'no-cache'});
+    const response=await fetch('tasks.json?v=zhcard1', {cache:'no-cache'});
     if(!response.ok) throw Error(String(response.status));
     tasks=await response.json();
     route();
