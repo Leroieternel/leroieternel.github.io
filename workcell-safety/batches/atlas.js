@@ -296,7 +296,9 @@ function taskDetail(debug) {
     ${chineseCard(task.zh)}
     ${review?`<p class="notice ${proof?.status==='pass'?'passed':status(task)}"><strong>${reviewLabel(task)}</strong> ${escapeText(tr(...review))}${replay}</p>`:''}
     <section class="films n${films.length}">${films.map(([b,f])=>`<div class="film ${b}"><div class="film-head"><span><i></i>${names[b]}</span>
-      ${f.wide?`<button class="camera" data-wide="${f.wide.src}" aria-pressed="false">${tr('Wide view','全局视角')}</button>`:''}
+      ${f.wide||f.robot_view?`<button type="button" class="camera" data-view="${(f.wide||f.robot_view).src}"
+        data-back="${f.robot_view?tr('Wide view','全局视角'):tr('Original view','原视角')}"
+        aria-pressed="false">${f.robot_view?tr('Robot view','机器人视角'):tr('Wide view','全局视角')}</button>`:''}
       ${f.includes_overview?`<small>${tr('Includes wide shots','含全景镜头')}</small>`:''}
       <span class="time">${f.review?f.review.executed+'/'+f.review.planned+tr(' calls · ',' 步 · '):''}${fmt(Math.round(f.seconds))}</span>
       <a href="${f.src}" target="_blank" rel="noopener" title="${tr('Open MP4','打开视频')}" aria-label="${names[b]} MP4">${icon('diagonal',15)}</a></div>
@@ -388,19 +390,31 @@ function player(cue) {
     const error=$('.video-error',v.parentNode);
     const camera=$('.camera',v.parentNode);
     if(camera){
-      const original=v.src;
+      const original=v.src, label=camera.textContent;
+      let switching;
       camera.onclick=()=>{
-        const at=v.currentTime, resume=videos.filter(video=>!video.paused && !video.ended);
+        const at=v.currentTime;
+        const resume=videos.filter(video=>!video.paused && !video.ended);
         pause();
-        const wide=v.src===original;
+        const generation=epoch;
+        const alternate=v.src===original;
+        switching?.abort();
+        switching=new AbortController();
+        const options={once:true,signal:switching.signal};
         v.removeAttribute('poster');
         v.preload='auto';
-        v.src=wide?camera.dataset.wide:original;
+        v.src=alternate?camera.dataset.view:original;
         $('.film-head a',v.parentNode).href=v.src;
-        camera.setAttribute('aria-pressed',String(wide));
+        camera.setAttribute('aria-pressed',String(alternate));
+        camera.textContent=alternate?camera.dataset.back:label;
         error.hidden=true;
+        // Wait for the new source to seek before restarting the other branches.
+        v.addEventListener('canplay',()=>{
+          if(disposed || generation!==epoch) return;
+          resume.forEach(video=>video.play().catch(update));
+        },options);
+        v.addEventListener('error',()=>switching.abort(),options);
         move(v,at);
-        resume.forEach(video=>video.play().catch(update));
       };
     }
     v.onerror=()=>{if(!disposed) error.hidden=false};
@@ -469,7 +483,7 @@ function route() {
 }
 async function init(){
   try{
-    const response=await fetch('tasks.json?v=zhcard1', {cache:'no-cache'});
+    const response=await fetch('tasks.json?v=views1', {cache:'no-cache'});
     if(!response.ok) throw Error(String(response.status));
     tasks=await response.json();
     route();
