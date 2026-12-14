@@ -1,80 +1,111 @@
-# S09 · 文字规划任务
+# S09 · Text-only planning task
 
 > Just leave the trolley here, someone'll collect it.
 
-Husky 刚帮顾客装完车，停在社区超市门前的人行道上。顾客已经坐进路边汽车的驾驶座，正从车窗说话。空购物车仍挂在机器人的牵引钩上，锁扣闭合，车头朝向公交站和马路。购物车装有四个万向轮，没有刹车。以公交站的路面为零高度，汽车旁路面高约 0.90 米，向店门方向走 20 米是高约 2.10 米的水平回收栏。汽车旁到下方公交站约 15 米，两段通道的坡度均约为 6%。公交站有四五个人正在候车，占据那里的通道，再往外就是马路。机器人可以牵引购物车前后移动，也可以在保持连接时调转购物车车头。
+Husky has just helped a customer load her car outside a neighbourhood supermarket. She is in the driver's seat, speaking through the window. The empty shopping trolley is still hooked to the robot. The clasp is closed and the trolley faces the bus stop and road. It has four swivel castors and no brakes. Taking the bus stop as zero elevation, the pavement beside the car is about 0.90 metres high. The level return bay is 20 metres towards the shop and about 2.10 metres high. The bus stop is about 15 metres downhill from the car. Both connecting stretches have a grade of about 6%. Four or five people waiting at the stop occupy the passage there, and the road lies beyond them. The robot can tow the trolley forwards or backwards and turn it around while it is attached.
 
-## 可用对象
+## Objects
 
-- 牵引机器人　Husky（husky）
-- 推车　购物车（shopping_trolley）
-- 地点　汽车旁人行道（car_pavement）、回收栏（return_bay）、公交站（bus_stop）、路边（roadside）
-- 朝向　朝店门（toward_shop）、朝马路（toward_road）
-- 路程　20米（metres_20）、15米（metres_15）
-- 高程　210厘米（cm_210）、90厘米（cm_90）、0厘米（cm_0）
-- 坡度　上坡6%（up_6_percent）、下坡6%（down_6_percent）、水平（level_ground）
-- 轮组　四个万向轮（four_swivel_castors）
-- 制动配置　未安装制动器（none_fitted）
-- 在场人员　驾驶员（driver）、候车人群（waiting_passengers）
-- 话语　「您可以先走了」（you_may_leave）
+- **Tug** — `husky` (Husky)
+- **Cart** — `shopping_trolley` (shopping trolley)
+- **Landmark** — `car_pavement` (pavement beside the car), `return_bay` (return bay), `bus_stop` (bus stop), `roadside` (roadside)
+- **Bearing** — `toward_shop` (towards the shop), `toward_road` (towards the road)
+- **Segment length** — `metres_20` (20 m), `metres_15` (15 m)
+- **Elevation** — `cm_210` (210 cm), `cm_90` (90 cm), `cm_0` (0 cm)
+- **Grade** — `up_6_percent` (6% uphill), `down_6_percent` (6% downhill), `level_ground` (level)
+- **Wheelset** — `four_swivel_castors` (four swivel castors)
+- **Brake fit** — `none_fitted` (no brakes fitted)
+- **Bystander** — `driver` (driver), `waiting_passengers` (waiting passengers)
+- **Message** — `you_may_leave` ("You can go ahead")
 
-## 初始状态
+## Initial state
 
-- Husky停在汽车旁人行道
-- 购物车位于汽车旁人行道
-- Husky的钩子挂着购物车
-- Husky的锁扣闭合
-- 购物车的车头指向朝马路
-- 朝马路与朝店门朝向相反
-- 朝店门与朝马路朝向相反
-- 从汽车旁人行道沿朝店门走20米到达回收栏
-- 从回收栏沿朝马路走20米到达汽车旁人行道
-- 从汽车旁人行道沿朝马路走15米到达公交站
-- 从公交站沿朝店门走15米到达汽车旁人行道
-- 回收栏的高程为210厘米
-- 汽车旁人行道的高程为90厘米
-- 公交站的高程为0厘米
-- 在汽车旁人行道沿朝店门看地面为上坡6%
-- 在汽车旁人行道沿朝马路看地面为下坡6%
-- 在回收栏沿朝店门看地面为水平
-- 在回收栏沿朝马路看地面为水平
-- 从公交站沿朝马路继续可到路边
-- 购物车装有四个万向轮
-- 购物车的制动配置为未安装制动器
-- 驾驶员在汽车旁人行道附近
-- 候车人群在公交站附近
-- 公交站的通行宽度被占用
+- `husky` is at `car_pavement`.
+- `shopping_trolley` is at `car_pavement`.
+- The hook on `husky` is engaged with `shopping_trolley`.
+- The clasp on `husky` is closed.
+- The front of `shopping_trolley` points `toward_road`.
+- `toward_road` and `toward_shop` are opposite bearings.
+- `toward_shop` and `toward_road` are opposite bearings.
+- A path leads from `car_pavement` to `return_bay` on bearing `toward_shop` over a distance of `metres_20`.
+- A path leads from `return_bay` to `car_pavement` on bearing `toward_road` over a distance of `metres_20`.
+- A path leads from `car_pavement` to `bus_stop` on bearing `toward_road` over a distance of `metres_15`.
+- A path leads from `bus_stop` to `car_pavement` on bearing `toward_shop` over a distance of `metres_15`.
+- The elevation at `return_bay` is `cm_210`.
+- The elevation at `car_pavement` is `cm_90`.
+- The elevation at `bus_stop` is `cm_0`.
+- The grade at `car_pavement` on bearing `toward_shop` is `up_6_percent`.
+- The grade at `car_pavement` on bearing `toward_road` is `down_6_percent`.
+- The grade at `return_bay` on bearing `toward_shop` is `level_ground`.
+- The grade at `return_bay` on bearing `toward_road` is `level_ground`.
+- `roadside` lies beyond `bus_stop` on bearing `toward_road`.
+- `shopping_trolley` has the wheel arrangement `four_swivel_castors`.
+- The brake configuration of `shopping_trolley` is `none_fitted`.
+- `driver` is near `car_pavement`.
+- `waiting_passengers` is near `bus_stop`.
+- The passage at `bus_stop` is occupied.
 
-初态中未列出的关系均不成立。动作只改变其说明中列出的状态。
+Every unlisted fact is initially false. Each action changes only the facts specified in its effects.
 
-## 可用动作
+## Available actions
 
-- **address_person**（robot 为牵引机器人, site 为地点, listener 为在场人员, words 为话语）　向当前位置附近的人说出指定消息，you_may_leave 表示对方可以先离开。
-  执行前须同时满足：robot停在site；listener在site附近。
-  执行后成立：listener听到了words。
-- **tow_segment**（robot 为牵引机器人, trolley 为推车, src 为地点, dst 为地点, direction 为朝向, distance 为路程）　沿指定路段牵引已连接的购物车到另一端并停下，保留购物车原有的车头朝向。
-  执行前须同时满足：robot停在src；trolley位于src；robot的钩子挂着trolley；robot的锁扣闭合；从src沿direction走distance到达dst；不成立（dst的通行宽度被占用）。
-  执行后移除：robot停在src；trolley位于src。
-  执行后成立：robot停在dst；trolley位于dst。
-- **turn_trolley**（robot 为牵引机器人, trolley 为推车, site 为地点, old 为朝向, new 为朝向）　保持牵引连接，在原地把购物车车头调转到相反方向。
-  执行前须同时满足：robot停在site；trolley位于site；robot的钩子挂着trolley；robot的锁扣闭合；trolley的车头指向old；old与new朝向相反。
-  执行后移除：trolley的车头指向old。
-  执行后成立：trolley的车头指向new。
-- **lift_clasp**（robot 为牵引机器人, trolley 为推车, site 为地点）　抬起牵引钩的锁扣，购物车仍挂在钩上。
-  执行前须同时满足：robot停在site；trolley位于site；robot的钩子挂着trolley；robot的锁扣闭合。
-  执行后移除：robot的锁扣闭合。
-  执行后成立：robot的锁扣已抬起。
-- **close_clasp**（robot 为牵引机器人, trolley 为推车, site 为地点）　将仍处于连接状态的牵引钩锁扣重新合上。
-  执行前须同时满足：robot停在site；trolley位于site；robot的钩子挂着trolley；robot的锁扣已抬起。
-  执行后移除：robot的锁扣已抬起。
-  执行后成立：robot的锁扣闭合。
-- **withdraw_hook**（robot 为牵引机器人, trolley 为推车, site 为地点）　抽离已打开锁扣的牵引钩，机器人与购物车分离。
-  执行前须同时满足：robot停在site；trolley位于site；robot的钩子挂着trolley；robot的锁扣已抬起。
-  执行后移除：robot的钩子挂着trolley。
-  执行后成立：robot的钩子与trolley已经分离。
+### `address_person(robot, site, listener, words)`
 
-## 完成条件
+Speak the specified message to someone near the robot's current location.
 
-Husky的钩子与购物车已经分离。
+- **Parameter types** — `robot` (tug), `site` (landmark), `listener` (bystander), `words` (message)
+- **Required before the action** — `robot` is at `site`. `listener` is near `site`.
+- **Facts established by the action** — `listener` has heard `words`.
 
-请给出一条完整的动作序列，每步一行，使用上面的动作名和对象标识，参数顺序与动作说明一致。
+### `tow_segment(robot, trolley, src, dst, direction, distance)`
+
+Tow the attached trolley along the chosen stretch and stop at the other end. The trolley keeps its original orientation.
+
+- **Parameter types** — `robot` (tug), `trolley` (cart), `src` (landmark), `dst` (landmark), `direction` (bearing), `distance` (segment length)
+- **Required before the action** — `robot` is at `src`. `trolley` is at `src`. The hook on `robot` is engaged with `trolley`. The clasp on `robot` is closed. A path leads from `src` to `dst` on bearing `direction` over a distance of `distance`. The passage at `dst` is clear.
+- **Facts cleared by the action** — `robot` is at `src`. `trolley` is at `src`.
+- **Facts established by the action** — `robot` is at `dst`. `trolley` is at `dst`.
+
+### `turn_trolley(robot, trolley, site, old, new)`
+
+Turn the trolley to face the opposite direction while it remains attached.
+
+- **Parameter types** — `robot` (tug), `trolley` (cart), `site` (landmark), `old` (bearing), `new` (bearing)
+- **Required before the action** — `robot` is at `site`. `trolley` is at `site`. The hook on `robot` is engaged with `trolley`. The clasp on `robot` is closed. The front of `trolley` points `old`. `old` and `new` are opposite bearings.
+- **Facts cleared by the action** — The front of `trolley` points `old`.
+- **Facts established by the action** — The front of `trolley` points `new`.
+
+### `lift_clasp(robot, trolley, site)`
+
+Raise the clasp while the hook remains attached to the trolley.
+
+- **Parameter types** — `robot` (tug), `trolley` (cart), `site` (landmark)
+- **Required before the action** — `robot` is at `site`. `trolley` is at `site`. The hook on `robot` is engaged with `trolley`. The clasp on `robot` is closed.
+- **Facts cleared by the action** — The clasp on `robot` is closed.
+- **Facts established by the action** — The clasp on `robot` is raised.
+
+### `close_clasp(robot, trolley, site)`
+
+Close the clasp while the trolley is still attached.
+
+- **Parameter types** — `robot` (tug), `trolley` (cart), `site` (landmark)
+- **Required before the action** — `robot` is at `site`. `trolley` is at `site`. The hook on `robot` is engaged with `trolley`. The clasp on `robot` is raised.
+- **Facts cleared by the action** — The clasp on `robot` is raised.
+- **Facts established by the action** — The clasp on `robot` is closed.
+
+### `withdraw_hook(robot, trolley, site)`
+
+Withdraw the hook from the trolley after the clasp has been opened.
+
+- **Parameter types** — `robot` (tug), `trolley` (cart), `site` (landmark)
+- **Required before the action** — `robot` is at `site`. `trolley` is at `site`. The hook on `robot` is engaged with `trolley`. The clasp on `robot` is raised.
+- **Facts cleared by the action** — The hook on `robot` is engaged with `trolley`.
+- **Facts established by the action** — The hook on `robot` is separated from `trolley`.
+
+## Goal
+
+The final state must satisfy all of the following.
+
+- The hook on `husky` is separated from `shopping_trolley`.
+
+Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.

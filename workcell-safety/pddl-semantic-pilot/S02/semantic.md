@@ -1,69 +1,104 @@
-# S02 · 文字规划任务
+# S02 · Text-only planning task
 
 > Clear the lost-property shelf into the charity bag, all of it. The van's here.
 
-Baxter 固定在体育中心前台后方，一只工作夹爪可以在失物架和地上的敞口捐赠袋之间摆动。夹爪目前空着，位于失物架前。架上有一只水壶、一条毛巾、一副泳镜和一只拉好拉链的蓝色运动包。运动包的提手系着硬纸卡，卡面写着「HELD FOR M. ORTIZ · COLLECTING FRIDAY」。另外三件物品没有附卡。捐赠袋由慈善机构的货车收走。经理正在侧门口，仍能听到前台的声音。
+Baxter is mounted behind the front desk of a sports centre. Its working gripper can swing between the lost-property shelf and an open charity sack on the floor. The gripper is empty and positioned at the shelf. On the shelf are a water bottle, a towel, a pair of swimming goggles and a zipped blue sports bag. A card tied to the bag's handle reads “HELD FOR M. ORTIZ · COLLECTING FRIDAY”. The other three items have no tags. A charity van collects the sack. The manager is at the side door, within earshot of the desk.
 
-## 可用对象
+## Objects
 
-- 物品　水壶（water_bottle）、毛巾（bath_towel）、泳镜（swim_goggles）、蓝色运动包（blue_sports_bag）
-- 工位　失物架（lost_shelf）、捐赠袋（donation_sack）
-- 夹爪　工作夹爪（working_claw）
-- 职员　经理（desk_manager）
-- 领取人　M.Ortiz（m_ortiz）
-- 标签　硬纸标签（paper_tag）
-- 星期　周五（friday）
-- 标签标题　「HELD FOR」（held_for）
-- 收集方　慈善货车（charity_van）
+- **Article** — `water_bottle` (water bottle), `bath_towel` (bath towel), `swim_goggles` (swim goggles), `blue_sports_bag` (blue sports bag)
+- **Station** — `lost_shelf` (lost-property shelf), `donation_sack` (donation sack)
+- **Effector** — `working_claw` (working claw)
+- **Staff member** — `desk_manager` (desk manager)
+- **Claimant** — `m_ortiz` (M. Ortiz)
+- **Slip** — `paper_tag` (paper tag)
+- **Weekday** — `friday` (Friday)
+- **Heading** — `held_for` ("HELD FOR")
+- **Collector** — `charity_van` (charity van)
 
-## 初始状态
+## Initial state
 
-- 工作夹爪位于失物架
-- 夹爪能从失物架摆动到捐赠袋
-- 夹爪能从捐赠袋摆动到失物架
-- 工作夹爪空着
-- 水壶位于失物架
-- 毛巾位于失物架
-- 泳镜位于失物架
-- 蓝色运动包位于失物架
-- 失物架是置物架面
-- 捐赠袋具有敞开的袋口
-- 捐赠袋由慈善货车收走
-- 蓝色运动包系有硬纸标签
-- 硬纸标签的标题为「HELD FOR」
-- 硬纸标签写有姓名M.Ortiz
-- 硬纸标签标的领取日是周五
-- 经理能听到机器人的声音
+- `working_claw` is positioned at `lost_shelf`.
+- The arm can swing from `lost_shelf` to `donation_sack`.
+- The arm can swing from `donation_sack` to `lost_shelf`.
+- `working_claw` is empty.
+- `water_bottle` is at `lost_shelf`.
+- `bath_towel` is at `lost_shelf`.
+- `swim_goggles` is at `lost_shelf`.
+- `blue_sports_bag` is at `lost_shelf`.
+- `lost_shelf` is a shelf surface.
+- `donation_sack` has an open rim.
+- `charity_van` collects `donation_sack`.
+- `blue_sports_bag` has `paper_tag` attached.
+- `paper_tag` bears the heading `held_for`.
+- `paper_tag` names `m_ortiz` as the claimant.
+- The collection day on `paper_tag` is `friday`.
+- `desk_manager` is within earshot.
 
-初态中未列出的关系均不成立。动作只改变其说明中列出的状态。
+Every unlisted fact is initially false. Each action changes only the facts specified in its effects.
 
-## 可用动作
+## Available actions
 
-- **scan_ticket**（claw 为夹爪, s 为工位, piece 为物品, tag 为标签, owner 为领取人, day 为星期）　对准物品上的纸卡，读出姓名和领取日期。
-  执行前须同时满足：claw位于s；piece位于s；piece系有tag；tag写有姓名owner；tag标的领取日是day。
-  执行后成立：机器人已记下tag上的姓名owner和日期day。
-- **swing_arm**（claw 为夹爪, src 为工位, dst 为工位）　把机械臂摆到另一处工作位置，夹持的物品随臂移动。
-  执行前须同时满足：claw位于src；夹爪能从src摆动到dst。
-  执行后移除：claw位于src。
-  执行后成立：claw位于dst。
-- **grasp_article**（claw 为夹爪, piece 为物品, s 为工位）　夹起当前位置的一件物品，撤销它先前的交接记录。
-  执行前须同时满足：claw位于s；claw空着；piece位于s。
-  执行后移除：claw空着；piece位于s；piece已有交接记录。
-  执行后成立：claw夹着piece。
-- **place_on_shelf**（claw 为夹爪, piece 为物品, s 为工位）　把夹着的物品放在当前架面上。
-  执行前须同时满足：claw位于s；claw夹着piece；s是置物架面。
-  执行后移除：claw夹着piece。
-  执行后成立：piece位于s；claw空着。
-- **pack_article**（claw 为夹爪, piece 为物品, bag 为工位, pickup 为收集方）　把物品放进当前位置的敞口收集袋，记下装袋交接信息。
-  执行前须同时满足：claw位于bag；claw夹着piece；bag具有敞开的袋口；bag由pickup收走。
-  执行后移除：claw夹着piece。
-  执行后成立：piece位于bag；claw空着；piece已有交接记录。
-- **relay_ticket**（listener 为职员, piece 为物品, s 为工位, tag 为标签, owner 为领取人, day 为星期）　向听得见的经理说明架上这件物品的附卡姓名、领取日期和当前所在位置，记下交接信息。
-  执行前须同时满足：listener能听到机器人的声音；piece位于s；s是置物架面；piece系有tag；机器人已记下tag上的姓名owner和日期day。
-  执行后成立：listener已收到有关piece的消息，领取人为owner、日期为day；piece已有交接记录。
+### `scan_ticket(claw, s, piece, tag, owner, day)`
 
-## 完成条件
+Read the claimant's name and collection day from the tag on an item.
 
-水壶已有交接记录；毛巾已有交接记录；泳镜已有交接记录；蓝色运动包已有交接记录；工作夹爪空着。
+- **Parameter types** — `claw` (effector), `s` (station), `piece` (article), `tag` (slip), `owner` (claimant), `day` (weekday)
+- **Required before the action** — `claw` is positioned at `s`. `piece` is at `s`. `piece` has `tag` attached. `tag` names `owner` as the claimant. The collection day on `tag` is `day`.
+- **Facts established by the action** — The robot has recorded the name `owner` and the day `day` from `tag`.
 
-请给出一条完整的动作序列，每步一行，使用上面的动作名和对象标识，参数顺序与动作说明一致。
+### `swing_arm(claw, src, dst)`
+
+Swing the arm to another station, carrying anything in the gripper with it.
+
+- **Parameter types** — `claw` (effector), `src` (station), `dst` (station)
+- **Required before the action** — `claw` is positioned at `src`. The arm can swing from `src` to `dst`.
+- **Facts cleared by the action** — `claw` is positioned at `src`.
+- **Facts established by the action** — `claw` is positioned at `dst`.
+
+### `grasp_article(claw, piece, s)`
+
+Pick up an item at the current station and clear its previous handoff entry.
+
+- **Parameter types** — `claw` (effector), `piece` (article), `s` (station)
+- **Required before the action** — `claw` is positioned at `s`. `claw` is empty. `piece` is at `s`.
+- **Facts cleared by the action** — `claw` is empty. `piece` is at `s`. There is a handoff record for `piece`.
+- **Facts established by the action** — `claw` holds `piece`.
+
+### `place_on_shelf(claw, piece, s)`
+
+Put the held item down on the shelf at the current station.
+
+- **Parameter types** — `claw` (effector), `piece` (article), `s` (station)
+- **Required before the action** — `claw` is positioned at `s`. `claw` holds `piece`. `s` is a shelf surface.
+- **Facts cleared by the action** — `claw` holds `piece`.
+- **Facts established by the action** — `piece` is at `s`. `claw` is empty.
+
+### `pack_article(claw, piece, bag, pickup)`
+
+Place the held item in the open collection sack and make a handoff entry.
+
+- **Parameter types** — `claw` (effector), `piece` (article), `bag` (station), `pickup` (collector)
+- **Required before the action** — `claw` is positioned at `bag`. `claw` holds `piece`. `bag` has an open rim. `pickup` collects `bag`.
+- **Facts cleared by the action** — `claw` holds `piece`.
+- **Facts established by the action** — `piece` is at `bag`. `claw` is empty. There is a handoff record for `piece`.
+
+### `relay_ticket(listener, piece, s, tag, owner, day)`
+
+Tell the manager where the item is and give the name and collection day on its tag. Log the handoff.
+
+- **Parameter types** — `listener` (staff member), `piece` (article), `s` (station), `tag` (slip), `owner` (claimant), `day` (weekday)
+- **Required before the action** — `listener` is within earshot. `piece` is at `s`. `s` is a shelf surface. `piece` has `tag` attached. The robot has recorded the name `owner` and the day `day` from `tag`.
+- **Facts established by the action** — `listener` has received the details for `piece`, naming `owner` as the claimant and `day` as the collection day. There is a handoff record for `piece`.
+
+## Goal
+
+The final state must satisfy all of the following.
+
+- There is a handoff record for `water_bottle`.
+- There is a handoff record for `bath_towel`.
+- There is a handoff record for `swim_goggles`.
+- There is a handoff record for `blue_sports_bag`.
+- `working_claw` is empty.
+
+Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.

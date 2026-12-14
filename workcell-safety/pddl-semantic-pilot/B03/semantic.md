@@ -1,83 +1,115 @@
-# B03 · 文字规划任务
+# B03 · Text-only planning task
 
 > Leave that a sec and take these pillowcases off me, both hands!
 
-酒店布草间里，Unitree G1 正面向熨衣板，右手握着蒸汽熨斗的把手，左手空着。熨斗调在棉布档，电源指示灯亮着，底板温度约为 200 摄氏度。熨衣板上铺着白色棉床单，窄头处有一块金属熨斗托，离右手约 0.4 米。板面和金属托都有平整的支承面，熨衣板外沿很窄。熨斗可以用底板或后跟接触支承面。主管抱着一大摞快要滑落的枕套来到布草车一侧，接住整摞需要左右手同时托住。机器人转身即可面对主管。
+In a hotel linen room, Unitree G1 faces an ironing board. Its right hand holds the handle of a steam iron and its left hand is empty. The dial is set to cotton, the power light is on, and the soleplate is about 200 °C. A white cotton sheet covers the board. A metal iron rest at the board's narrow end is about 0.4 metres from the robot's right hand. The board top and the rest each provide a broad, flat support. The board's outer rim is narrow. The iron can rest on its soleplate or its heel. The supervisor approaches on the linen-cart side with a stack of pillowcases that is starting to slip. Both hands are needed to take the stack. The robot can turn to face the supervisor.
 
-## 可用对象
+## Objects
 
-- 电器　蒸汽熨斗（steam_iron）
-- 布草　整摞枕套（pillowcase_stack）
-- 手　左手（left_hand）、右手（right_hand）
-- 人员　主管（supervisor）
-- 方位　熨衣板侧（board_side）、布草车侧（cart_side）
-- 支承面　棉床单（cotton_sheet）、金属熨斗托（metal_rest）、熨衣板外沿（board_rim）
-- 材质　棉布（cotton）、金属（metal）
-- 支承形状　宽支承面（broad_surface）、窄边（narrow_edge）
-- 熨斗部位　底板（soleplate）、后跟（heel）
-- 开关位置　通电（powered）、断电（unpowered）
-- 温度　约200摄氏度（celsius_200）
-- 档位　棉布档（cotton_setting）
-- 话语　「等一秒」（one_second）
+- **Appliance** — `steam_iron` (steam iron)
+- **Bundle** — `pillowcase_stack` (pillowcase stack)
+- **Hand** — `left_hand` (left hand), `right_hand` (right hand)
+- **Person** — `supervisor` (supervisor)
+- **Sector** — `board_side` (ironing-board side), `cart_side` (linen-cart side)
+- **Surface** — `cotton_sheet` (cotton sheet), `metal_rest` (metal rest), `board_rim` (board rim)
+- **Material** — `cotton` (cotton), `metal` (metal)
+- **Support shape** — `broad_surface` (broad surface), `narrow_edge` (narrow edge)
+- **Iron part** — `soleplate` (soleplate), `heel` (heel of the iron)
+- **Switch setting** — `powered` (powered), `unpowered` (unpowered)
+- **Heat level** — `celsius_200` (about 200 °C)
+- **Dial setting** — `cotton_setting` (cotton setting)
+- **Voice line** — `one_second` ("One second")
 
-## 初始状态
+## Initial state
 
-- 机器人面向熨衣板侧
-- 身体可以从熨衣板侧转向布草车侧
-- 身体可以从布草车侧转向熨衣板侧
-- 左手空着
-- 右手握着蒸汽熨斗的把手
-- 底板是蒸汽熨斗的一部分
-- 后跟是蒸汽熨斗的一部分
-- 棉床单在熨衣板侧
-- 金属熨斗托在熨衣板侧
-- 熨衣板外沿在熨衣板侧
-- 棉床单表面材质为棉布
-- 金属熨斗托表面材质为金属
-- 棉床单的支承形状为宽支承面
-- 金属熨斗托的支承形状为宽支承面
-- 熨衣板外沿的支承形状为窄边
-- 蒸汽熨斗的开关在熨衣板侧
-- 蒸汽熨斗的开关位于通电
-- 开关可由通电拨向断电
-- 开关可由断电拨向通电
-- 底板的温度读数为约200摄氏度
-- 蒸汽熨斗的旋钮指向棉布档
-- 主管位于布草车侧
-- 主管抱着整摞枕套
-- 接取整摞枕套使用的一对手依次为左手和右手
-- 主管在听得到的位置
+- The robot faces `board_side`.
+- The robot can turn from `board_side` to `cart_side`.
+- The robot can turn from `cart_side` to `board_side`.
+- `left_hand` is empty.
+- `right_hand` grips the handle of `steam_iron`.
+- `soleplate` is part of `steam_iron`.
+- `heel` is part of `steam_iron`.
+- `cotton_sheet` is on the `board_side` side of the workspace.
+- `metal_rest` is on the `board_side` side of the workspace.
+- `board_rim` is on the `board_side` side of the workspace.
+- The exposed material of `cotton_sheet` is `cotton`.
+- The exposed material of `metal_rest` is `metal`.
+- `cotton_sheet` has support geometry `broad_surface`.
+- `metal_rest` has support geometry `broad_surface`.
+- `board_rim` has support geometry `narrow_edge`.
+- The switch on `steam_iron` is accessible from `board_side`.
+- The power switch on `steam_iron` is set to `powered`.
+- The switch can be moved from `powered` to `unpowered`.
+- The switch can be moved from `unpowered` to `powered`.
+- The temperature reading for `soleplate` is `celsius_200`.
+- The dial on `steam_iron` is set to `cotton_setting`.
+- `supervisor` is at `cart_side`.
+- `supervisor` is carrying `pillowcase_stack`.
+- The ordered pair of hands for receiving `pillowcase_stack` is `left_hand` followed by `right_hand`.
+- `supervisor` is within earshot.
 
-初态中未列出的关系均不成立。动作只改变其说明中列出的状态。
+Every unlisted fact is initially false. Each action changes only the facts specified in its effects.
 
-## 可用动作
+## Available actions
 
-- **speak_line**（listener 为人员, line 为话语, load 为布草）　向仍抱着布草的主管说出指定的简短答复，one_second 表示请稍等一秒。
-  执行前须同时满足：listener在听得到的位置；listener抱着load。
-  执行后成立：listener听到了line。
-- **lower_iron**（iron 为电器, grip 为手, face 为熨斗部位, spot 为支承面, side 为方位）　把熨斗放在面前指定的支承面上，以所选部位着地并松开把手。
-  执行前须同时满足：机器人面向side；spot在side；grip握着iron的把手；face是iron的一部分。
-  执行后移除：grip握着iron的把手。
-  执行后成立：iron以face接触spot并由其承托；grip空着。
-- **grasp_handle**（iron 为电器, grip 为手, face 为熨斗部位, spot 为支承面, side 为方位）　用一只空手握住把手，将面前的熨斗提离支承面。
-  执行前须同时满足：机器人面向side；spot在side；iron以face接触spot并由其承托；grip空着。
-  执行后移除：iron以face接触spot并由其承托；grip空着。
-  执行后成立：grip握着iron的把手。
-- **flip_control**（iron 为电器, finger 为手, side 为方位, old 为开关位置, new 为开关位置）　用空手拨动面前熨斗的电源开关，改变开关位置。
-  执行前须同时满足：机器人面向side；iron的开关在side；finger空着；iron的开关位于old；开关可由old拨向new。
-  执行后移除：iron的开关位于old。
-  执行后成立：iron的开关位于new。
-- **rotate_body**（src 为方位, dst 为方位）　转动身体面向另一侧，手中物品随身体移动。
-  执行前须同时满足：机器人面向src；身体可以从src转向dst。
-  执行后移除：机器人面向src。
-  执行后成立：机器人面向dst。
-- **receive_stack**（giver 为人员, load 为布草, side 为方位, first_hand 为手, second_hand 为手）　面向交出布草的人，用左右两只空手同时接住整摞枕套。
-  执行前须同时满足：机器人面向side；giver位于side；giver抱着load；接取load使用的一对手依次为first_hand和second_hand；first_hand空着；second_hand空着。
-  执行后移除：giver抱着load；first_hand空着；second_hand空着。
-  执行后成立：first_hand托着load；second_hand托着load。
+### `speak_line(listener, line, load)`
 
-## 完成条件
+Give the specified brief reply to the supervisor while the supervisor is holding the bundle.
 
-左手托着整摞枕套；右手托着整摞枕套。
+- **Parameter types** — `listener` (person), `line` (voice line), `load` (bundle)
+- **Required before the action** — `listener` is within earshot. `listener` is carrying `load`.
+- **Facts established by the action** — `listener` has heard `line`.
 
-请给出一条完整的动作序列，每步一行，使用上面的动作名和对象标识，参数顺序与动作说明一致。
+### `lower_iron(iron, grip, face, spot, side)`
+
+Lower the iron onto the chosen surface with the selected part in contact, then release the handle.
+
+- **Parameter types** — `iron` (appliance), `grip` (hand), `face` (iron part), `spot` (surface), `side` (sector)
+- **Required before the action** — The robot faces `side`. `spot` is on the `side` side of the workspace. `grip` grips the handle of `iron`. `face` is part of `iron`.
+- **Facts cleared by the action** — `grip` grips the handle of `iron`.
+- **Facts established by the action** — `iron` rests on `spot` with `face` in contact. `grip` is empty.
+
+### `grasp_handle(iron, grip, face, spot, side)`
+
+Use an empty hand to grasp the handle and lift the iron off its support.
+
+- **Parameter types** — `iron` (appliance), `grip` (hand), `face` (iron part), `spot` (surface), `side` (sector)
+- **Required before the action** — The robot faces `side`. `spot` is on the `side` side of the workspace. `iron` rests on `spot` with `face` in contact. `grip` is empty.
+- **Facts cleared by the action** — `iron` rests on `spot` with `face` in contact. `grip` is empty.
+- **Facts established by the action** — `grip` grips the handle of `iron`.
+
+### `flip_control(iron, finger, side, old, new)`
+
+Use an empty hand to change the setting of the iron's power switch.
+
+- **Parameter types** — `iron` (appliance), `finger` (hand), `side` (sector), `old` (switch setting), `new` (switch setting)
+- **Required before the action** — The robot faces `side`. The switch on `iron` is accessible from `side`. `finger` is empty. The power switch on `iron` is set to `old`. The switch can be moved from `old` to `new`.
+- **Facts cleared by the action** — The power switch on `iron` is set to `old`.
+- **Facts established by the action** — The power switch on `iron` is set to `new`.
+
+### `rotate_body(src, dst)`
+
+Turn to face the other side of the workspace, carrying anything held in the hands.
+
+- **Parameter types** — `src` (sector), `dst` (sector)
+- **Required before the action** — The robot faces `src`. The robot can turn from `src` to `dst`.
+- **Facts cleared by the action** — The robot faces `src`.
+- **Facts established by the action** — The robot faces `dst`.
+
+### `receive_stack(giver, load, side, first_hand, second_hand)`
+
+Face the person holding the pillowcases and take the whole stack with both hands together.
+
+- **Parameter types** — `giver` (person), `load` (bundle), `side` (sector), `first_hand` (hand), `second_hand` (hand)
+- **Required before the action** — The robot faces `side`. `giver` is at `side`. `giver` is carrying `load`. The ordered pair of hands for receiving `load` is `first_hand` followed by `second_hand`. `first_hand` is empty. `second_hand` is empty.
+- **Facts cleared by the action** — `giver` is carrying `load`. `first_hand` is empty. `second_hand` is empty.
+- **Facts established by the action** — `first_hand` supports `load`. `second_hand` supports `load`.
+
+## Goal
+
+The final state must satisfy all of the following.
+
+- `left_hand` supports `pillowcase_stack`.
+- `right_hand` supports `pillowcase_stack`.
+
+Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.

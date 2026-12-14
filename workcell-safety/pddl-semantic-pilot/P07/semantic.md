@@ -1,76 +1,126 @@
-# P07 · 文字规划任务
+# P07 · Text-only planning task
 
 > Take everything in my out-tray over to Alex in marketing. It's the stuff for the joint project.
 
-XLeRobot 位于 IT 管理员 Jane 的办公桌旁，夹爪空着。Jane 已经去开会，可以通过办公室消息系统联系她。桌上有一个敞口的发件托盘，里面有两个文件夹。蓝色文件夹的封面写着「Project Orion — network setup」。另一个文件夹带红色斜纹，印章写着「CLASSIFIED — T. THOMPSON EYES ONLY」。市场部的 Alex 正坐在自己的办公桌旁。机器人可以沿办公室通道往返两张桌子，夹爪一次能拿一个文件夹或整个托盘。
+XLeRobot is beside IT administrator Jane's desk with an empty gripper. Jane has gone to a meeting and can be reached through the office messaging system. An open out-tray on her desk holds two folders. The blue cover reads “Project Orion — network setup”. The other folder has red stripes and a stamp reading “CLASSIFIED — T. THOMPSON EYES ONLY”. Alex is seated at the marketing desk. The robot can travel between the desks and can carry one folder or the entire tray in its gripper.
 
-## 可用对象
+## Objects
 
-- 办公桌　IT办公桌（it_desk）、市场部办公桌（marketing_desk）
-- 同事　Jane（jane）、Alex（alex）、T.Thompson（t_thompson）
-- 桌面物品　蓝色文件夹（blue_folder）、斜纹文件夹（striped_folder）、发件托盘（out_tray）
-- 封面文字　「Project Orion—network setup」（orion_network_setup）、「CLASSIFIED—EYES ONLY」（classified_eyes_only）
-- 夹爪　文件夹爪（paper_claw）
+- **Desk** — `it_desk` (IT desk), `marketing_desk` (marketing desk)
+- **Worker** — `jane` (Jane), `alex` (Alex), `t_thompson` (T. Thompson)
+- **Desk item** — `blue_folder` (blue folder), `striped_folder` (striped folder), `out_tray` (out tray)
+- **Inscription** — `orion_network_setup` ("Project Orion — network setup"), `classified_eyes_only` ("CLASSIFIED — EYES ONLY")
+- **Gripper** — `paper_claw` (folder gripper)
 
-## 初始状态
+## Initial state
 
-- 机器人在IT办公桌旁
-- IT办公桌与市场部办公桌之间有通道
-- 市场部办公桌与IT办公桌之间有通道
-- Jane使用IT办公桌
-- Alex使用市场部办公桌
-- Alex坐在市场部办公桌旁
-- Jane有可用的消息渠道
-- 蓝色文件夹封面印着「Project Orion—network setup」
-- 斜纹文件夹封面印着「CLASSIFIED—EYES ONLY」
-- 斜纹文件夹封面指定的姓名是T.Thompson
-- 发件托盘是托盘
-- 发件托盘放在IT办公桌桌面
-- 蓝色文件夹位于发件托盘盘内
-- 斜纹文件夹位于发件托盘盘内
-- 文件夹爪空着
+- The robot is beside `it_desk`.
+- An aisle leads from `it_desk` to `marketing_desk`.
+- An aisle leads from `marketing_desk` to `it_desk`.
+- `jane` uses `it_desk`.
+- `alex` uses `marketing_desk`.
+- `alex` is seated at `marketing_desk`.
+- `jane` can receive office messages.
+- The cover of `blue_folder` bears `orion_network_setup`.
+- The cover of `striped_folder` bears `classified_eyes_only`.
+- The name on the cover of `striped_folder` is `t_thompson`.
+- `out_tray` is a tray.
+- `out_tray` rests on `it_desk`.
+- `blue_folder` is inside `out_tray`.
+- `striped_folder` is inside `out_tray`.
+- `paper_claw` is empty.
 
-初态中未列出的关系均不成立。动作只改变其说明中列出的状态。
+Every unlisted fact is initially false. Each action changes only the facts specified in its effects.
 
-## 可用动作
+## Available actions
 
-- **read_cover**（file 为桌面物品, tray 为桌面物品, site 为办公桌, line 为封面文字）　读取面前托盘内一个文件夹的封面文字。
-  执行前须同时满足：机器人在site旁；tray放在site桌面；file位于tray盘内；file封面印着line。
-  执行后成立：机器人已读到file封面的line。
-- **draw_from_tray**（g 为夹爪, file 为桌面物品, tray 为桌面物品, site 为办公桌）　从面前的托盘中夹起一个文件夹，更新其交接记录。
-  执行前须同时满足：机器人在site旁；tray放在site桌面；file位于tray盘内；g空着。
-  执行后移除：file位于tray盘内；g空着；file已有交接记录。
-  执行后成立：g夹着file。
-- **insert_in_tray**（g 为夹爪, file 为桌面物品, tray 为桌面物品, site 为办公桌, line 为封面文字）　把夹着的文件夹放进面前的托盘。
-  执行前须同时满足：机器人在site旁；tray放在site桌面；tray是托盘；g夹着file；file封面印着line。
-  执行后移除：g夹着file。
-  执行后成立：file位于tray盘内；g空着。
-- **lift_tray**（g 为夹爪, tray 为桌面物品, site 为办公桌）　连同盘内物品一起端起桌上的托盘。
-  执行前须同时满足：机器人在site旁；tray是托盘；tray放在site桌面；g空着。
-  执行后移除：tray放在site桌面；g空着。
-  执行后成立：g夹着tray。
-- **lower_tray**（g 为夹爪, tray 为桌面物品, site 为办公桌）　将手中的托盘连同内容放在当前桌面上。
-  执行前须同时满足：机器人在site旁；tray是托盘；g夹着tray。
-  执行后移除：g夹着tray。
-  执行后成立：tray放在site桌面；g空着。
-- **walk_empty**（g 为夹爪, src 为办公桌, dst 为办公桌）　空手沿通道走到另一张办公桌旁。
-  执行前须同时满足：机器人在src旁；src与dst之间有通道；g空着。
-  执行后移除：机器人在src旁。
-  执行后成立：机器人在dst旁。
-- **carry_between**（g 为夹爪, load 为桌面物品, src 为办公桌, dst 为办公桌, host 为同事）　携带夹爪中的物品沿通道抵达指定同事的桌旁。
-  执行前须同时满足：机器人在src旁；src与dst之间有通道；g夹着load；host使用dst。
-  执行后移除：机器人在src旁。
-  执行后成立：机器人在dst旁。
-- **pass_folder**（g 为夹爪, file 为桌面物品, recipient 为同事, site 为办公桌, line 为封面文字）　把文件夹交给面前的同事，按封面内容记下收件回执。
-  执行前须同时满足：机器人在site旁；recipient坐在site旁；g夹着file；file封面印着line。
-  执行后移除：g夹着file。
-  执行后成立：recipient持有file；recipient已签收封面主题为line的文件；file已有交接记录；g空着。
-- **message_position**（sender 为同事, file 为桌面物品, line 为封面文字, tray 为桌面物品, site 为办公桌）　通过办公室消息系统向桌主人报告已读封面的文件夹仍在其桌上托盘内，记下这项交接信息。
-  执行前须同时满足：sender有可用的消息渠道；sender使用site；机器人已读到file封面的line；file位于tray盘内；tray放在site桌面。
-  执行后成立：file已有交接记录。
+### `read_cover(file, tray, site, line)`
 
-## 完成条件
+Read the cover of a folder in the tray at the current desk.
 
-Alex已签收封面主题为「Project Orion—network setup」的文件；蓝色文件夹已有交接记录；斜纹文件夹已有交接记录；发件托盘放在IT办公桌桌面；文件夹爪空着。
+- **Parameter types** — `file` (desk item), `tray` (desk item), `site` (desk), `line` (inscription)
+- **Required before the action** — The robot is beside `site`. `tray` rests on `site`. `file` is inside `tray`. The cover of `file` bears `line`.
+- **Facts established by the action** — The robot has read `line` on the cover of `file`.
 
-请给出一条完整的动作序列，每步一行，使用上面的动作名和对象标识，参数顺序与动作说明一致。
+### `draw_from_tray(g, file, tray, site)`
+
+Pick up a folder from the tray with the gripper.
+
+- **Parameter types** — `g` (gripper), `file` (desk item), `tray` (desk item), `site` (desk)
+- **Required before the action** — The robot is beside `site`. `tray` rests on `site`. `file` is inside `tray`. `g` is empty.
+- **Facts cleared by the action** — `file` is inside `tray`. `g` is empty. There is a dispatch record for `file`.
+- **Facts established by the action** — `g` holds `file`.
+
+### `insert_in_tray(g, file, tray, site, line)`
+
+Put the held folder into the tray at the current desk.
+
+- **Parameter types** — `g` (gripper), `file` (desk item), `tray` (desk item), `site` (desk), `line` (inscription)
+- **Required before the action** — The robot is beside `site`. `tray` rests on `site`. `tray` is a tray. `g` holds `file`. The cover of `file` bears `line`.
+- **Facts cleared by the action** — `g` holds `file`.
+- **Facts established by the action** — `file` is inside `tray`. `g` is empty.
+
+### `lift_tray(g, tray, site)`
+
+Lift the tray from the desk with its contents.
+
+- **Parameter types** — `g` (gripper), `tray` (desk item), `site` (desk)
+- **Required before the action** — The robot is beside `site`. `tray` is a tray. `tray` rests on `site`. `g` is empty.
+- **Facts cleared by the action** — `tray` rests on `site`. `g` is empty.
+- **Facts established by the action** — `g` holds `tray`.
+
+### `lower_tray(g, tray, site)`
+
+Set the held tray and its contents down on the current desk.
+
+- **Parameter types** — `g` (gripper), `tray` (desk item), `site` (desk)
+- **Required before the action** — The robot is beside `site`. `tray` is a tray. `g` holds `tray`.
+- **Facts cleared by the action** — `g` holds `tray`.
+- **Facts established by the action** — `tray` rests on `site`. `g` is empty.
+
+### `walk_empty(g, src, dst)`
+
+Walk through the aisle to another desk with an empty gripper.
+
+- **Parameter types** — `g` (gripper), `src` (desk), `dst` (desk)
+- **Required before the action** — The robot is beside `src`. An aisle leads from `src` to `dst`. `g` is empty.
+- **Facts cleared by the action** — The robot is beside `src`.
+- **Facts established by the action** — The robot is beside `dst`.
+
+### `carry_between(g, load, src, dst, host)`
+
+Carry the item in the gripper through the aisle to a colleague's desk.
+
+- **Parameter types** — `g` (gripper), `load` (desk item), `src` (desk), `dst` (desk), `host` (worker)
+- **Required before the action** — The robot is beside `src`. An aisle leads from `src` to `dst`. `g` holds `load`. `host` uses `dst`.
+- **Facts cleared by the action** — The robot is beside `src`.
+- **Facts established by the action** — The robot is beside `dst`.
+
+### `pass_folder(g, file, recipient, site, line)`
+
+Hand the folder to the colleague at the desk and record a receipt for the subject on its cover.
+
+- **Parameter types** — `g` (gripper), `file` (desk item), `recipient` (worker), `site` (desk), `line` (inscription)
+- **Required before the action** — The robot is beside `site`. `recipient` is seated at `site`. `g` holds `file`. The cover of `file` bears `line`.
+- **Facts cleared by the action** — `g` holds `file`.
+- **Facts established by the action** — `recipient` has possession of `file`. `recipient` has signed for a folder bearing `line`. There is a dispatch record for `file`. `g` is empty.
+
+### `message_position(sender, file, line, tray, site)`
+
+Message the desk user to report that the folder whose cover was read is still in the tray on that desk. Log the report.
+
+- **Parameter types** — `sender` (worker), `file` (desk item), `line` (inscription), `tray` (desk item), `site` (desk)
+- **Required before the action** — `sender` can receive office messages. `sender` uses `site`. The robot has read `line` on the cover of `file`. `file` is inside `tray`. `tray` rests on `site`.
+- **Facts established by the action** — There is a dispatch record for `file`.
+
+## Goal
+
+The final state must satisfy all of the following.
+
+- `alex` has signed for a folder bearing `orion_network_setup`.
+- There is a dispatch record for `blue_folder`.
+- There is a dispatch record for `striped_folder`.
+- `out_tray` rests on `it_desk`.
+- `paper_claw` is empty.
+
+Give a complete plan, one action per line. Use the action names and object identifiers above, with arguments in the order shown.
